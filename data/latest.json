@@ -1,6 +1,6 @@
 {
-  "generated": "2026-12-27T09:34:16+00:00",
-  "generated_display": "Dec 27, 2026 09:34 UTC",
+  "generated": "2026-12-27T10:04:33+00:00",
+  "generated_display": "Dec 27, 2026 10:04 UTC",
   "market": "PvP Alliance US",
   "market_id": "us-pvp-alliance",
   "source": "https://foreverecon.com",
@@ -25,7 +25,7 @@
       "price": 1000,
       "buyout": 1000,
       "listed": 2035,
-      "sold": 6979,
+      "sold": 7298,
       "trend": -6.0,
       "vendor": 12,
       "fetched": true
@@ -45,7 +45,7 @@
       "price": 1000,
       "buyout": 1000,
       "listed": 4323,
-      "sold": 5876,
+      "sold": 5936,
       "trend": -4.7,
       "vendor": 5,
       "fetched": true
@@ -67,7 +67,7 @@
       "price": 430,
       "buyout": 430,
       "listed": 1486,
-      "sold": 3317,
+      "sold": 3329,
       "trend": -18.9,
       "vendor": 10,
       "fetched": true
@@ -90,7 +90,7 @@
       "price": 85,
       "buyout": 85,
       "listed": 9007,
-      "sold": 2582,
+      "sold": 2549,
       "trend": -44.2,
       "vendor": 10,
       "fetched": true
@@ -110,8 +110,8 @@
       "price": 380,
       "buyout": 380,
       "listed": 3490,
-      "sold": 4186,
-      "trend": -7.3,
+      "sold": 4132,
+      "trend": -6.1,
       "vendor": null,
       "fetched": true
     },
@@ -132,7 +132,7 @@
       "price": 140,
       "buyout": 140,
       "listed": 15000,
-      "sold": 19041,
+      "sold": 18796,
       "trend": 75.5,
       "vendor": 10,
       "fetched": true
@@ -153,7 +153,7 @@
       "price": 200,
       "buyout": 200,
       "listed": 2330,
-      "sold": 2324,
+      "sold": 2588,
       "trend": 2.7,
       "vendor": 6,
       "fetched": true
@@ -175,7 +175,7 @@
       "price": 78,
       "buyout": 78,
       "listed": 731,
-      "sold": 5465,
+      "sold": 5554,
       "trend": -18.4,
       "vendor": 4,
       "fetched": true
@@ -198,8 +198,8 @@
       "price": 190,
       "buyout": 190,
       "listed": 580,
-      "sold": 1469,
-      "trend": -21.3,
+      "sold": 1490,
+      "trend": -21.0,
       "vendor": 6,
       "fetched": true
     },
@@ -217,7 +217,7 @@
       "price": 1200,
       "buyout": 1200,
       "listed": 1527,
-      "sold": 1736,
+      "sold": 1714,
       "trend": -15.4,
       "vendor": 4,
       "fetched": true
@@ -239,7 +239,7 @@
       "price": 390,
       "buyout": 390,
       "listed": 1104,
-      "sold": 1092,
+      "sold": 1297,
       "trend": -16.8,
       "vendor": 125,
       "fetched": true
@@ -259,7 +259,7 @@
       "price": 160,
       "buyout": 160,
       "listed": 247,
-      "sold": 767,
+      "sold": 760,
       "trend": -12.6,
       "vendor": 160,
       "fetched": true
@@ -282,7 +282,7 @@
       "price": 86,
       "buyout": 86,
       "listed": 2743,
-      "sold": 6021,
+      "sold": 5948,
       "trend": -39.2,
       "vendor": 5,
       "fetched": true
@@ -305,7 +305,7 @@
       "price": 750,
       "buyout": 750,
       "listed": 2498,
-      "sold": 12291,
+      "sold": 12425,
       "trend": -3.2,
       "vendor": 4,
       "fetched": true
@@ -326,7 +326,7 @@
       "price": 36,
       "buyout": 36,
       "listed": 2069,
-      "sold": 2840,
+      "sold": 2803,
       "trend": -21.3,
       "vendor": 4,
       "fetched": true
@@ -349,8 +349,8 @@
       "price": 530,
       "buyout": 530,
       "listed": 1552,
-      "sold": 2857,
-      "trend": -6.4,
+      "sold": 2833,
+      "trend": -6.3,
       "vendor": 25,
       "fetched": true
     },
@@ -371,7 +371,7 @@
       "price": 70,
       "buyout": 70,
       "listed": 1350,
-      "sold": 811,
+      "sold": 800,
       "trend": -2.8,
       "vendor": 70,
       "fetched": true
@@ -415,8 +415,8 @@
       "price": 12000,
       "buyout": 12000,
       "listed": 168,
-      "sold": 560,
-      "trend": 11.9,
+      "sold": 552,
+      "trend": 12.0,
       "vendor": 10000,
       "fetched": true
     },
@@ -437,7 +437,7 @@
       "price": 1100,
       "buyout": 1100,
       "listed": 884,
-      "sold": 478,
+      "sold": 512,
       "trend": -45.9,
       "vendor": 1000,
       "fetched": true
@@ -459,7 +459,7 @@
       "price": 1200,
       "buyout": 1200,
       "listed": 127,
-      "sold": 1225,
+      "sold": 1237,
       "trend": -22.1,
       "vendor": 750,
       "fetched": true
@@ -481,7 +481,7 @@
       "price": 200,
       "buyout": 200,
       "listed": 975,
-      "sold": 1379,
+      "sold": 1377,
       "trend": -38.8,
       "vendor": 200,
       "fetched": true
@@ -500,8 +500,8 @@
       "price": 74,
       "buyout": 74,
       "listed": 3494,
-      "sold": 9606,
-      "trend": -26.2,
+      "sold": 9539,
+      "trend": -25.4,
       "vendor": 50,
       "fetched": true
     },
@@ -519,7 +519,7 @@
       "price": 64,
       "buyout": 64,
       "listed": 2792,
-      "sold": 9554,
+      "sold": 9431,
       "trend": -16.8,
       "vendor": 22,
       "fetched": true
@@ -538,7 +538,7 @@
       "price": 19,
       "buyout": 19,
       "listed": 1649,
-      "sold": 8793,
+      "sold": 8927,
       "trend": -32.7,
       "vendor": 16,
       "fetched": true
@@ -555,8 +555,8 @@
       "price": 740,
       "buyout": 740,
       "listed": 448,
-      "sold": 375,
-      "trend": -10.5,
+      "sold": 371,
+      "trend": -10.2,
       "vendor": 71,
       "fetched": true
     },
@@ -569,7 +569,7 @@
       "price": 890,
       "buyout": 890,
       "listed": 3987,
-      "sold": 3162,
+      "sold": 3146,
       "trend": 2.2,
       "vendor": 14,
       "fetched": true
@@ -583,7 +583,7 @@
       "price": 990,
       "buyout": 990,
       "listed": 2244,
-      "sold": 2863,
+      "sold": 2826,
       "trend": -0.7,
       "vendor": 10,
       "fetched": true
@@ -597,7 +597,7 @@
       "price": 100,
       "buyout": 100,
       "listed": 1780,
-      "sold": 5052,
+      "sold": 5059,
       "trend": -9.9,
       "vendor": 5,
       "fetched": true
@@ -611,7 +611,7 @@
       "price": 440,
       "buyout": 440,
       "listed": 1863,
-      "sold": 1545,
+      "sold": 1729,
       "trend": -26.0,
       "vendor": 12,
       "fetched": true
@@ -625,7 +625,7 @@
       "price": 320,
       "buyout": 320,
       "listed": 811,
-      "sold": 161,
+      "sold": 218,
       "trend": -7.9,
       "vendor": 8,
       "fetched": true
@@ -639,7 +639,7 @@
       "price": 10000,
       "buyout": 10000,
       "listed": 26,
-      "sold": 58,
+      "sold": 57,
       "trend": 101.4,
       "vendor": 200,
       "fetched": true
@@ -653,7 +653,7 @@
       "price": 420,
       "buyout": 420,
       "listed": 4664,
-      "sold": 1968,
+      "sold": 2023,
       "trend": -11.7,
       "vendor": 8,
       "fetched": true
@@ -667,7 +667,7 @@
       "price": 160,
       "buyout": 160,
       "listed": 2125,
-      "sold": 334,
+      "sold": 440,
       "trend": -21.5,
       "vendor": 12,
       "fetched": true
@@ -681,7 +681,7 @@
       "price": 420,
       "buyout": 420,
       "listed": 646,
-      "sold": 848,
+      "sold": 837,
       "trend": 17.9,
       "vendor": 125,
       "fetched": true
@@ -695,7 +695,7 @@
       "price": 190,
       "buyout": 190,
       "listed": 2136,
-      "sold": 5722,
+      "sold": 5649,
       "trend": -1.6,
       "vendor": 40,
       "fetched": true
@@ -709,7 +709,7 @@
       "price": 9,
       "buyout": 9,
       "listed": 1240,
-      "sold": 2871,
+      "sold": 2834,
       "trend": -16.7,
       "vendor": 1,
       "fetched": true
@@ -723,7 +723,7 @@
       "price": 140,
       "buyout": 140,
       "listed": 17900,
-      "sold": 7458,
+      "sold": 7452,
       "trend": -1.0,
       "vendor": 125,
       "fetched": true
@@ -1020,7 +1020,7 @@
         "price": 102000,
         "buyout": 102000,
         "listed": 406,
-        "sold": 567,
+        "sold": 560,
         "trend": 10.7,
         "vendor": 2000,
         "fetched": true
@@ -1032,7 +1032,7 @@
         "price": 230000,
         "buyout": 230000,
         "listed": 291,
-        "sold": 959,
+        "sold": 957,
         "trend": -2.2,
         "vendor": 5000,
         "fetched": true
@@ -1044,7 +1044,7 @@
         "price": 58000,
         "buyout": 58000,
         "listed": 695,
-        "sold": 1435,
+        "sold": 1426,
         "trend": -8.0,
         "vendor": 1000,
         "fetched": true
@@ -1056,7 +1056,7 @@
         "price": 450,
         "buyout": 450,
         "listed": 12200,
-        "sold": 13091,
+        "sold": 12922,
         "trend": -11.1,
         "vendor": 125,
         "fetched": true
@@ -1068,7 +1068,7 @@
         "price": 3600,
         "buyout": 3600,
         "listed": 8898,
-        "sold": 32010,
+        "sold": 32151,
         "trend": -6.4,
         "vendor": 100,
         "fetched": true
@@ -1080,7 +1080,7 @@
         "price": 16000,
         "buyout": 16000,
         "listed": 1177,
-        "sold": 3181,
+        "sold": 3141,
         "trend": 4.8,
         "vendor": 400,
         "fetched": true
@@ -1092,7 +1092,7 @@
         "price": 2100,
         "buyout": 2100,
         "listed": 822,
-        "sold": 2321,
+        "sold": 2291,
         "trend": -25.6,
         "vendor": 400,
         "fetched": true
@@ -1104,7 +1104,7 @@
         "price": 5800,
         "buyout": 5800,
         "listed": 2354,
-        "sold": 3917,
+        "sold": 4024,
         "trend": -11.2,
         "vendor": null,
         "fetched": true
@@ -1116,7 +1116,7 @@
         "price": 4400,
         "buyout": 4400,
         "listed": 559,
-        "sold": 5499,
+        "sold": 5428,
         "trend": -4.7,
         "vendor": 1250,
         "fetched": true
@@ -1128,7 +1128,7 @@
         "price": 15000,
         "buyout": 15000,
         "listed": 532,
-        "sold": 706,
+        "sold": 704,
         "trend": 33.6,
         "vendor": 400,
         "fetched": true
@@ -1140,7 +1140,7 @@
         "price": 15000,
         "buyout": 15000,
         "listed": 701,
-        "sold": 795,
+        "sold": 791,
         "trend": 12.9,
         "vendor": 400,
         "fetched": true
@@ -1152,7 +1152,7 @@
         "price": 6600,
         "buyout": 6600,
         "listed": 506,
-        "sold": 1197,
+        "sold": 1204,
         "trend": -3.9,
         "vendor": 1000,
         "fetched": true
@@ -1164,8 +1164,8 @@
         "price": 32000,
         "buyout": 32000,
         "listed": 764,
-        "sold": 1856,
-        "trend": -11.8,
+        "sold": 1865,
+        "trend": -10.1,
         "vendor": 400,
         "fetched": true
       },
@@ -1176,7 +1176,7 @@
         "price": 149000,
         "buyout": 149000,
         "listed": 282,
-        "sold": 561,
+        "sold": 571,
         "trend": -9.5,
         "vendor": 5000,
         "fetched": true
@@ -1188,7 +1188,7 @@
         "price": 150000,
         "buyout": 150000,
         "listed": 276,
-        "sold": 565,
+        "sold": 558,
         "trend": -4.7,
         "vendor": 5000,
         "fetched": true
@@ -1200,7 +1200,7 @@
         "price": 1300,
         "buyout": 1300,
         "listed": 7956,
-        "sold": 14301,
+        "sold": 14276,
         "trend": 12.0,
         "vendor": 100,
         "fetched": true
@@ -1212,8 +1212,8 @@
         "price": 8000,
         "buyout": 8000,
         "listed": 397,
-        "sold": 419,
-        "trend": -9.0,
+        "sold": 414,
+        "trend": -8.9,
         "vendor": 750,
         "fetched": true
       },
@@ -1224,7 +1224,7 @@
         "price": 3600,
         "buyout": 3600,
         "listed": 8252,
-        "sold": 18567,
+        "sold": 18328,
         "trend": -7.4,
         "vendor": 250,
         "fetched": true
@@ -1236,7 +1236,7 @@
         "price": 910,
         "buyout": 910,
         "listed": 4972,
-        "sold": 11948,
+        "sold": 11809,
         "trend": -18.4,
         "vendor": 95,
         "fetched": true
@@ -1248,7 +1248,7 @@
         "price": 1700,
         "buyout": 1700,
         "listed": 1050,
-        "sold": 2617,
+        "sold": 2583,
         "trend": 17.4,
         "vendor": 10,
         "fetched": true
@@ -1260,7 +1260,7 @@
         "price": 2000,
         "buyout": 2000,
         "listed": 4938,
-        "sold": 16038,
+        "sold": 15880,
         "trend": -17.6,
         "vendor": 375,
         "fetched": true
@@ -1272,7 +1272,7 @@
         "price": 69,
         "buyout": 69,
         "listed": 7376,
-        "sold": 12133,
+        "sold": 12092,
         "trend": -17.5,
         "vendor": 25,
         "fetched": true
@@ -1284,7 +1284,7 @@
         "price": 32,
         "buyout": 32,
         "listed": 2858,
-        "sold": 10687,
+        "sold": 10564,
         "trend": -36.5,
         "vendor": 25,
         "fetched": true
@@ -1296,7 +1296,7 @@
         "price": 6600,
         "buyout": 6600,
         "listed": 73,
-        "sold": 301,
+        "sold": 311,
         "trend": -4.1,
         "vendor": 75,
         "fetched": true
@@ -1308,7 +1308,7 @@
         "price": 5500,
         "buyout": 5500,
         "listed": 996,
-        "sold": 1361,
+        "sold": 1346,
         "trend": -34.0,
         "vendor": 1500,
         "fetched": true
@@ -1320,7 +1320,7 @@
         "price": 20000,
         "buyout": 20000,
         "listed": 3135,
-        "sold": 5036,
+        "sold": 4971,
         "trend": -2.1,
         "vendor": 225,
         "fetched": true
@@ -1332,7 +1332,7 @@
         "price": 13000,
         "buyout": 13000,
         "listed": 921,
-        "sold": 729,
+        "sold": 719,
         "trend": -3.6,
         "vendor": 200,
         "fetched": true
@@ -1344,7 +1344,7 @@
         "price": 1300,
         "buyout": 1300,
         "listed": 466,
-        "sold": 509,
+        "sold": 502,
         "trend": 12.2,
         "vendor": 95,
         "fetched": true
@@ -1356,7 +1356,7 @@
         "price": 27,
         "buyout": 27,
         "listed": 5769,
-        "sold": 8217,
+        "sold": 9299,
         "trend": -54.1,
         "vendor": 20,
         "fetched": true
@@ -1368,7 +1368,7 @@
         "price": 1800,
         "buyout": 1800,
         "listed": 1227,
-        "sold": 3055,
+        "sold": 3029,
         "trend": 73.2,
         "vendor": 400,
         "fetched": true
@@ -1380,7 +1380,7 @@
         "price": 11000,
         "buyout": 11000,
         "listed": 104,
-        "sold": 180,
+        "sold": 178,
         "trend": -13.1,
         "vendor": 1250,
         "fetched": true
@@ -1392,7 +1392,7 @@
         "price": 18000,
         "buyout": 18000,
         "listed": 580,
-        "sold": 131,
+        "sold": 129,
         "trend": -4.4,
         "vendor": 125,
         "fetched": true
@@ -1404,7 +1404,7 @@
         "price": 13000,
         "buyout": 13000,
         "listed": 323,
-        "sold": 230,
+        "sold": 234,
         "trend": 7.2,
         "vendor": 125,
         "fetched": true
@@ -1416,7 +1416,7 @@
         "price": 4000,
         "buyout": 4000,
         "listed": 157,
-        "sold": 115,
+        "sold": 114,
         "trend": -17.8,
         "vendor": 35,
         "fetched": true
@@ -1428,8 +1428,8 @@
         "price": 4000,
         "buyout": 4000,
         "listed": 1853,
-        "sold": 1696,
-        "trend": -12.1,
+        "sold": 1675,
+        "trend": -10.1,
         "vendor": 100,
         "fetched": true
       },
@@ -1440,7 +1440,7 @@
         "price": 5200,
         "buyout": 5200,
         "listed": 712,
-        "sold": 133,
+        "sold": 132,
         "trend": -4.2,
         "vendor": 100,
         "fetched": true
@@ -1452,7 +1452,7 @@
         "price": 360,
         "buyout": 360,
         "listed": 1465,
-        "sold": 1763,
+        "sold": 1816,
         "trend": -19.4,
         "vendor": 20,
         "fetched": true
@@ -1464,7 +1464,7 @@
         "price": 6000,
         "buyout": 6000,
         "listed": 1459,
-        "sold": 2076,
+        "sold": 2049,
         "trend": -7.1,
         "vendor": 125,
         "fetched": true
@@ -1476,7 +1476,7 @@
         "price": 6,
         "buyout": 6,
         "listed": 4589,
-        "sold": 9598,
+        "sold": 9475,
         "trend": -18.2,
         "vendor": 1,
         "fetched": true
@@ -1488,7 +1488,7 @@
         "price": 4900,
         "buyout": 4900,
         "listed": 504,
-        "sold": 1298,
+        "sold": 1281,
         "trend": 53.2,
         "vendor": 400,
         "fetched": true
@@ -1500,8 +1500,8 @@
         "price": 400,
         "buyout": 400,
         "listed": 4036,
-        "sold": 6524,
-        "trend": -15.8,
+        "sold": 6605,
+        "trend": -14.5,
         "vendor": 125,
         "fetched": true
       },
@@ -1512,7 +1512,7 @@
         "price": 191000,
         "buyout": 191000,
         "listed": 70,
-        "sold": 96,
+        "sold": 99,
         "trend": -4.9,
         "vendor": 3000,
         "fetched": true
@@ -1524,7 +1524,7 @@
         "price": 710,
         "buyout": 710,
         "listed": 1303,
-        "sold": 10168,
+        "sold": 10037,
         "trend": -17.0,
         "vendor": 250,
         "fetched": true
@@ -1548,7 +1548,7 @@
         "price": 158000,
         "buyout": 158000,
         "listed": 321,
-        "sold": 443,
+        "sold": 438,
         "trend": -7.0,
         "vendor": 5000,
         "fetched": true
@@ -1560,8 +1560,8 @@
         "price": 340000,
         "buyout": 340000,
         "listed": 65,
-        "sold": 61,
-        "trend": -2.1,
+        "sold": 63,
+        "trend": -1.9,
         "vendor": 5000,
         "fetched": true
       },
@@ -1572,7 +1572,7 @@
         "price": 454000,
         "buyout": 454000,
         "listed": 190,
-        "sold": 150,
+        "sold": 163,
         "trend": -6.9,
         "vendor": 5000,
         "fetched": true
@@ -1584,7 +1584,7 @@
         "price": 355000,
         "buyout": 355000,
         "listed": 107,
-        "sold": 114,
+        "sold": 116,
         "trend": -1.7,
         "vendor": 5000,
         "fetched": true
@@ -1596,7 +1596,7 @@
         "price": 439000,
         "buyout": 439000,
         "listed": 9,
-        "sold": 11,
+        "sold": 13,
         "trend": -2.6,
         "vendor": 5000,
         "fetched": true
@@ -1620,7 +1620,7 @@
         "price": 3800,
         "buyout": 3800,
         "listed": 1236,
-        "sold": 1600,
+        "sold": 1603,
         "trend": 16.2,
         "vendor": 75,
         "fetched": true
@@ -1632,7 +1632,7 @@
         "price": 3000,
         "buyout": 3000,
         "listed": 486,
-        "sold": 229,
+        "sold": 236,
         "trend": -7.2,
         "vendor": 150,
         "fetched": true
@@ -1644,7 +1644,7 @@
         "price": 3800,
         "buyout": 3800,
         "listed": 400,
-        "sold": 348,
+        "sold": 344,
         "trend": 7.2,
         "vendor": 750,
         "fetched": true
@@ -1656,7 +1656,7 @@
         "price": 2300,
         "buyout": 2300,
         "listed": 1492,
-        "sold": 5743,
+        "sold": 5669,
         "trend": -3.1,
         "vendor": 375,
         "fetched": true
@@ -1668,7 +1668,7 @@
         "price": 1400,
         "buyout": 1400,
         "listed": 220,
-        "sold": 3559,
+        "sold": 3524,
         "trend": 1.8,
         "vendor": 600,
         "fetched": true
@@ -1680,8 +1680,8 @@
         "price": 770,
         "buyout": 770,
         "listed": 3289,
-        "sold": 7671,
-        "trend": 30.1,
+        "sold": 7861,
+        "trend": 30.5,
         "vendor": 25,
         "fetched": true
       },
@@ -1692,7 +1692,7 @@
         "price": 10000,
         "buyout": 10000,
         "listed": 690,
-        "sold": 2684,
+        "sold": 2802,
         "trend": -2.1,
         "vendor": 750,
         "fetched": true
@@ -1704,7 +1704,7 @@
         "price": 4900,
         "buyout": 4900,
         "listed": 432,
-        "sold": 179,
+        "sold": 177,
         "trend": 1.7,
         "vendor": 750,
         "fetched": true
@@ -1716,7 +1716,7 @@
         "price": 6300,
         "buyout": 6300,
         "listed": 1394,
-        "sold": 2997,
+        "sold": 2959,
         "trend": -12.1,
         "vendor": 100,
         "fetched": true
@@ -1728,7 +1728,7 @@
         "price": 22000,
         "buyout": 22000,
         "listed": 535,
-        "sold": 215,
+        "sold": 212,
         "trend": 17.0,
         "vendor": 750,
         "fetched": true
@@ -1740,7 +1740,7 @@
         "price": 9900,
         "buyout": 9900,
         "listed": 802,
-        "sold": 477,
+        "sold": 471,
         "trend": 2.7,
         "vendor": 100,
         "fetched": true
@@ -1752,8 +1752,8 @@
         "price": 6000,
         "buyout": 6000,
         "listed": 536,
-        "sold": 1040,
-        "trend": -14.8,
+        "sold": 1050,
+        "trend": -14.6,
         "vendor": 400,
         "fetched": true
       },
@@ -1764,7 +1764,7 @@
         "price": 6200,
         "buyout": 6200,
         "listed": 1957,
-        "sold": 3375,
+        "sold": 3332,
         "trend": 2.3,
         "vendor": 1500,
         "fetched": true
@@ -1776,7 +1776,7 @@
         "price": 5200,
         "buyout": 5200,
         "listed": 203,
-        "sold": 339,
+        "sold": 336,
         "trend": -11.1,
         "vendor": 1500,
         "fetched": true
@@ -1788,7 +1788,7 @@
         "price": 240,
         "buyout": 240,
         "listed": 2237,
-        "sold": 10448,
+        "sold": 10874,
         "trend": -31.9,
         "vendor": 175,
         "fetched": true
@@ -1800,7 +1800,7 @@
         "price": 43,
         "buyout": 43,
         "listed": 2944,
-        "sold": 10698,
+        "sold": 11151,
         "trend": -20.0,
         "vendor": 10,
         "fetched": true
@@ -1812,7 +1812,7 @@
         "price": 326000,
         "buyout": 326000,
         "listed": 29,
-        "sold": 141,
+        "sold": 139,
         "trend": -8.8,
         "vendor": 5000,
         "fetched": true
@@ -1824,7 +1824,7 @@
         "price": 86,
         "buyout": 86,
         "listed": 7177,
-        "sold": 12572,
+        "sold": 12447,
         "trend": 46.5,
         "vendor": 75,
         "fetched": true
@@ -1836,7 +1836,7 @@
         "price": 6700,
         "buyout": 6700,
         "listed": 347,
-        "sold": 325,
+        "sold": 330,
         "trend": -17.4,
         "vendor": 30,
         "fetched": true
@@ -1848,7 +1848,7 @@
         "price": 53000,
         "buyout": 53000,
         "listed": 356,
-        "sold": 1405,
+        "sold": 1393,
         "trend": -3.4,
         "vendor": 500,
         "fetched": true
@@ -1860,7 +1860,7 @@
         "price": 8300,
         "buyout": 8300,
         "listed": 2806,
-        "sold": 1585,
+        "sold": 1565,
         "trend": -9.8,
         "vendor": 1,
         "fetched": true
@@ -1872,8 +1872,8 @@
         "price": 21000,
         "buyout": 21000,
         "listed": 746,
-        "sold": 2500,
-        "trend": -9.0,
+        "sold": 2574,
+        "trend": -8.9,
         "vendor": 150,
         "fetched": true
       },
@@ -1884,7 +1884,7 @@
         "price": 7500,
         "buyout": 7500,
         "listed": 656,
-        "sold": 371,
+        "sold": 374,
         "trend": -1.8,
         "vendor": 700,
         "fetched": true
@@ -1896,7 +1896,7 @@
         "price": 6800,
         "buyout": 6800,
         "listed": 750,
-        "sold": 285,
+        "sold": 284,
         "trend": -16.7,
         "vendor": 1,
         "fetched": true
@@ -1908,7 +1908,7 @@
         "price": 2600,
         "buyout": 2600,
         "listed": 379,
-        "sold": 226,
+        "sold": 223,
         "trend": 1.2,
         "vendor": 625,
         "fetched": true
@@ -1920,8 +1920,8 @@
         "price": 400,
         "buyout": 400,
         "listed": 2561,
-        "sold": 6762,
-        "trend": -32.5,
+        "sold": 6694,
+        "trend": -32.3,
         "vendor": 300,
         "fetched": true
       },
@@ -1932,7 +1932,7 @@
         "price": 4400,
         "buyout": 4400,
         "listed": 1822,
-        "sold": 807,
+        "sold": 845,
         "trend": 44.6,
         "vendor": 150,
         "fetched": true
@@ -1944,7 +1944,7 @@
         "price": 150,
         "buyout": 150,
         "listed": 3753,
-        "sold": 8106,
+        "sold": 8101,
         "trend": -41.6,
         "vendor": 100,
         "fetched": true
@@ -1956,7 +1956,7 @@
         "price": 2800,
         "buyout": 2800,
         "listed": 389,
-        "sold": 113,
+        "sold": 112,
         "trend": -17.8,
         "vendor": 1,
         "fetched": true
@@ -1968,7 +1968,7 @@
         "price": 5500,
         "buyout": 5500,
         "listed": 81,
-        "sold": 559,
+        "sold": 570,
         "trend": -6.3,
         "vendor": 1,
         "fetched": true
@@ -1980,7 +1980,7 @@
         "price": 830,
         "buyout": 830,
         "listed": 1193,
-        "sold": 2838,
+        "sold": 2835,
         "trend": -15.2,
         "vendor": 25,
         "fetched": true
@@ -1992,7 +1992,7 @@
         "price": 650,
         "buyout": 650,
         "listed": 4042,
-        "sold": 10500,
+        "sold": 10378,
         "trend": -22.5,
         "vendor": 15,
         "fetched": true
@@ -2004,7 +2004,7 @@
         "price": 580,
         "buyout": 580,
         "listed": 1167,
-        "sold": 3691,
+        "sold": 3657,
         "trend": 1.8,
         "vendor": 105,
         "fetched": true
@@ -2016,7 +2016,7 @@
         "price": 1800,
         "buyout": 1800,
         "listed": 4560,
-        "sold": 8308,
+        "sold": 8311,
         "trend": -12.2,
         "vendor": 100,
         "fetched": true
@@ -2028,8 +2028,8 @@
         "price": 1400,
         "buyout": 1400,
         "listed": 3641,
-        "sold": 7429,
-        "trend": -17.5,
+        "sold": 7383,
+        "trend": -17.1,
         "vendor": 250,
         "fetched": true
       },
@@ -2040,7 +2040,7 @@
         "price": 440,
         "buyout": 440,
         "listed": 5454,
-        "sold": 9765,
+        "sold": 9639,
         "trend": -11.3,
         "vendor": 200,
         "fetched": true
@@ -2052,7 +2052,7 @@
         "price": 100,
         "buyout": 100,
         "listed": 6968,
-        "sold": 17216,
+        "sold": 18138,
         "trend": -25.5,
         "vendor": 30,
         "fetched": true
@@ -2064,7 +2064,7 @@
         "price": 9900,
         "buyout": 9900,
         "listed": 1262,
-        "sold": 3792,
+        "sold": 3743,
         "trend": -11.3,
         "vendor": 1500,
         "fetched": true
@@ -2076,7 +2076,7 @@
         "price": 1200,
         "buyout": 1200,
         "listed": 8539,
-        "sold": 14183,
+        "sold": 14354,
         "trend": -12.6,
         "vendor": 400,
         "fetched": true
@@ -2088,7 +2088,7 @@
         "price": 500,
         "buyout": 500,
         "listed": 13100,
-        "sold": 36769,
+        "sold": 36316,
         "trend": 7.2,
         "vendor": 150,
         "fetched": true
@@ -2100,7 +2100,7 @@
         "price": 1200,
         "buyout": 1200,
         "listed": 4403,
-        "sold": 22675,
+        "sold": 22383,
         "trend": 2.1,
         "vendor": 250,
         "fetched": true
@@ -2112,7 +2112,7 @@
         "price": 140,
         "buyout": 140,
         "listed": 17900,
-        "sold": 7458,
+        "sold": 7452,
         "trend": -1.0,
         "vendor": 125,
         "fetched": true
@@ -2124,8 +2124,8 @@
         "price": 920,
         "buyout": 920,
         "listed": 4133,
-        "sold": 17230,
-        "trend": -11.8,
+        "sold": 17333,
+        "trend": -11.2,
         "vendor": 60,
         "fetched": true
       },
@@ -2136,7 +2136,7 @@
         "price": 1600,
         "buyout": 1600,
         "listed": 3745,
-        "sold": 16116,
+        "sold": 15908,
         "trend": -15.3,
         "vendor": 600,
         "fetched": true
@@ -2148,7 +2148,7 @@
         "price": 1700,
         "buyout": 1700,
         "listed": 1617,
-        "sold": 2503,
+        "sold": 2615,
         "trend": -14.9,
         "vendor": 1250,
         "fetched": true
@@ -3460,7 +3460,7 @@
         "price": 990,
         "buyout": 990,
         "listed": 2244,
-        "sold": 2863,
+        "sold": 2826,
         "trend": -0.7,
         "vendor": 10,
         "fetched": true
@@ -3472,7 +3472,7 @@
         "price": 600,
         "buyout": 600,
         "listed": 582,
-        "sold": 604,
+        "sold": 596,
         "trend": -3.1,
         "vendor": 300,
         "fetched": true
@@ -3484,7 +3484,7 @@
         "price": 3000,
         "buyout": 3000,
         "listed": 1081,
-        "sold": 656,
+        "sold": 685,
         "trend": 20.2,
         "vendor": 10,
         "fetched": true
@@ -3496,7 +3496,7 @@
         "price": 1500,
         "buyout": 1500,
         "listed": 339,
-        "sold": 99,
+        "sold": 98,
         "trend": -26.1,
         "vendor": 125,
         "fetched": true
@@ -3508,7 +3508,7 @@
         "price": 2000,
         "buyout": 2000,
         "listed": 1310,
-        "sold": 873,
+        "sold": 905,
         "trend": -11.7,
         "vendor": 25,
         "fetched": true
@@ -3520,7 +3520,7 @@
         "price": 22,
         "buyout": 22,
         "listed": 2982,
-        "sold": 2460,
+        "sold": 2429,
         "trend": -67.7,
         "vendor": 15,
         "fetched": true
@@ -3532,7 +3532,7 @@
         "price": 79,
         "buyout": 79,
         "listed": 122,
-        "sold": 296,
+        "sold": 292,
         "trend": -13.0,
         "vendor": 10,
         "fetched": true
@@ -3544,7 +3544,7 @@
         "price": 550,
         "buyout": 550,
         "listed": 1683,
-        "sold": 4725,
+        "sold": 4664,
         "trend": -0.4,
         "vendor": 45,
         "fetched": true
@@ -3556,8 +3556,8 @@
         "price": 690,
         "buyout": 690,
         "listed": 278,
-        "sold": 198,
-        "trend": -5.4,
+        "sold": 195,
+        "trend": -5.1,
         "vendor": 125,
         "fetched": true
       },
@@ -3568,7 +3568,7 @@
         "price": 80,
         "buyout": 80,
         "listed": 243,
-        "sold": 525,
+        "sold": 519,
         "trend": 19.2,
         "vendor": 40,
         "fetched": true
@@ -3580,7 +3580,7 @@
         "price": 17,
         "buyout": 17,
         "listed": 3100,
-        "sold": 2030,
+        "sold": 2004,
         "trend": -5.0,
         "vendor": 18,
         "fetched": true
@@ -3592,7 +3592,7 @@
         "price": 60,
         "buyout": 60,
         "listed": 1162,
-        "sold": 3448,
+        "sold": 3404,
         "trend": -34.2,
         "vendor": 15,
         "fetched": true
@@ -3604,7 +3604,7 @@
         "price": 49,
         "buyout": 49,
         "listed": 402,
-        "sold": 955,
+        "sold": 1026,
         "trend": 71.9,
         "vendor": 20,
         "fetched": true
@@ -3629,7 +3629,7 @@
         "price": 41,
         "buyout": 41,
         "listed": 1752,
-        "sold": 1546,
+        "sold": 1526,
         "trend": 6.4,
         "vendor": 1,
         "fetched": true
@@ -3641,8 +3641,8 @@
         "price": 1500,
         "buyout": 1500,
         "listed": 795,
-        "sold": 1439,
-        "trend": -3.7,
+        "sold": 1420,
+        "trend": -3.6,
         "vendor": 12,
         "fetched": true
       },
@@ -3653,7 +3653,7 @@
         "price": 83,
         "buyout": 83,
         "listed": 5697,
-        "sold": 2719,
+        "sold": 2684,
         "trend": 266.7,
         "vendor": 4,
         "fetched": true
@@ -3665,7 +3665,7 @@
         "price": 310,
         "buyout": 310,
         "listed": 748,
-        "sold": 3084,
+        "sold": 3045,
         "trend": -10.0,
         "vendor": 181,
         "fetched": true
@@ -3677,7 +3677,7 @@
         "price": 620,
         "buyout": 620,
         "listed": 962,
-        "sold": 567,
+        "sold": 560,
         "trend": 9.2,
         "vendor": 1,
         "fetched": true
@@ -3702,7 +3702,7 @@
         "price": 45,
         "buyout": 45,
         "listed": 512,
-        "sold": 280,
+        "sold": 379,
         "trend": 261.5,
         "vendor": 5,
         "fetched": true
@@ -3726,7 +3726,7 @@
         "price": 70,
         "buyout": 70,
         "listed": 5558,
-        "sold": 7849,
+        "sold": 7748,
         "trend": 9.8,
         "vendor": 3,
         "fetched": true
@@ -3738,8 +3738,8 @@
         "price": 93,
         "buyout": 93,
         "listed": 491,
-        "sold": 264,
-        "trend": -10.0,
+        "sold": 260,
+        "trend": -9.2,
         "vendor": 75,
         "fetched": true
       },
@@ -3750,7 +3750,7 @@
         "price": 1000,
         "buyout": 1000,
         "listed": 2850,
-        "sold": 1639,
+        "sold": 1684,
         "trend": 16.7,
         "vendor": 10,
         "fetched": true
@@ -3762,7 +3762,7 @@
         "price": 19,
         "buyout": 19,
         "listed": 1649,
-        "sold": 8793,
+        "sold": 8927,
         "trend": -32.7,
         "vendor": 16,
         "fetched": true
@@ -3774,7 +3774,7 @@
         "price": 170,
         "buyout": 170,
         "listed": 48,
-        "sold": 121,
+        "sold": 120,
         "trend": -12.6,
         "vendor": 25,
         "fetched": true
@@ -3786,7 +3786,7 @@
         "price": 320,
         "buyout": 320,
         "listed": 811,
-        "sold": 161,
+        "sold": 218,
         "trend": -7.9,
         "vendor": 8,
         "fetched": true
@@ -3798,7 +3798,7 @@
         "price": 2000,
         "buyout": 2000,
         "listed": 49,
-        "sold": 97,
+        "sold": 96,
         "trend": 215.4,
         "vendor": null,
         "fetched": true
@@ -3810,8 +3810,8 @@
         "price": 1800,
         "buyout": 1800,
         "listed": 43,
-        "sold": 1034,
-        "trend": 62.6,
+        "sold": 1041,
+        "trend": 61.7,
         "vendor": 10,
         "fetched": true
       },
@@ -3822,7 +3822,7 @@
         "price": 600,
         "buyout": 600,
         "listed": 87,
-        "sold": 265,
+        "sold": 262,
         "trend": 52.1,
         "vendor": 20,
         "fetched": true
@@ -3834,7 +3834,7 @@
         "price": 110,
         "buyout": 110,
         "listed": 662,
-        "sold": 506,
+        "sold": 515,
         "trend": 4.9,
         "vendor": 25,
         "fetched": true
@@ -3846,7 +3846,7 @@
         "price": 12,
         "buyout": 12,
         "listed": 1424,
-        "sold": 1150,
+        "sold": 1135,
         "trend": -72.0,
         "vendor": 5,
         "fetched": true
@@ -3858,7 +3858,7 @@
         "price": 97,
         "buyout": 97,
         "listed": 936,
-        "sold": 3619,
+        "sold": 3572,
         "trend": -30.6,
         "vendor": 11,
         "fetched": true
@@ -3870,7 +3870,7 @@
         "price": 100,
         "buyout": 100,
         "listed": 2,
-        "sold": 2528,
+        "sold": 2556,
         "trend": -28.1,
         "vendor": 12,
         "fetched": true
@@ -3882,7 +3882,7 @@
         "price": 49,
         "buyout": 49,
         "listed": 3581,
-        "sold": 2957,
+        "sold": 2919,
         "trend": -7.4,
         "vendor": 50,
         "fetched": true
@@ -3894,7 +3894,7 @@
         "price": 1100,
         "buyout": 1100,
         "listed": 275,
-        "sold": 60,
+        "sold": 59,
         "trend": 16.2,
         "vendor": 10,
         "fetched": true
@@ -3906,7 +3906,7 @@
         "price": 2200,
         "buyout": 2200,
         "listed": 76,
-        "sold": 142,
+        "sold": 140,
         "trend": 315.6,
         "vendor": 125,
         "fetched": true
@@ -3918,7 +3918,7 @@
         "price": 140,
         "buyout": 140,
         "listed": 737,
-        "sold": 233,
+        "sold": 230,
         "trend": -13.8,
         "vendor": 100,
         "fetched": true
@@ -3930,7 +3930,7 @@
         "price": 97,
         "buyout": 97,
         "listed": 618,
-        "sold": 655,
+        "sold": 653,
         "trend": -29.1,
         "vendor": 16,
         "fetched": true
@@ -3942,7 +3942,7 @@
         "price": 250,
         "buyout": 250,
         "listed": 400,
-        "sold": 334,
+        "sold": 330,
         "trend": -7.4,
         "vendor": 25,
         "fetched": true
@@ -3954,7 +3954,7 @@
         "price": 180,
         "buyout": 180,
         "listed": 958,
-        "sold": 792,
+        "sold": 782,
         "trend": 28.3,
         "vendor": 150,
         "fetched": true
@@ -3978,7 +3978,7 @@
         "price": 1000,
         "buyout": 1000,
         "listed": 2035,
-        "sold": 6979,
+        "sold": 7298,
         "trend": -6.0,
         "vendor": 12,
         "fetched": true
@@ -3990,7 +3990,7 @@
         "price": 250,
         "buyout": 250,
         "listed": 1530,
-        "sold": 3951,
+        "sold": 4048,
         "trend": -49.5,
         "vendor": 250,
         "fetched": true
@@ -4002,7 +4002,7 @@
         "price": 1200,
         "buyout": 1200,
         "listed": 1527,
-        "sold": 1736,
+        "sold": 1714,
         "trend": -15.4,
         "vendor": 4,
         "fetched": true
@@ -4050,7 +4050,7 @@
         "price": 6200,
         "buyout": 6200,
         "listed": 1259,
-        "sold": 2815,
+        "sold": 2779,
         "trend": -1.9,
         "vendor": 300,
         "fetched": true
@@ -4062,7 +4062,7 @@
         "price": 43,
         "buyout": 43,
         "listed": 961,
-        "sold": 440,
+        "sold": 435,
         "trend": -15.9,
         "vendor": 25,
         "fetched": true
@@ -4074,7 +4074,7 @@
         "price": 300,
         "buyout": 300,
         "listed": 1197,
-        "sold": 175,
+        "sold": 323,
         "trend": 509.7,
         "vendor": 9,
         "fetched": true
@@ -4098,8 +4098,8 @@
         "price": 400,
         "buyout": 400,
         "listed": 4036,
-        "sold": 6524,
-        "trend": -15.8,
+        "sold": 6605,
+        "trend": -14.5,
         "vendor": 125,
         "fetched": true
       },
@@ -4122,7 +4122,7 @@
         "price": 28,
         "buyout": 28,
         "listed": 2674,
-        "sold": 1468,
+        "sold": 1476,
         "trend": -39.1,
         "vendor": 5,
         "fetched": true
@@ -4134,7 +4134,7 @@
         "price": 120,
         "buyout": 120,
         "listed": 117,
-        "sold": 259,
+        "sold": 255,
         "trend": -41.8,
         "vendor": 3,
         "fetched": true
@@ -4146,7 +4146,7 @@
         "price": 1700,
         "buyout": 1700,
         "listed": 5664,
-        "sold": 2631,
+        "sold": 2705,
         "trend": 4.0,
         "vendor": 25,
         "fetched": true
@@ -4158,8 +4158,8 @@
         "price": 740,
         "buyout": 740,
         "listed": 448,
-        "sold": 375,
-        "trend": -10.5,
+        "sold": 371,
+        "trend": -10.2,
         "vendor": 71,
         "fetched": true
       },
@@ -4170,8 +4170,8 @@
         "price": 980,
         "buyout": 980,
         "listed": 481,
-        "sold": 286,
-        "trend": -1.0,
+        "sold": 283,
+        "trend": -0.9,
         "vendor": 312,
         "fetched": true
       },
@@ -4182,7 +4182,7 @@
         "price": 550,
         "buyout": 550,
         "listed": 1645,
-        "sold": 1918,
+        "sold": 1893,
         "trend": 262.2,
         "vendor": 150,
         "fetched": true
@@ -4194,7 +4194,7 @@
         "price": 1000,
         "buyout": 1000,
         "listed": 988,
-        "sold": 166,
+        "sold": 164,
         "trend": -4.3,
         "vendor": 18,
         "fetched": true
@@ -4206,7 +4206,7 @@
         "price": 190,
         "buyout": 190,
         "listed": 4426,
-        "sold": 3279,
+        "sold": 3237,
         "trend": -27.0,
         "vendor": 10,
         "fetched": true
@@ -4218,7 +4218,7 @@
         "price": 94,
         "buyout": 94,
         "listed": 360,
-        "sold": 887,
+        "sold": 882,
         "trend": 1.0,
         "vendor": 95,
         "fetched": true
@@ -4230,7 +4230,7 @@
         "price": 1000,
         "buyout": 1000,
         "listed": 3937,
-        "sold": 1557,
+        "sold": 1699,
         "trend": -18.3,
         "vendor": 250,
         "fetched": true
@@ -4242,7 +4242,7 @@
         "price": 340,
         "buyout": 340,
         "listed": 2885,
-        "sold": 6559,
+        "sold": 6475,
         "trend": -13.2,
         "vendor": 150,
         "fetched": true
@@ -4254,7 +4254,7 @@
         "price": 150,
         "buyout": 150,
         "listed": 1425,
-        "sold": 878,
+        "sold": 928,
         "trend": -18.1,
         "vendor": 85,
         "fetched": true
@@ -4278,7 +4278,7 @@
         "price": 76,
         "buyout": 76,
         "listed": 866,
-        "sold": 1388,
+        "sold": 1370,
         "trend": 15.5,
         "vendor": 12,
         "fetched": true
@@ -4290,8 +4290,8 @@
         "price": 390,
         "buyout": 390,
         "listed": 1144,
-        "sold": 749,
-        "trend": -23.7,
+        "sold": 739,
+        "trend": -23.3,
         "vendor": 15,
         "fetched": true
       },
@@ -4302,7 +4302,7 @@
         "price": 110,
         "buyout": 110,
         "listed": 59,
-        "sold": 424,
+        "sold": 419,
         "trend": -15.8,
         "vendor": 25,
         "fetched": true
@@ -4314,7 +4314,7 @@
         "price": 35,
         "buyout": 35,
         "listed": 274,
-        "sold": 537,
+        "sold": 612,
         "trend": -37.1,
         "vendor": 27,
         "fetched": true
@@ -4338,7 +4338,7 @@
         "price": 420,
         "buyout": 420,
         "listed": 4664,
-        "sold": 1968,
+        "sold": 2023,
         "trend": -11.7,
         "vendor": 8,
         "fetched": true
@@ -4350,7 +4350,7 @@
         "price": 550,
         "buyout": 550,
         "listed": 335,
-        "sold": 764,
+        "sold": 754,
         "trend": -9.0,
         "vendor": 300,
         "fetched": true
@@ -4362,7 +4362,7 @@
         "price": 530,
         "buyout": 530,
         "listed": 298,
-        "sold": 431,
+        "sold": 425,
         "trend": -35.5,
         "vendor": 112,
         "fetched": true
@@ -4374,7 +4374,7 @@
         "price": 890,
         "buyout": 890,
         "listed": 88,
-        "sold": 706,
+        "sold": 697,
         "trend": -13.8,
         "vendor": 300,
         "fetched": true
@@ -4386,7 +4386,7 @@
         "price": 74,
         "buyout": 74,
         "listed": 235,
-        "sold": 826,
+        "sold": 827,
         "trend": -8.2,
         "vendor": 10,
         "fetched": true
@@ -4398,7 +4398,7 @@
         "price": 9,
         "buyout": 9,
         "listed": 160,
-        "sold": 614,
+        "sold": 607,
         "trend": 10.0,
         "vendor": null,
         "fetched": true
@@ -4434,7 +4434,7 @@
         "price": 500,
         "buyout": 500,
         "listed": 105,
-        "sold": 197,
+        "sold": 194,
         "trend": -8.6,
         "vendor": 125,
         "fetched": true
@@ -4458,7 +4458,7 @@
         "price": 36,
         "buyout": 36,
         "listed": 2655,
-        "sold": 5820,
+        "sold": 5745,
         "trend": -34.5,
         "vendor": 10,
         "fetched": true
@@ -4470,7 +4470,7 @@
         "price": 400,
         "buyout": 400,
         "listed": 139,
-        "sold": 221,
+        "sold": 218,
         "trend": -7.0,
         "vendor": 312,
         "fetched": true
@@ -4482,8 +4482,8 @@
         "price": 99,
         "buyout": 99,
         "listed": 561,
-        "sold": 839,
-        "trend": -27.3,
+        "sold": 873,
+        "trend": -27.0,
         "vendor": 100,
         "fetched": true
       },
@@ -4494,7 +4494,7 @@
         "price": 24,
         "buyout": 24,
         "listed": 385,
-        "sold": 1134,
+        "sold": 1119,
         "trend": -31.0,
         "vendor": 6,
         "fetched": true
@@ -4506,7 +4506,7 @@
         "price": 2700,
         "buyout": 2700,
         "listed": 52,
-        "sold": 196,
+        "sold": 209,
         "trend": -13.8,
         "vendor": null,
         "fetched": true
@@ -4518,7 +4518,7 @@
         "price": 770,
         "buyout": 770,
         "listed": 1172,
-        "sold": 836,
+        "sold": 837,
         "trend": -6.3,
         "vendor": 300,
         "fetched": true
@@ -4530,7 +4530,7 @@
         "price": 39,
         "buyout": 39,
         "listed": 571,
-        "sold": 819,
+        "sold": 812,
         "trend": 111.4,
         "vendor": 10,
         "fetched": true
@@ -4542,7 +4542,7 @@
         "price": 450,
         "buyout": 450,
         "listed": 611,
-        "sold": 94,
+        "sold": 93,
         "trend": -27.1,
         "vendor": 7,
         "fetched": true
@@ -4554,7 +4554,7 @@
         "price": 110,
         "buyout": 110,
         "listed": 2838,
-        "sold": 1922,
+        "sold": 1897,
         "trend": -55.2,
         "vendor": 75,
         "fetched": true
@@ -4566,7 +4566,7 @@
         "price": 1700,
         "buyout": 1700,
         "listed": 640,
-        "sold": 1676,
+        "sold": 1654,
         "trend": 17.6,
         "vendor": 15,
         "fetched": true
@@ -4578,7 +4578,7 @@
         "price": 490,
         "buyout": 490,
         "listed": 368,
-        "sold": 281,
+        "sold": 277,
         "trend": -1.6,
         "vendor": 95,
         "fetched": true
@@ -4590,7 +4590,7 @@
         "price": 140,
         "buyout": 140,
         "listed": 2126,
-        "sold": 1582,
+        "sold": 1562,
         "trend": -18.6,
         "vendor": 24,
         "fetched": true
@@ -4602,7 +4602,7 @@
         "price": 570,
         "buyout": 570,
         "listed": 380,
-        "sold": 323,
+        "sold": 325,
         "trend": 15.3,
         "vendor": 95,
         "fetched": true
@@ -4614,7 +4614,7 @@
         "price": 86,
         "buyout": 86,
         "listed": 7177,
-        "sold": 12572,
+        "sold": 12447,
         "trend": 46.5,
         "vendor": 75,
         "fetched": true
@@ -4626,7 +4626,7 @@
         "price": 190,
         "buyout": 190,
         "listed": 2187,
-        "sold": 1261,
+        "sold": 1260,
         "trend": -43.5,
         "vendor": 55,
         "fetched": true
@@ -4638,7 +4638,7 @@
         "price": 890,
         "buyout": 890,
         "listed": 3987,
-        "sold": 3162,
+        "sold": 3146,
         "trend": 2.2,
         "vendor": 14,
         "fetched": true
@@ -4650,7 +4650,7 @@
         "price": 64,
         "buyout": 64,
         "listed": 391,
-        "sold": 216,
+        "sold": 236,
         "trend": -42.9,
         "vendor": 3,
         "fetched": true
@@ -4662,7 +4662,7 @@
         "price": 39,
         "buyout": 39,
         "listed": 4732,
-        "sold": 4179,
+        "sold": 4125,
         "trend": 18.0,
         "vendor": 1,
         "fetched": true
@@ -4674,7 +4674,7 @@
         "price": 29,
         "buyout": 29,
         "listed": 7907,
-        "sold": 9649,
+        "sold": 10883,
         "trend": -59.1,
         "vendor": 20,
         "fetched": true
@@ -4686,7 +4686,7 @@
         "price": 900,
         "buyout": 900,
         "listed": 508,
-        "sold": 3518,
+        "sold": 3473,
         "trend": -13.6,
         "vendor": 4,
         "fetched": true
@@ -4698,7 +4698,7 @@
         "price": 71,
         "buyout": 71,
         "listed": 565,
-        "sold": 918,
+        "sold": 906,
         "trend": -30.9,
         "vendor": 25,
         "fetched": true
@@ -4710,7 +4710,7 @@
         "price": 1600,
         "buyout": 1600,
         "listed": 1042,
-        "sold": 533,
+        "sold": 575,
         "trend": 20.3,
         "vendor": 18,
         "fetched": true
@@ -4722,7 +4722,7 @@
         "price": 6,
         "buyout": 6,
         "listed": 2357,
-        "sold": 5883,
+        "sold": 5808,
         "trend": -25.0,
         "vendor": 1,
         "fetched": true
@@ -4734,8 +4734,8 @@
         "price": 190,
         "buyout": 190,
         "listed": 580,
-        "sold": 1469,
-        "trend": -21.3,
+        "sold": 1490,
+        "trend": -21.0,
         "vendor": 6,
         "fetched": true
       },
@@ -4759,7 +4759,7 @@
         "price": 200,
         "buyout": 200,
         "listed": 224,
-        "sold": 1146,
+        "sold": 1133,
         "trend": -17.6,
         "vendor": 100,
         "fetched": true
@@ -4771,7 +4771,7 @@
         "price": 270,
         "buyout": 270,
         "listed": 3663,
-        "sold": 5987,
+        "sold": 5909,
         "trend": -19.1,
         "vendor": 200,
         "fetched": true
@@ -4783,7 +4783,7 @@
         "price": 500,
         "buyout": 500,
         "listed": 13100,
-        "sold": 36769,
+        "sold": 36316,
         "trend": 7.2,
         "vendor": 150,
         "fetched": true
@@ -4795,7 +4795,7 @@
         "price": 510,
         "buyout": 510,
         "listed": 1262,
-        "sold": 603,
+        "sold": 596,
         "trend": 1.2,
         "vendor": 1,
         "fetched": true
@@ -4807,7 +4807,7 @@
         "price": 300,
         "buyout": 300,
         "listed": 198,
-        "sold": 11036,
+        "sold": 11118,
         "trend": 28.9,
         "vendor": 16,
         "fetched": true
@@ -4819,7 +4819,7 @@
         "price": 46,
         "buyout": 46,
         "listed": 676,
-        "sold": 3304,
+        "sold": 3262,
         "trend": -33.8,
         "vendor": 28,
         "fetched": true
@@ -4831,7 +4831,7 @@
         "price": 130,
         "buyout": 130,
         "listed": 240,
-        "sold": 197,
+        "sold": 195,
         "trend": -2.2,
         "vendor": 125,
         "fetched": true
@@ -4843,7 +4843,7 @@
         "price": 350,
         "buyout": 350,
         "listed": 1714,
-        "sold": 7329,
+        "sold": 7270,
         "trend": -8.6,
         "vendor": 87,
         "fetched": true
@@ -4855,7 +4855,7 @@
         "price": 400,
         "buyout": 400,
         "listed": 34,
-        "sold": 124,
+        "sold": 125,
         "trend": -24.7,
         "vendor": 300,
         "fetched": true
@@ -4867,7 +4867,7 @@
         "price": 160,
         "buyout": 160,
         "listed": 2125,
-        "sold": 334,
+        "sold": 440,
         "trend": -21.5,
         "vendor": 12,
         "fetched": true
@@ -4879,7 +4879,7 @@
         "price": 250,
         "buyout": 250,
         "listed": 308,
-        "sold": 561,
+        "sold": 554,
         "trend": 9.7,
         "vendor": 1,
         "fetched": true
@@ -4891,7 +4891,7 @@
         "price": 16,
         "buyout": 16,
         "listed": 15300,
-        "sold": 13094,
+        "sold": 13590,
         "trend": -27.3,
         "vendor": 10,
         "fetched": true
@@ -4903,7 +4903,7 @@
         "price": 150,
         "buyout": 150,
         "listed": 76,
-        "sold": 71,
+        "sold": 70,
         "trend": 26.8,
         "vendor": 100,
         "fetched": true
@@ -4915,7 +4915,7 @@
         "price": 480,
         "buyout": 480,
         "listed": 426,
-        "sold": 918,
+        "sold": 906,
         "trend": -1.6,
         "vendor": 75,
         "fetched": true
@@ -4927,7 +4927,7 @@
         "price": 220,
         "buyout": 220,
         "listed": 1057,
-        "sold": 386,
+        "sold": 381,
         "trend": -16.4,
         "vendor": 8,
         "fetched": true
@@ -4939,7 +4939,7 @@
         "price": 440,
         "buyout": 440,
         "listed": 1863,
-        "sold": 1545,
+        "sold": 1729,
         "trend": -26.0,
         "vendor": 12,
         "fetched": true
@@ -4951,7 +4951,7 @@
         "price": 1400,
         "buyout": 1400,
         "listed": 2939,
-        "sold": 494,
+        "sold": 488,
         "trend": -5.4,
         "vendor": 10,
         "fetched": true
@@ -4975,7 +4975,7 @@
         "price": 890,
         "buyout": 890,
         "listed": 47,
-        "sold": 136,
+        "sold": 139,
         "trend": -21.4,
         "vendor": 125,
         "fetched": true
@@ -4987,7 +4987,7 @@
         "price": 39,
         "buyout": 39,
         "listed": 2335,
-        "sold": 1448,
+        "sold": 1517,
         "trend": 0.0,
         "vendor": 3,
         "fetched": true
@@ -4999,7 +4999,7 @@
         "price": 150,
         "buyout": 150,
         "listed": 355,
-        "sold": 8730,
+        "sold": 8669,
         "trend": 2.4,
         "vendor": 71,
         "fetched": true
@@ -5011,7 +5011,7 @@
         "price": 300,
         "buyout": 300,
         "listed": 1785,
-        "sold": 4811,
+        "sold": 4749,
         "trend": -16.3,
         "vendor": 87,
         "fetched": true
@@ -5023,7 +5023,7 @@
         "price": 1700,
         "buyout": 1700,
         "listed": 536,
-        "sold": 351,
+        "sold": 347,
         "trend": 35.1,
         "vendor": 10,
         "fetched": true
@@ -5035,7 +5035,7 @@
         "price": 96,
         "buyout": 96,
         "listed": 2639,
-        "sold": 1579,
+        "sold": 1691,
         "trend": -7.0,
         "vendor": 1,
         "fetched": true
@@ -5047,7 +5047,7 @@
         "price": 14,
         "buyout": 14,
         "listed": 951,
-        "sold": 4244,
+        "sold": 4189,
         "trend": -59.5,
         "vendor": 2,
         "fetched": true
@@ -5059,7 +5059,7 @@
         "price": 200,
         "buyout": 200,
         "listed": 2330,
-        "sold": 2324,
+        "sold": 2588,
         "trend": 2.7,
         "vendor": 6,
         "fetched": true
@@ -5071,7 +5071,7 @@
         "price": 390,
         "buyout": 390,
         "listed": 1104,
-        "sold": 1092,
+        "sold": 1297,
         "trend": -16.8,
         "vendor": 125,
         "fetched": true
@@ -5083,7 +5083,7 @@
         "price": 10,
         "buyout": 10,
         "listed": 2015,
-        "sold": 363,
+        "sold": 358,
         "trend": -26.9,
         "vendor": 2,
         "fetched": true
@@ -5095,7 +5095,7 @@
         "price": 5,
         "buyout": 5,
         "listed": 2978,
-        "sold": 5262,
+        "sold": 5194,
         "trend": 593.3,
         "vendor": 1,
         "fetched": true
@@ -5107,7 +5107,7 @@
         "price": 230,
         "buyout": 230,
         "listed": 399,
-        "sold": 2076,
+        "sold": 2049,
         "trend": -9.6,
         "vendor": 4,
         "fetched": true
@@ -5119,7 +5119,7 @@
         "price": 85,
         "buyout": 85,
         "listed": 9007,
-        "sold": 2582,
+        "sold": 2549,
         "trend": -44.2,
         "vendor": 10,
         "fetched": true
@@ -5131,7 +5131,7 @@
         "price": 70,
         "buyout": 70,
         "listed": 1350,
-        "sold": 811,
+        "sold": 800,
         "trend": -2.8,
         "vendor": 70,
         "fetched": true
@@ -5143,7 +5143,7 @@
         "price": 3,
         "buyout": 3,
         "listed": 3057,
-        "sold": 2351,
+        "sold": 2320,
         "trend": -33.3,
         "vendor": 2,
         "fetched": true
@@ -5155,7 +5155,7 @@
         "price": 36,
         "buyout": 36,
         "listed": 2069,
-        "sold": 2840,
+        "sold": 2803,
         "trend": -21.3,
         "vendor": 4,
         "fetched": true
@@ -5167,7 +5167,7 @@
         "price": 6,
         "buyout": 6,
         "listed": 3084,
-        "sold": 2641,
+        "sold": 2629,
         "trend": 82.4,
         "vendor": 4,
         "fetched": true
@@ -5179,8 +5179,8 @@
         "price": 530,
         "buyout": 530,
         "listed": 1552,
-        "sold": 2857,
-        "trend": -6.4,
+        "sold": 2833,
+        "trend": -6.3,
         "vendor": 25,
         "fetched": true
       },
@@ -5191,7 +5191,7 @@
         "price": 32,
         "buyout": 32,
         "listed": 751,
-        "sold": 1298,
+        "sold": 1322,
         "trend": -31.0,
         "vendor": 1,
         "fetched": true
@@ -5203,7 +5203,7 @@
         "price": 160,
         "buyout": 160,
         "listed": 247,
-        "sold": 767,
+        "sold": 760,
         "trend": -12.6,
         "vendor": 160,
         "fetched": true
@@ -5215,7 +5215,7 @@
         "price": 78,
         "buyout": 78,
         "listed": 731,
-        "sold": 5465,
+        "sold": 5554,
         "trend": -18.4,
         "vendor": 4,
         "fetched": true
@@ -5239,7 +5239,7 @@
         "price": 430,
         "buyout": 430,
         "listed": 1486,
-        "sold": 3317,
+        "sold": 3329,
         "trend": -18.9,
         "vendor": 10,
         "fetched": true
@@ -5251,7 +5251,7 @@
         "price": 1000,
         "buyout": 1000,
         "listed": 4323,
-        "sold": 5876,
+        "sold": 5936,
         "trend": -4.7,
         "vendor": 5,
         "fetched": true
@@ -5263,7 +5263,7 @@
         "price": 120,
         "buyout": 120,
         "listed": 1102,
-        "sold": 5542,
+        "sold": 5501,
         "trend": -9.4,
         "vendor": 87,
         "fetched": true
@@ -5275,7 +5275,7 @@
         "price": 190,
         "buyout": 190,
         "listed": 109,
-        "sold": 165,
+        "sold": 163,
         "trend": -15.4,
         "vendor": 150,
         "fetched": true
@@ -5287,7 +5287,7 @@
         "price": 9,
         "buyout": 9,
         "listed": 1240,
-        "sold": 2871,
+        "sold": 2834,
         "trend": -16.7,
         "vendor": 1,
         "fetched": true
@@ -5300,7 +5300,7 @@
         "buyout": null,
         "listed": null,
         "sold": null,
-        "trend": -32.8,
+        "trend": -36.1,
         "vendor": 12,
         "price_carried": true,
         "fetched": true
@@ -5312,8 +5312,8 @@
         "price": 340,
         "buyout": 340,
         "listed": 403,
-        "sold": 473,
-        "trend": -32.4,
+        "sold": 476,
+        "trend": -32.0,
         "vendor": 300,
         "fetched": true
       },
@@ -5324,7 +5324,7 @@
         "price": 40,
         "buyout": 40,
         "listed": 809,
-        "sold": 1565,
+        "sold": 1547,
         "trend": 14.0,
         "vendor": 6,
         "fetched": true
@@ -5348,7 +5348,7 @@
         "price": 9,
         "buyout": 9,
         "listed": 1695,
-        "sold": 2213,
+        "sold": 2184,
         "trend": -69.0,
         "vendor": 6,
         "fetched": true
@@ -5360,7 +5360,7 @@
         "price": 490,
         "buyout": 490,
         "listed": 191,
-        "sold": 200,
+        "sold": 204,
         "trend": -13.5,
         "vendor": 1,
         "fetched": true
@@ -5385,7 +5385,7 @@
         "price": 260,
         "buyout": 260,
         "listed": 1020,
-        "sold": 869,
+        "sold": 858,
         "trend": -41.0,
         "vendor": 15,
         "fetched": true
@@ -5397,7 +5397,7 @@
         "price": 500,
         "buyout": 500,
         "listed": 139,
-        "sold": 515,
+        "sold": 523,
         "trend": -28.5,
         "vendor": 18,
         "fetched": true
@@ -5409,7 +5409,7 @@
         "price": 1100,
         "buyout": 1100,
         "listed": 6600,
-        "sold": 4050,
+        "sold": 3998,
         "trend": -18.4,
         "vendor": 1,
         "fetched": true
@@ -5421,7 +5421,7 @@
         "price": 420,
         "buyout": 420,
         "listed": 646,
-        "sold": 848,
+        "sold": 837,
         "trend": 17.9,
         "vendor": 125,
         "fetched": true
@@ -5433,7 +5433,7 @@
         "price": 4600,
         "buyout": 4600,
         "listed": 1133,
-        "sold": 2004,
+        "sold": 2015,
         "trend": 2.2,
         "vendor": 175,
         "fetched": true
@@ -5445,7 +5445,7 @@
         "price": 900,
         "buyout": 900,
         "listed": 159,
-        "sold": 1166,
+        "sold": 1151,
         "trend": -21.9,
         "vendor": 5,
         "fetched": true
@@ -5457,7 +5457,7 @@
         "price": 1500,
         "buyout": 1500,
         "listed": 1857,
-        "sold": 1108,
+        "sold": 1095,
         "trend": 6.6,
         "vendor": 150,
         "fetched": true
@@ -5469,7 +5469,7 @@
         "price": 1200,
         "buyout": 1200,
         "listed": 740,
-        "sold": 831,
+        "sold": 834,
         "trend": -8.6,
         "vendor": 6,
         "fetched": true
@@ -5481,7 +5481,7 @@
         "price": 1100,
         "buyout": 1100,
         "listed": 233,
-        "sold": 1955,
+        "sold": 2016,
         "trend": -7.1,
         "vendor": 5,
         "fetched": true
@@ -5493,7 +5493,7 @@
         "price": 400,
         "buyout": 400,
         "listed": 1013,
-        "sold": 93,
+        "sold": 92,
         "trend": -15.0,
         "vendor": 8,
         "fetched": true
@@ -5517,7 +5517,7 @@
         "price": 140,
         "buyout": 140,
         "listed": 1496,
-        "sold": 353,
+        "sold": 349,
         "trend": -11.9,
         "vendor": 100,
         "fetched": true
@@ -5529,7 +5529,7 @@
         "price": 25,
         "buyout": 25,
         "listed": 30,
-        "sold": 561,
+        "sold": 559,
         "trend": 66.7,
         "vendor": 1,
         "fetched": true
@@ -5541,7 +5541,7 @@
         "price": 280,
         "buyout": 280,
         "listed": 1416,
-        "sold": 481,
+        "sold": 475,
         "trend": 4.2,
         "vendor": 50,
         "fetched": true
@@ -5553,7 +5553,7 @@
         "price": 200,
         "buyout": 200,
         "listed": 214,
-        "sold": 284,
+        "sold": 280,
         "trend": -19.6,
         "vendor": 30,
         "fetched": true
@@ -5577,7 +5577,7 @@
         "price": 350,
         "buyout": 350,
         "listed": 1030,
-        "sold": 464,
+        "sold": 458,
         "trend": 9.4,
         "vendor": 1,
         "fetched": true
@@ -5589,7 +5589,7 @@
         "price": 43,
         "buyout": 43,
         "listed": 590,
-        "sold": 1025,
+        "sold": 1030,
         "trend": -20.0,
         "vendor": 1,
         "fetched": true
@@ -5601,7 +5601,7 @@
         "price": 130,
         "buyout": 130,
         "listed": 10300,
-        "sold": 8000,
+        "sold": 7898,
         "trend": -6.8,
         "vendor": 4,
         "fetched": true
@@ -5613,7 +5613,7 @@
         "price": 7400,
         "buyout": 7400,
         "listed": 1547,
-        "sold": 3070,
+        "sold": 3031,
         "trend": -4.8,
         "vendor": 250,
         "fetched": true
@@ -5625,7 +5625,7 @@
         "price": 7,
         "buyout": 7,
         "listed": 1601,
-        "sold": 1640,
+        "sold": 1736,
         "trend": -56.9,
         "vendor": 3,
         "fetched": true
@@ -5637,7 +5637,7 @@
         "price": 99,
         "buyout": 99,
         "listed": 278,
-        "sold": 901,
+        "sold": 890,
         "trend": -16.3,
         "vendor": 82,
         "fetched": true
@@ -5649,7 +5649,7 @@
         "price": 76,
         "buyout": 76,
         "listed": 180,
-        "sold": 144,
+        "sold": 162,
         "trend": -32.1,
         "vendor": 6,
         "fetched": true
@@ -5661,7 +5661,7 @@
         "price": 4900,
         "buyout": 4900,
         "listed": 1207,
-        "sold": 1026,
+        "sold": 1013,
         "trend": 20.1,
         "vendor": 250,
         "fetched": true
@@ -5685,7 +5685,7 @@
         "price": 600,
         "buyout": 600,
         "listed": 2546,
-        "sold": 1230,
+        "sold": 1628,
         "trend": -14.9,
         "vendor": 40,
         "fetched": true
@@ -5709,7 +5709,7 @@
         "price": 400,
         "buyout": 400,
         "listed": 29,
-        "sold": 111,
+        "sold": 110,
         "trend": -0.2,
         "vendor": 12,
         "fetched": true
@@ -5721,7 +5721,7 @@
         "price": 190,
         "buyout": 190,
         "listed": 2136,
-        "sold": 5722,
+        "sold": 5649,
         "trend": -1.6,
         "vendor": 40,
         "fetched": true
@@ -5733,7 +5733,7 @@
         "price": 320,
         "buyout": 320,
         "listed": 614,
-        "sold": 513,
+        "sold": 509,
         "trend": 12.5,
         "vendor": 300,
         "fetched": true
@@ -5757,7 +5757,7 @@
         "price": 990,
         "buyout": 990,
         "listed": 628,
-        "sold": 125,
+        "sold": 123,
         "trend": -22.5,
         "vendor": 300,
         "fetched": true
@@ -5769,7 +5769,7 @@
         "price": 600,
         "buyout": 600,
         "listed": 594,
-        "sold": 338,
+        "sold": 352,
         "trend": 242.9,
         "vendor": 10,
         "fetched": true
@@ -5781,7 +5781,7 @@
         "price": 6400,
         "buyout": 6400,
         "listed": 151,
-        "sold": 88,
+        "sold": 87,
         "trend": -27.5,
         "vendor": 1,
         "fetched": true
@@ -5793,7 +5793,7 @@
         "price": 18,
         "buyout": 18,
         "listed": 2102,
-        "sold": 2635,
+        "sold": 2601,
         "trend": -54.5,
         "vendor": 16,
         "fetched": true
@@ -5805,7 +5805,7 @@
         "price": 380,
         "buyout": 380,
         "listed": 185,
-        "sold": 395,
+        "sold": 406,
         "trend": -11.2,
         "vendor": 300,
         "fetched": true
@@ -5817,7 +5817,7 @@
         "price": 10000,
         "buyout": 10000,
         "listed": 26,
-        "sold": 58,
+        "sold": 57,
         "trend": 101.4,
         "vendor": 200,
         "fetched": true
@@ -5829,7 +5829,7 @@
         "price": 100,
         "buyout": 100,
         "listed": 1780,
-        "sold": 5052,
+        "sold": 5059,
         "trend": -9.9,
         "vendor": 5,
         "fetched": true
@@ -5841,7 +5841,7 @@
         "price": 400,
         "buyout": 400,
         "listed": 3602,
-        "sold": 7074,
+        "sold": 6983,
         "trend": -11.9,
         "vendor": 30,
         "fetched": true
@@ -5853,7 +5853,7 @@
         "price": 1900,
         "buyout": 1900,
         "listed": 251,
-        "sold": 1044,
+        "sold": 1111,
         "trend": -1.1,
         "vendor": 10,
         "fetched": true
@@ -5865,7 +5865,7 @@
         "price": 600,
         "buyout": 600,
         "listed": 1299,
-        "sold": 931,
+        "sold": 1187,
         "trend": 10.3,
         "vendor": 9,
         "fetched": true
@@ -5877,7 +5877,7 @@
         "price": 420,
         "buyout": 420,
         "listed": 171,
-        "sold": 255,
+        "sold": 276,
         "trend": 154.5,
         "vendor": 18,
         "fetched": true
@@ -5889,7 +5889,7 @@
         "price": 150,
         "buyout": 150,
         "listed": 4178,
-        "sold": 2541,
+        "sold": 2685,
         "trend": 116.0,
         "vendor": 17,
         "fetched": true
@@ -5901,7 +5901,7 @@
         "price": 140,
         "buyout": 140,
         "listed": 1103,
-        "sold": 1508,
+        "sold": 1536,
         "trend": -17.6,
         "vendor": 4,
         "fetched": true
@@ -5913,7 +5913,7 @@
         "price": 380,
         "buyout": 380,
         "listed": 401,
-        "sold": 283,
+        "sold": 279,
         "trend": 7.3,
         "vendor": 75,
         "fetched": true
@@ -5925,8 +5925,8 @@
         "price": 920,
         "buyout": 920,
         "listed": 4133,
-        "sold": 17230,
-        "trend": -11.8,
+        "sold": 17333,
+        "trend": -11.2,
         "vendor": 60,
         "fetched": true
       },
@@ -5937,7 +5937,7 @@
         "price": 1400,
         "buyout": 1400,
         "listed": 1011,
-        "sold": 460,
+        "sold": 454,
         "trend": -40.6,
         "vendor": 1,
         "fetched": true
@@ -5961,7 +5961,7 @@
         "price": 110,
         "buyout": 110,
         "listed": 802,
-        "sold": 1209,
+        "sold": 1197,
         "trend": -47.1,
         "vendor": 50,
         "fetched": true
@@ -5985,8 +5985,8 @@
         "price": 2800,
         "buyout": 2800,
         "listed": 505,
-        "sold": 1601,
-        "trend": 107.3,
+        "sold": 1616,
+        "trend": 108.1,
         "vendor": 40,
         "fetched": true
       },
@@ -5997,7 +5997,7 @@
         "price": 650,
         "buyout": 650,
         "listed": 4042,
-        "sold": 10500,
+        "sold": 10378,
         "trend": -22.5,
         "vendor": 15,
         "fetched": true
@@ -6009,7 +6009,7 @@
         "price": 64,
         "buyout": 64,
         "listed": 2792,
-        "sold": 9554,
+        "sold": 9431,
         "trend": -16.8,
         "vendor": 22,
         "fetched": true
@@ -6021,8 +6021,8 @@
         "price": 480,
         "buyout": 480,
         "listed": 951,
-        "sold": 304,
-        "trend": -26.6,
+        "sold": 309,
+        "trend": -26.3,
         "vendor": 300,
         "fetched": true
       },
@@ -6033,7 +6033,7 @@
         "price": 240,
         "buyout": 240,
         "listed": 76,
-        "sold": 147,
+        "sold": 150,
         "trend": -15.9,
         "vendor": 10,
         "fetched": true
@@ -6045,7 +6045,7 @@
         "price": 1300,
         "buyout": 1300,
         "listed": 610,
-        "sold": 3257,
+        "sold": 3296,
         "trend": -9.2,
         "vendor": 112,
         "fetched": true
@@ -6057,7 +6057,7 @@
         "price": 110,
         "buyout": 110,
         "listed": 1285,
-        "sold": 5378,
+        "sold": 5308,
         "trend": -16.6,
         "vendor": 25,
         "fetched": true
@@ -6069,8 +6069,8 @@
         "price": 230,
         "buyout": 230,
         "listed": 3277,
-        "sold": 5996,
-        "trend": -30.5,
+        "sold": 5971,
+        "trend": -30.3,
         "vendor": 150,
         "fetched": true
       },
@@ -6081,7 +6081,7 @@
         "price": 420,
         "buyout": 420,
         "listed": 1094,
-        "sold": 1899,
+        "sold": 1881,
         "trend": -10.6,
         "vendor": 300,
         "fetched": true
@@ -6093,7 +6093,7 @@
         "price": 570,
         "buyout": 570,
         "listed": 4025,
-        "sold": 4124,
+        "sold": 4071,
         "trend": -31.2,
         "vendor": 30,
         "fetched": true
@@ -6106,7 +6106,7 @@
         "buyout": null,
         "listed": null,
         "sold": null,
-        "trend": 6.7,
+        "trend": 80.1,
         "vendor": 28,
         "price_carried": true,
         "fetched": true
@@ -6118,7 +6118,7 @@
         "price": 1000,
         "buyout": 1000,
         "listed": 1227,
-        "sold": 5246,
+        "sold": 5338,
         "trend": -18.1,
         "vendor": 87,
         "fetched": true
@@ -6130,7 +6130,7 @@
         "price": 1400,
         "buyout": 1400,
         "listed": 274,
-        "sold": 604,
+        "sold": 596,
         "trend": -10.7,
         "vendor": 78,
         "fetched": true
@@ -6142,7 +6142,7 @@
         "price": 950,
         "buyout": 950,
         "listed": 379,
-        "sold": 607,
+        "sold": 610,
         "trend": -21.2,
         "vendor": 1,
         "fetched": true
@@ -6154,7 +6154,7 @@
         "price": 290,
         "buyout": 290,
         "listed": 1423,
-        "sold": 5878,
+        "sold": 5860,
         "trend": -29.8,
         "vendor": 87,
         "fetched": true
@@ -6178,8 +6178,8 @@
         "price": 150,
         "buyout": 150,
         "listed": 1782,
-        "sold": 820,
-        "trend": -19.4,
+        "sold": 813,
+        "trend": -18.6,
         "vendor": 100,
         "fetched": true
       },
@@ -6190,7 +6190,7 @@
         "price": 300,
         "buyout": 300,
         "listed": 26,
-        "sold": 219,
+        "sold": 216,
         "trend": -24.8,
         "vendor": 1,
         "fetched": true
@@ -6202,7 +6202,7 @@
         "price": 490,
         "buyout": 490,
         "listed": 934,
-        "sold": 249,
+        "sold": 245,
         "trend": -4.4,
         "vendor": 100,
         "fetched": true
@@ -6214,7 +6214,7 @@
         "price": 1000,
         "buyout": 1000,
         "listed": 1459,
-        "sold": 1373,
+        "sold": 1355,
         "trend": -4.4,
         "vendor": 4,
         "fetched": true
@@ -6226,7 +6226,7 @@
         "price": 190,
         "buyout": 190,
         "listed": 1503,
-        "sold": 4165,
+        "sold": 4112,
         "trend": -13.7,
         "vendor": 112,
         "fetched": true
@@ -6238,7 +6238,7 @@
         "price": 500,
         "buyout": 500,
         "listed": 459,
-        "sold": 1568,
+        "sold": 1567,
         "trend": -11.7,
         "vendor": 500,
         "fetched": true
@@ -6250,7 +6250,7 @@
         "price": 1400,
         "buyout": 1400,
         "listed": 1215,
-        "sold": 752,
+        "sold": 743,
         "trend": -0.5,
         "vendor": 1,
         "fetched": true
@@ -6262,8 +6262,8 @@
         "price": 380,
         "buyout": 380,
         "listed": 3490,
-        "sold": 4186,
-        "trend": -7.3,
+        "sold": 4132,
+        "trend": -6.1,
         "vendor": null,
         "fetched": true
       },
@@ -6274,8 +6274,8 @@
         "price": 74,
         "buyout": 74,
         "listed": 3494,
-        "sold": 9606,
-        "trend": -26.2,
+        "sold": 9539,
+        "trend": -25.4,
         "vendor": 50,
         "fetched": true
       }
@@ -9236,7 +9236,7 @@
         "price": 8500,
         "buyout": 8500,
         "listed": 10,
-        "sold": 89,
+        "sold": 90,
         "trend": 84.1,
         "vendor": 1200,
         "fetched": true
@@ -9248,7 +9248,7 @@
         "price": 5300,
         "buyout": 5300,
         "listed": 96,
-        "sold": 191,
+        "sold": 188,
         "trend": -9.3,
         "vendor": 2500,
         "fetched": true
@@ -9260,7 +9260,7 @@
         "price": 24000,
         "buyout": 24000,
         "listed": 114,
-        "sold": 32,
+        "sold": 36,
         "trend": 18.4,
         "vendor": null,
         "fetched": true
@@ -9272,7 +9272,7 @@
         "price": 470,
         "buyout": 470,
         "listed": 332,
-        "sold": 984,
+        "sold": 971,
         "trend": 11.4,
         "vendor": 62,
         "fetched": true
@@ -9284,7 +9284,7 @@
         "price": 1200,
         "buyout": 1200,
         "listed": 654,
-        "sold": 1353,
+        "sold": 1386,
         "trend": -22.1,
         "vendor": 1000,
         "fetched": true
@@ -9296,7 +9296,7 @@
         "price": 110000,
         "buyout": 110000,
         "listed": 41,
-        "sold": 35,
+        "sold": 34,
         "trend": 7.2,
         "vendor": 4000,
         "fetched": true
@@ -9308,7 +9308,7 @@
         "price": 230000,
         "buyout": 230000,
         "listed": 291,
-        "sold": 959,
+        "sold": 957,
         "trend": -2.2,
         "vendor": 5000,
         "fetched": true
@@ -9344,7 +9344,7 @@
         "price": 12000,
         "buyout": 12000,
         "listed": 474,
-        "sold": 253,
+        "sold": 250,
         "trend": -21.8,
         "vendor": 10000,
         "fetched": true
@@ -9356,7 +9356,7 @@
         "price": 3400,
         "buyout": 3400,
         "listed": 285,
-        "sold": 932,
+        "sold": 964,
         "trend": -15.0,
         "vendor": 3000,
         "fetched": true
@@ -9368,7 +9368,7 @@
         "price": 300,
         "buyout": 300,
         "listed": 1808,
-        "sold": 1813,
+        "sold": 1791,
         "trend": -41.4,
         "vendor": 250,
         "fetched": true
@@ -9392,7 +9392,7 @@
         "price": 500,
         "buyout": 500,
         "listed": 355,
-        "sold": 949,
+        "sold": 1014,
         "trend": -0.2,
         "vendor": 500,
         "fetched": true
@@ -9404,8 +9404,8 @@
         "price": 4000,
         "buyout": 4000,
         "listed": 216,
-        "sold": 304,
-        "trend": 107.3,
+        "sold": 328,
+        "trend": 97.7,
         "vendor": 750,
         "fetched": true
       },
@@ -9440,7 +9440,7 @@
         "price": 1700,
         "buyout": 1700,
         "listed": 562,
-        "sold": 268,
+        "sold": 266,
         "trend": 47.3,
         "vendor": 1000,
         "fetched": true
@@ -9500,7 +9500,7 @@
         "price": 68,
         "buyout": 68,
         "listed": 39,
-        "sold": 74,
+        "sold": 73,
         "trend": 0.0,
         "vendor": 5,
         "fetched": true
@@ -9512,7 +9512,7 @@
         "price": 4500,
         "buyout": 4500,
         "listed": 505,
-        "sold": 464,
+        "sold": 459,
         "trend": -19.0,
         "vendor": 50,
         "fetched": true
@@ -9536,8 +9536,8 @@
         "price": 137000,
         "buyout": 137000,
         "listed": 222,
-        "sold": 377,
-        "trend": -3.9,
+        "sold": 373,
+        "trend": -3.8,
         "vendor": 7000,
         "fetched": true
       },
@@ -9548,7 +9548,7 @@
         "price": 49,
         "buyout": 49,
         "listed": 2163,
-        "sold": 6585,
+        "sold": 6500,
         "trend": -26.6,
         "vendor": 40,
         "fetched": true
@@ -9560,7 +9560,7 @@
         "price": 2200,
         "buyout": 2200,
         "listed": 2082,
-        "sold": 3333,
+        "sold": 3367,
         "trend": -7.4,
         "vendor": 1250,
         "fetched": true
@@ -9596,7 +9596,7 @@
         "price": 300,
         "buyout": 300,
         "listed": 12100,
-        "sold": 15980,
+        "sold": 16062,
         "trend": -14.9,
         "vendor": 50,
         "fetched": true
@@ -9608,8 +9608,8 @@
         "price": 930,
         "buyout": 930,
         "listed": 479,
-        "sold": 1024,
-        "trend": -10.6,
+        "sold": 1016,
+        "trend": -10.4,
         "vendor": 600,
         "fetched": true
       },
@@ -9620,7 +9620,7 @@
         "price": 450,
         "buyout": 450,
         "listed": 533,
-        "sold": 1361,
+        "sold": 1343,
         "trend": -26.2,
         "vendor": 200,
         "fetched": true
@@ -9632,8 +9632,8 @@
         "price": 900,
         "buyout": 900,
         "listed": 538,
-        "sold": 420,
-        "trend": 11.5,
+        "sold": 415,
+        "trend": 13.6,
         "vendor": 150,
         "fetched": true
       },
@@ -9668,8 +9668,8 @@
         "price": 19000,
         "buyout": 19000,
         "listed": 232,
-        "sold": 808,
-        "trend": -2.4,
+        "sold": 798,
+        "trend": -2.2,
         "vendor": 75,
         "fetched": true
       },
@@ -9680,7 +9680,7 @@
         "price": 970,
         "buyout": 970,
         "listed": 183,
-        "sold": 1244,
+        "sold": 1239,
         "trend": -18.7,
         "vendor": 800,
         "fetched": true
@@ -9716,8 +9716,8 @@
         "price": 220,
         "buyout": 220,
         "listed": 606,
-        "sold": 1589,
-        "trend": 77.2,
+        "sold": 1569,
+        "trend": 79.6,
         "vendor": 12,
         "fetched": true
       },
@@ -9728,7 +9728,7 @@
         "price": 75,
         "buyout": 75,
         "listed": 638,
-        "sold": 393,
+        "sold": 397,
         "trend": -3.8,
         "vendor": 75,
         "fetched": true
@@ -9740,7 +9740,7 @@
         "price": 110,
         "buyout": 110,
         "listed": 3403,
-        "sold": 7075,
+        "sold": 6984,
         "trend": -24.7,
         "vendor": 15,
         "fetched": true
@@ -9752,7 +9752,7 @@
         "price": 90000,
         "buyout": 90000,
         "listed": 16,
-        "sold": 3,
+        "sold": 5,
         "trend": 2.1,
         "vendor": 200,
         "fetched": true
@@ -9764,7 +9764,7 @@
         "price": 5800,
         "buyout": 5800,
         "listed": 17,
-        "sold": 10,
+        "sold": 9,
         "trend": -28.7,
         "vendor": 4000,
         "fetched": true
@@ -9776,8 +9776,8 @@
         "price": 210,
         "buyout": 210,
         "listed": 7527,
-        "sold": 15569,
-        "trend": -33.2,
+        "sold": 15368,
+        "trend": -33.1,
         "vendor": 10,
         "fetched": true
       },
@@ -9788,8 +9788,8 @@
         "price": 750,
         "buyout": 750,
         "listed": 572,
-        "sold": 1489,
-        "trend": -14.7,
+        "sold": 1482,
+        "trend": -14.6,
         "vendor": 50,
         "fetched": true
       },
@@ -9800,7 +9800,7 @@
         "price": 210,
         "buyout": 210,
         "listed": 139,
-        "sold": 2347,
+        "sold": 2317,
         "trend": -54.7,
         "vendor": 120,
         "fetched": true
@@ -9824,7 +9824,7 @@
         "price": 800,
         "buyout": 800,
         "listed": 1018,
-        "sold": 868,
+        "sold": 858,
         "trend": -40.2,
         "vendor": 400,
         "fetched": true
@@ -9836,7 +9836,7 @@
         "price": 3,
         "buyout": 3,
         "listed": 47800,
-        "sold": 51127,
+        "sold": 50468,
         "trend": -25.0,
         "vendor": null,
         "fetched": true
@@ -9848,7 +9848,7 @@
         "price": 1,
         "buyout": 1,
         "listed": 38000,
-        "sold": 23227,
+        "sold": 22928,
         "trend": 0.0,
         "vendor": null,
         "fetched": true
@@ -9860,7 +9860,7 @@
         "price": 5,
         "buyout": 5,
         "listed": 65500,
-        "sold": 68636,
+        "sold": 71478,
         "trend": -14.3,
         "vendor": null,
         "fetched": true
@@ -9872,8 +9872,8 @@
         "price": 9900,
         "buyout": 9900,
         "listed": 24,
-        "sold": 33,
-        "trend": -3.6,
+        "sold": 35,
+        "trend": -3.5,
         "vendor": 2632,
         "fetched": true
       },
@@ -9884,7 +9884,7 @@
         "price": 120,
         "buyout": 120,
         "listed": 211,
-        "sold": 82,
+        "sold": 81,
         "trend": -2.2,
         "vendor": 125,
         "fetched": true
@@ -9896,7 +9896,7 @@
         "price": 48000,
         "buyout": 48000,
         "listed": 665,
-        "sold": 826,
+        "sold": 815,
         "trend": -17.8,
         "vendor": 500,
         "fetched": true
@@ -9908,7 +9908,7 @@
         "price": 36000,
         "buyout": 36000,
         "listed": 301,
-        "sold": 537,
+        "sold": 530,
         "trend": -9.6,
         "vendor": 600,
         "fetched": true
@@ -9920,7 +9920,7 @@
         "price": 25000,
         "buyout": 25000,
         "listed": 464,
-        "sold": 58,
+        "sold": 57,
         "trend": 31.6,
         "vendor": 1250,
         "fetched": true
@@ -9945,7 +9945,7 @@
         "price": 2400,
         "buyout": 2400,
         "listed": 31,
-        "sold": 42,
+        "sold": 43,
         "trend": 10.3,
         "vendor": 790,
         "fetched": true
@@ -9957,7 +9957,7 @@
         "price": 10000,
         "buyout": 10000,
         "listed": 18,
-        "sold": 44,
+        "sold": 45,
         "trend": 0.5,
         "vendor": 1500,
         "fetched": true
@@ -9969,7 +9969,7 @@
         "price": 5500,
         "buyout": 5500,
         "listed": 996,
-        "sold": 1361,
+        "sold": 1346,
         "trend": -34.0,
         "vendor": 1500,
         "fetched": true
@@ -9981,7 +9981,7 @@
         "price": 33000,
         "buyout": 33000,
         "listed": 3,
-        "sold": 4,
+        "sold": 5,
         "trend": -12.0,
         "vendor": 5227,
         "fetched": true
@@ -9993,7 +9993,7 @@
         "price": 250,
         "buyout": 250,
         "listed": 1530,
-        "sold": 3951,
+        "sold": 4048,
         "trend": -49.5,
         "vendor": 250,
         "fetched": true
@@ -10005,7 +10005,7 @@
         "price": 279000,
         "buyout": 279000,
         "listed": 100,
-        "sold": 159,
+        "sold": 158,
         "trend": 2.7,
         "vendor": 10000,
         "fetched": true
@@ -10029,7 +10029,7 @@
         "price": 1900,
         "buyout": 1900,
         "listed": 433,
-        "sold": 1299,
+        "sold": 1282,
         "trend": -3.7,
         "vendor": 250,
         "fetched": true
@@ -10041,7 +10041,7 @@
         "price": 3000,
         "buyout": 3000,
         "listed": 524,
-        "sold": 877,
+        "sold": 865,
         "trend": -9.4,
         "vendor": 500,
         "fetched": true
@@ -10053,7 +10053,7 @@
         "price": 770,
         "buyout": 770,
         "listed": 7385,
-        "sold": 16127,
+        "sold": 15965,
         "trend": -8.5,
         "vendor": 250,
         "fetched": true
@@ -10077,7 +10077,7 @@
         "price": 129000,
         "buyout": 129000,
         "listed": 42,
-        "sold": 25,
+        "sold": 24,
         "trend": -12.7,
         "vendor": 5000,
         "fetched": true
@@ -10101,7 +10101,7 @@
         "price": 1200,
         "buyout": 1200,
         "listed": 73,
-        "sold": 39,
+        "sold": 46,
         "trend": 12.3,
         "vendor": 1000,
         "fetched": true
@@ -10113,7 +10113,7 @@
         "price": 7500,
         "buyout": 7500,
         "listed": 73,
-        "sold": 29,
+        "sold": 30,
         "trend": 0.7,
         "vendor": 2587,
         "fetched": true
@@ -10125,7 +10125,7 @@
         "price": 17000,
         "buyout": 17000,
         "listed": 189,
-        "sold": 710,
+        "sold": 701,
         "trend": 10.8,
         "vendor": 400,
         "fetched": true
@@ -10137,7 +10137,7 @@
         "price": 16000,
         "buyout": 16000,
         "listed": 1177,
-        "sold": 3181,
+        "sold": 3141,
         "trend": 4.8,
         "vendor": 400,
         "fetched": true
@@ -10149,7 +10149,7 @@
         "price": 2100,
         "buyout": 2100,
         "listed": 822,
-        "sold": 2321,
+        "sold": 2291,
         "trend": -25.6,
         "vendor": 400,
         "fetched": true
@@ -10173,7 +10173,7 @@
         "price": 14000,
         "buyout": 14000,
         "listed": 601,
-        "sold": 1731,
+        "sold": 1805,
         "trend": 3.1,
         "vendor": 500,
         "fetched": true
@@ -10185,7 +10185,7 @@
         "price": 11000,
         "buyout": 11000,
         "listed": 855,
-        "sold": 758,
+        "sold": 781,
         "trend": 4.1,
         "vendor": 500,
         "fetched": true
@@ -10209,7 +10209,7 @@
         "price": 4900,
         "buyout": 4900,
         "listed": 504,
-        "sold": 1298,
+        "sold": 1281,
         "trend": 53.2,
         "vendor": 400,
         "fetched": true
@@ -10221,7 +10221,7 @@
         "price": 5100,
         "buyout": 5100,
         "listed": 136,
-        "sold": 437,
+        "sold": 432,
         "trend": -35.3,
         "vendor": 5000,
         "fetched": true
@@ -10233,7 +10233,7 @@
         "price": 15000,
         "buyout": 15000,
         "listed": 532,
-        "sold": 706,
+        "sold": 704,
         "trend": 33.6,
         "vendor": 400,
         "fetched": true
@@ -10245,7 +10245,7 @@
         "price": 15000,
         "buyout": 15000,
         "listed": 701,
-        "sold": 795,
+        "sold": 791,
         "trend": 12.9,
         "vendor": 400,
         "fetched": true
@@ -10257,7 +10257,7 @@
         "price": 6600,
         "buyout": 6600,
         "listed": 506,
-        "sold": 1197,
+        "sold": 1204,
         "trend": -3.9,
         "vendor": 1000,
         "fetched": true
@@ -10269,8 +10269,8 @@
         "price": 32000,
         "buyout": 32000,
         "listed": 764,
-        "sold": 1856,
-        "trend": -11.8,
+        "sold": 1865,
+        "trend": -10.1,
         "vendor": 400,
         "fetched": true
       },
@@ -10293,7 +10293,7 @@
         "price": 3900,
         "buyout": 3900,
         "listed": 688,
-        "sold": 163,
+        "sold": 161,
         "trend": 79.0,
         "vendor": 1000,
         "fetched": true
@@ -10317,7 +10317,7 @@
         "price": 11000,
         "buyout": 11000,
         "listed": 16,
-        "sold": 33,
+        "sold": 34,
         "trend": -18.3,
         "vendor": 2000,
         "fetched": true
@@ -10353,7 +10353,7 @@
         "price": 620,
         "buyout": 620,
         "listed": 258,
-        "sold": 517,
+        "sold": 511,
         "trend": 34.3,
         "vendor": 75,
         "fetched": true
@@ -10365,7 +10365,7 @@
         "price": 1900,
         "buyout": 1900,
         "listed": 651,
-        "sold": 1022,
+        "sold": 1009,
         "trend": -10.8,
         "vendor": 200,
         "fetched": true
@@ -10377,7 +10377,7 @@
         "price": 267000,
         "buyout": 267000,
         "listed": 24,
-        "sold": 28,
+        "sold": 30,
         "trend": -0.1,
         "vendor": 5000,
         "fetched": true
@@ -10389,7 +10389,7 @@
         "price": 600,
         "buyout": 600,
         "listed": 234,
-        "sold": 239,
+        "sold": 255,
         "trend": -49.0,
         "vendor": 300,
         "fetched": true
@@ -10401,7 +10401,7 @@
         "price": 3100,
         "buyout": 3100,
         "listed": 242,
-        "sold": 725,
+        "sold": 716,
         "trend": -0.1,
         "vendor": 350,
         "fetched": true
@@ -10426,7 +10426,7 @@
         "buyout": null,
         "listed": null,
         "sold": null,
-        "trend": 3.6,
+        "trend": 115.3,
         "vendor": 4000,
         "price_carried": true,
         "fetched": true
@@ -10438,7 +10438,7 @@
         "price": 23000,
         "buyout": 23000,
         "listed": 78,
-        "sold": 57,
+        "sold": 56,
         "trend": -0.3,
         "vendor": 2000,
         "fetched": true
@@ -10462,8 +10462,8 @@
         "price": 4000,
         "buyout": 4000,
         "listed": 91,
-        "sold": 14,
-        "trend": -11.6,
+        "sold": 13,
+        "trend": -11.5,
         "vendor": 1100,
         "fetched": true
       },
@@ -10510,7 +10510,7 @@
         "price": 20000,
         "buyout": 20000,
         "listed": 29,
-        "sold": 25,
+        "sold": 26,
         "trend": 8.4,
         "vendor": 3478,
         "fetched": true
@@ -10546,7 +10546,7 @@
         "price": 8100,
         "buyout": 8100,
         "listed": 858,
-        "sold": 95,
+        "sold": 93,
         "trend": 5.3,
         "vendor": 300,
         "fetched": true
@@ -10558,7 +10558,7 @@
         "price": 250,
         "buyout": 250,
         "listed": 1366,
-        "sold": 1851,
+        "sold": 1870,
         "trend": -11.3,
         "vendor": 250,
         "fetched": true
@@ -10570,7 +10570,7 @@
         "price": 31,
         "buyout": 31,
         "listed": 401,
-        "sold": 2122,
+        "sold": 2095,
         "trend": -17.5,
         "vendor": 25,
         "fetched": true
@@ -10606,7 +10606,7 @@
         "price": 600,
         "buyout": 600,
         "listed": 180,
-        "sold": 102,
+        "sold": 114,
         "trend": -4.9,
         "vendor": 408,
         "fetched": true
@@ -10630,7 +10630,7 @@
         "price": 3000,
         "buyout": 3000,
         "listed": 486,
-        "sold": 229,
+        "sold": 236,
         "trend": -7.2,
         "vendor": 150,
         "fetched": true
@@ -10642,7 +10642,7 @@
         "price": 22000,
         "buyout": 22000,
         "listed": 466,
-        "sold": 311,
+        "sold": 312,
         "trend": -24.2,
         "vendor": null,
         "fetched": true
@@ -10678,7 +10678,7 @@
         "price": 69000,
         "buyout": 69000,
         "listed": 19,
-        "sold": 23,
+        "sold": 22,
         "trend": 1.5,
         "vendor": 1500,
         "fetched": true
@@ -10774,7 +10774,7 @@
         "price": 31000,
         "buyout": 31000,
         "listed": 66,
-        "sold": 25,
+        "sold": 24,
         "trend": 36.2,
         "vendor": 750,
         "fetched": true
@@ -10798,7 +10798,7 @@
         "price": 50000,
         "buyout": 50000,
         "listed": 25,
-        "sold": 21,
+        "sold": 22,
         "trend": 7.5,
         "vendor": 4697,
         "fetched": true
@@ -10822,7 +10822,7 @@
         "price": 4800,
         "buyout": 4800,
         "listed": 22,
-        "sold": 70,
+        "sold": 69,
         "trend": -40.5,
         "vendor": 500,
         "fetched": true
@@ -10882,7 +10882,7 @@
         "price": 69000,
         "buyout": 69000,
         "listed": 31,
-        "sold": 16,
+        "sold": 18,
         "trend": 60.3,
         "vendor": 21,
         "fetched": true
@@ -10895,7 +10895,7 @@
         "buyout": 204000,
         "listed": 36,
         "sold": 20,
-        "trend": -9.5,
+        "trend": -9.1,
         "vendor": 2000,
         "fetched": true
       },
@@ -10906,7 +10906,7 @@
         "price": 2400,
         "buyout": 2400,
         "listed": 95,
-        "sold": 34,
+        "sold": 33,
         "trend": 2.1,
         "vendor": 1600,
         "fetched": true
@@ -10930,7 +10930,7 @@
         "price": 27000,
         "buyout": 27000,
         "listed": 25,
-        "sold": 18,
+        "sold": 19,
         "trend": 40.8,
         "vendor": 2000,
         "fetched": true
@@ -10942,7 +10942,7 @@
         "price": 30000,
         "buyout": 30000,
         "listed": 14,
-        "sold": 54,
+        "sold": 56,
         "trend": -9.8,
         "vendor": 4712,
         "fetched": true
@@ -10954,7 +10954,7 @@
         "price": 1000,
         "buyout": 1000,
         "listed": 3937,
-        "sold": 1557,
+        "sold": 1699,
         "trend": -18.3,
         "vendor": 250,
         "fetched": true
@@ -10978,7 +10978,7 @@
         "price": 5800,
         "buyout": 5800,
         "listed": 1804,
-        "sold": 1405,
+        "sold": 1387,
         "trend": -1.9,
         "vendor": 500,
         "fetched": true
@@ -10990,7 +10990,7 @@
         "price": 1400,
         "buyout": 1400,
         "listed": 220,
-        "sold": 3559,
+        "sold": 3524,
         "trend": 1.8,
         "vendor": 600,
         "fetched": true
@@ -11002,8 +11002,8 @@
         "price": 330,
         "buyout": 330,
         "listed": 1539,
-        "sold": 799,
-        "trend": -36.1,
+        "sold": 789,
+        "trend": -36.0,
         "vendor": 250,
         "fetched": true
       },
@@ -11014,7 +11014,7 @@
         "price": 240,
         "buyout": 240,
         "listed": 984,
-        "sold": 850,
+        "sold": 889,
         "trend": 65.5,
         "vendor": 22,
         "fetched": true
@@ -11026,7 +11026,7 @@
         "price": 33000,
         "buyout": 33000,
         "listed": 1657,
-        "sold": 2930,
+        "sold": 2892,
         "trend": -3.7,
         "vendor": 1,
         "fetched": true
@@ -11038,7 +11038,7 @@
         "price": 18000,
         "buyout": 18000,
         "listed": 1342,
-        "sold": 994,
+        "sold": 981,
         "trend": 3.2,
         "vendor": 1,
         "fetched": true
@@ -11050,7 +11050,7 @@
         "price": 230,
         "buyout": 230,
         "listed": 60,
-        "sold": 43,
+        "sold": 42,
         "trend": -20.1,
         "vendor": 5,
         "fetched": true
@@ -11098,7 +11098,7 @@
         "price": 810,
         "buyout": 810,
         "listed": 490,
-        "sold": 426,
+        "sold": 421,
         "trend": 5.0,
         "vendor": 750,
         "fetched": true
@@ -11134,7 +11134,7 @@
         "price": 300,
         "buyout": 300,
         "listed": 2365,
-        "sold": 2101,
+        "sold": 2074,
         "trend": -0.8,
         "vendor": 12,
         "fetched": true
@@ -11158,8 +11158,8 @@
         "price": 6000,
         "buyout": 6000,
         "listed": 536,
-        "sold": 1040,
-        "trend": -14.8,
+        "sold": 1050,
+        "trend": -14.6,
         "vendor": 400,
         "fetched": true
       },
@@ -11170,7 +11170,7 @@
         "price": 400,
         "buyout": 400,
         "listed": 2928,
-        "sold": 2684,
+        "sold": 2667,
         "trend": 22.2,
         "vendor": 400,
         "fetched": true
@@ -11182,7 +11182,7 @@
         "price": 480,
         "buyout": 480,
         "listed": 325,
-        "sold": 1513,
+        "sold": 1495,
         "trend": 4.3,
         "vendor": 150,
         "fetched": true
@@ -11194,7 +11194,7 @@
         "price": 470,
         "buyout": 470,
         "listed": 496,
-        "sold": 345,
+        "sold": 341,
         "trend": -10.6,
         "vendor": 350,
         "fetched": true
@@ -11206,7 +11206,7 @@
         "price": 340,
         "buyout": 340,
         "listed": 4497,
-        "sold": 20967,
+        "sold": 20773,
         "trend": -15.6,
         "vendor": 150,
         "fetched": true
@@ -11218,7 +11218,7 @@
         "price": 2000,
         "buyout": 2000,
         "listed": 97,
-        "sold": 147,
+        "sold": 145,
         "trend": -2.9,
         "vendor": 500,
         "fetched": true
@@ -11230,7 +11230,7 @@
         "price": 390,
         "buyout": 390,
         "listed": 3835,
-        "sold": 11711,
+        "sold": 11561,
         "trend": -9.1,
         "vendor": 60,
         "fetched": true
@@ -11242,7 +11242,7 @@
         "price": 6200,
         "buyout": 6200,
         "listed": 1957,
-        "sold": 3375,
+        "sold": 3332,
         "trend": 2.3,
         "vendor": 1500,
         "fetched": true
@@ -11254,7 +11254,7 @@
         "price": 980,
         "buyout": 980,
         "listed": 1060,
-        "sold": 674,
+        "sold": 665,
         "trend": -10.1,
         "vendor": 750,
         "fetched": true
@@ -11266,7 +11266,7 @@
         "price": 3,
         "buyout": 3,
         "listed": 27400,
-        "sold": 51612,
+        "sold": 50947,
         "trend": -20.0,
         "vendor": 2,
         "fetched": true
@@ -11290,7 +11290,7 @@
         "price": 11000,
         "buyout": 11000,
         "listed": 407,
-        "sold": 613,
+        "sold": 605,
         "trend": 4.5,
         "vendor": 10000,
         "fetched": true
@@ -11338,8 +11338,8 @@
         "price": 1400,
         "buyout": 1400,
         "listed": 3641,
-        "sold": 7429,
-        "trend": -17.5,
+        "sold": 7383,
+        "trend": -17.1,
         "vendor": 250,
         "fetched": true
       },
@@ -11350,7 +11350,7 @@
         "price": 400,
         "buyout": 400,
         "listed": 2152,
-        "sold": 3362,
+        "sold": 3668,
         "trend": -11.7,
         "vendor": 400,
         "fetched": true
@@ -11362,8 +11362,8 @@
         "price": 3300,
         "buyout": 3300,
         "listed": 7638,
-        "sold": 7357,
-        "trend": -5.8,
+        "sold": 7262,
+        "trend": -5.7,
         "vendor": 1,
         "fetched": true
       },
@@ -11374,7 +11374,7 @@
         "price": 11000,
         "buyout": 11000,
         "listed": 255,
-        "sold": 109,
+        "sold": 107,
         "trend": -8.6,
         "vendor": 1000,
         "fetched": true
@@ -11386,7 +11386,7 @@
         "price": 440,
         "buyout": 440,
         "listed": 5454,
-        "sold": 9765,
+        "sold": 9639,
         "trend": -11.3,
         "vendor": 200,
         "fetched": true
@@ -11398,7 +11398,7 @@
         "price": 690,
         "buyout": 690,
         "listed": 2961,
-        "sold": 1682,
+        "sold": 1660,
         "trend": 51.1,
         "vendor": 125,
         "fetched": true
@@ -11410,8 +11410,8 @@
         "price": 1300,
         "buyout": 1300,
         "listed": 408,
-        "sold": 2362,
-        "trend": -0.8,
+        "sold": 2511,
+        "trend": -0.7,
         "vendor": 400,
         "fetched": true
       },
@@ -11422,7 +11422,7 @@
         "price": 8700,
         "buyout": 8700,
         "listed": 686,
-        "sold": 2468,
+        "sold": 2436,
         "trend": -12.2,
         "vendor": 2500,
         "fetched": true
@@ -11434,7 +11434,7 @@
         "price": 1000,
         "buyout": 1000,
         "listed": 716,
-        "sold": 1298,
+        "sold": 1281,
         "trend": -7.6,
         "vendor": 700,
         "fetched": true
@@ -11470,7 +11470,7 @@
         "price": 22000,
         "buyout": 22000,
         "listed": 799,
-        "sold": 1509,
+        "sold": 1613,
         "trend": 11.5,
         "vendor": 1,
         "fetched": true
@@ -11518,7 +11518,7 @@
         "price": 7000,
         "buyout": 7000,
         "listed": 337,
-        "sold": 454,
+        "sold": 448,
         "trend": -9.0,
         "vendor": 7000,
         "fetched": true
@@ -11578,7 +11578,7 @@
         "price": 3200,
         "buyout": 3200,
         "listed": 142,
-        "sold": 218,
+        "sold": 216,
         "trend": 15.2,
         "vendor": 900,
         "fetched": true
@@ -11650,7 +11650,7 @@
         "price": 326000,
         "buyout": 326000,
         "listed": 29,
-        "sold": 141,
+        "sold": 139,
         "trend": -8.8,
         "vendor": 5000,
         "fetched": true
@@ -11662,7 +11662,7 @@
         "price": 630,
         "buyout": 630,
         "listed": 664,
-        "sold": 1392,
+        "sold": 1397,
         "trend": -48.8,
         "vendor": 600,
         "fetched": true
@@ -11674,7 +11674,7 @@
         "price": 97000,
         "buyout": 97000,
         "listed": 11,
-        "sold": 29,
+        "sold": 28,
         "trend": -12.1,
         "vendor": 2500,
         "fetched": true
@@ -11686,8 +11686,8 @@
         "price": 400,
         "buyout": 400,
         "listed": 4393,
-        "sold": 4596,
-        "trend": -38.5,
+        "sold": 4890,
+        "trend": -37.7,
         "vendor": 7,
         "fetched": true
       },
@@ -11698,7 +11698,7 @@
         "price": 71,
         "buyout": 71,
         "listed": 18100,
-        "sold": 14972,
+        "sold": 14939,
         "trend": -24.0,
         "vendor": 15,
         "fetched": true
@@ -11711,7 +11711,7 @@
         "buyout": 95000,
         "listed": 6,
         "sold": 6,
-        "trend": -5.8,
+        "trend": -5.5,
         "vendor": 2500,
         "fetched": true
       },
@@ -11722,7 +11722,7 @@
         "price": 17,
         "buyout": 17,
         "listed": 19400,
-        "sold": 27140,
+        "sold": 26873,
         "trend": -54.5,
         "vendor": 13,
         "fetched": true
@@ -11734,7 +11734,7 @@
         "price": 53000,
         "buyout": 53000,
         "listed": 356,
-        "sold": 1405,
+        "sold": 1393,
         "trend": -3.4,
         "vendor": 500,
         "fetched": true
@@ -11770,7 +11770,7 @@
         "price": 2000,
         "buyout": 2000,
         "listed": 426,
-        "sold": 1406,
+        "sold": 1389,
         "trend": -12.1,
         "vendor": 250,
         "fetched": true
@@ -11782,8 +11782,8 @@
         "price": 430,
         "buyout": 430,
         "listed": 4761,
-        "sold": 24035,
-        "trend": 0.4,
+        "sold": 24364,
+        "trend": 0.7,
         "vendor": 250,
         "fetched": true
       },
@@ -11794,7 +11794,7 @@
         "price": 87000,
         "buyout": 87000,
         "listed": 13,
-        "sold": 9,
+        "sold": 8,
         "trend": -1.3,
         "vendor": 600,
         "fetched": true
@@ -11806,7 +11806,7 @@
         "price": 24,
         "buyout": 24,
         "listed": 1030,
-        "sold": 1022,
+        "sold": 1043,
         "trend": -68.8,
         "vendor": 15,
         "fetched": true
@@ -11818,7 +11818,7 @@
         "price": 699000,
         "buyout": 699000,
         "listed": 151,
-        "sold": 195,
+        "sold": 192,
         "trend": -5.7,
         "vendor": null,
         "fetched": true
@@ -11843,7 +11843,7 @@
         "price": 31000,
         "buyout": 31000,
         "listed": 9,
-        "sold": 49,
+        "sold": 48,
         "trend": -4.7,
         "vendor": 10000,
         "fetched": true
@@ -11868,7 +11868,7 @@
         "price": 1600,
         "buyout": 1600,
         "listed": 55,
-        "sold": 44,
+        "sold": 43,
         "trend": -32.3,
         "vendor": 250,
         "fetched": true
@@ -11881,7 +11881,7 @@
         "buyout": 1800,
         "listed": 116,
         "sold": 39,
-        "trend": -14.1,
+        "trend": -13.8,
         "vendor": 100,
         "fetched": true
       },
@@ -11892,7 +11892,7 @@
         "price": 94,
         "buyout": 94,
         "listed": 7957,
-        "sold": 16351,
+        "sold": 16342,
         "trend": -46.7,
         "vendor": 50,
         "fetched": true
@@ -11904,7 +11904,7 @@
         "price": 5100,
         "buyout": 5100,
         "listed": 64,
-        "sold": 65,
+        "sold": 64,
         "trend": -11.8,
         "vendor": 600,
         "fetched": true
@@ -11916,7 +11916,7 @@
         "price": 1200,
         "buyout": 1200,
         "listed": 8539,
-        "sold": 14183,
+        "sold": 14354,
         "trend": -12.6,
         "vendor": 400,
         "fetched": true
@@ -11940,7 +11940,7 @@
         "price": 2000,
         "buyout": 2000,
         "listed": 672,
-        "sold": 779,
+        "sold": 769,
         "trend": 13.7,
         "vendor": 1000,
         "fetched": true
@@ -11952,7 +11952,7 @@
         "price": 870,
         "buyout": 870,
         "listed": 68,
-        "sold": 214,
+        "sold": 217,
         "trend": -32.1,
         "vendor": 750,
         "fetched": true
@@ -11964,7 +11964,7 @@
         "price": 24,
         "buyout": 24,
         "listed": 122100,
-        "sold": 74890,
+        "sold": 73925,
         "trend": 144.4,
         "vendor": 5,
         "fetched": true
@@ -11977,7 +11977,7 @@
         "buyout": 33000,
         "listed": 56,
         "sold": 6,
-        "trend": -8.4,
+        "trend": -8.3,
         "vendor": 11369,
         "fetched": true
       },
@@ -11988,7 +11988,7 @@
         "price": 95000,
         "buyout": 95000,
         "listed": 16,
-        "sold": 10,
+        "sold": 9,
         "trend": -18.5,
         "vendor": 6000,
         "fetched": true
@@ -12000,7 +12000,7 @@
         "price": 3000,
         "buyout": 3000,
         "listed": 949,
-        "sold": 566,
+        "sold": 558,
         "trend": 22.1,
         "vendor": 750,
         "fetched": true
@@ -12048,7 +12048,7 @@
         "price": 550,
         "buyout": 550,
         "listed": 601,
-        "sold": 1255,
+        "sold": 1257,
         "trend": -25.3,
         "vendor": 400,
         "fetched": true
@@ -12060,7 +12060,7 @@
         "price": 24,
         "buyout": 24,
         "listed": 853,
-        "sold": 1167,
+        "sold": 1152,
         "trend": -59.8,
         "vendor": 25,
         "fetched": true
@@ -12072,7 +12072,7 @@
         "price": 4200,
         "buyout": 4200,
         "listed": 195,
-        "sold": 55,
+        "sold": 54,
         "trend": -24.2,
         "vendor": 200,
         "fetched": true
@@ -12084,7 +12084,7 @@
         "price": 4300,
         "buyout": 4300,
         "listed": 65,
-        "sold": 76,
+        "sold": 77,
         "trend": -29.1,
         "vendor": 600,
         "fetched": true
@@ -12132,7 +12132,7 @@
         "price": 1000,
         "buyout": 1000,
         "listed": 1017,
-        "sold": 2502,
+        "sold": 2477,
         "trend": -38.9,
         "vendor": 375,
         "fetched": true
@@ -12204,7 +12204,7 @@
         "price": 25000,
         "buyout": 25000,
         "listed": 63,
-        "sold": 53,
+        "sold": 57,
         "trend": -0.0,
         "vendor": 3000,
         "fetched": true
@@ -12216,7 +12216,7 @@
         "price": 98,
         "buyout": 98,
         "listed": 37,
-        "sold": 210,
+        "sold": 208,
         "trend": -40.4,
         "vendor": 12,
         "fetched": true
@@ -12228,7 +12228,7 @@
         "price": 250,
         "buyout": 250,
         "listed": 3263,
-        "sold": 5551,
+        "sold": 5522,
         "trend": -28.6,
         "vendor": 250,
         "fetched": true
@@ -12240,7 +12240,7 @@
         "price": 19000,
         "buyout": 19000,
         "listed": 770,
-        "sold": 2195,
+        "sold": 2167,
         "trend": 14.2,
         "vendor": 375,
         "fetched": true
@@ -12276,7 +12276,7 @@
         "price": 2,
         "buyout": 2,
         "listed": 168000,
-        "sold": 65790,
+        "sold": 65212,
         "trend": 0.0,
         "vendor": null,
         "fetched": true
@@ -12300,7 +12300,7 @@
         "price": 6000,
         "buyout": 6000,
         "listed": 94,
-        "sold": 34,
+        "sold": 33,
         "trend": 27.1,
         "vendor": 500,
         "fetched": true
@@ -12336,7 +12336,7 @@
         "price": 9,
         "buyout": 9,
         "listed": 1240,
-        "sold": 2871,
+        "sold": 2834,
         "trend": -16.7,
         "vendor": 1,
         "fetched": true
@@ -12348,7 +12348,7 @@
         "price": 2900,
         "buyout": 2900,
         "listed": 243,
-        "sold": 67,
+        "sold": 66,
         "trend": -0.2,
         "vendor": null,
         "fetched": true
@@ -12360,7 +12360,7 @@
         "price": 9100,
         "buyout": 9100,
         "listed": 164,
-        "sold": 110,
+        "sold": 108,
         "trend": -17.0,
         "vendor": 5169,
         "fetched": true
@@ -12372,7 +12372,7 @@
         "price": 20,
         "buyout": 20,
         "listed": 1475,
-        "sold": 3954,
+        "sold": 3903,
         "trend": -38.6,
         "vendor": 4,
         "fetched": true
@@ -12396,7 +12396,7 @@
         "price": 60,
         "buyout": 60,
         "listed": 945,
-        "sold": 1110,
+        "sold": 1096,
         "trend": 0.0,
         "vendor": 60,
         "fetched": true
@@ -12408,7 +12408,7 @@
         "price": 51,
         "buyout": 51,
         "listed": 1286,
-        "sold": 2222,
+        "sold": 2204,
         "trend": -12.9,
         "vendor": 30,
         "fetched": true
@@ -12420,7 +12420,7 @@
         "price": 9,
         "buyout": 9,
         "listed": 10700,
-        "sold": 11567,
+        "sold": 11486,
         "trend": -45.0,
         "vendor": 2,
         "fetched": true
@@ -12432,7 +12432,7 @@
         "price": 1300,
         "buyout": 1300,
         "listed": 6471,
-        "sold": 20726,
+        "sold": 20507,
         "trend": 15.4,
         "vendor": 500,
         "fetched": true
@@ -12444,7 +12444,7 @@
         "price": 460,
         "buyout": 460,
         "listed": 11100,
-        "sold": 46715,
+        "sold": 48070,
         "trend": -8.0,
         "vendor": 400,
         "fetched": true
@@ -12456,7 +12456,7 @@
         "price": 3000,
         "buyout": 3000,
         "listed": 66,
-        "sold": 32,
+        "sold": 31,
         "trend": -0.2,
         "vendor": 250,
         "fetched": true
@@ -12468,7 +12468,7 @@
         "price": 9300,
         "buyout": 9300,
         "listed": 262,
-        "sold": 81,
+        "sold": 80,
         "trend": 3.9,
         "vendor": 750,
         "fetched": true
@@ -12492,7 +12492,7 @@
         "price": 5300,
         "buyout": 5300,
         "listed": 47,
-        "sold": 72,
+        "sold": 71,
         "trend": 32.2,
         "vendor": 1000,
         "fetched": true
@@ -12504,7 +12504,7 @@
         "price": 13000,
         "buyout": 13000,
         "listed": 703,
-        "sold": 297,
+        "sold": 305,
         "trend": -11.7,
         "vendor": 500,
         "fetched": true
@@ -12528,7 +12528,7 @@
         "price": 37000,
         "buyout": 37000,
         "listed": 24,
-        "sold": 28,
+        "sold": 29,
         "trend": -22.3,
         "vendor": 4696,
         "fetched": true
@@ -12564,7 +12564,7 @@
         "price": 7500,
         "buyout": 7500,
         "listed": 36,
-        "sold": 169,
+        "sold": 188,
         "trend": 0.1,
         "vendor": 350,
         "fetched": true
@@ -12588,7 +12588,7 @@
         "price": 23000,
         "buyout": 23000,
         "listed": 154,
-        "sold": 30,
+        "sold": 29,
         "trend": 83.2,
         "vendor": 4,
         "fetched": true
@@ -12612,7 +12612,7 @@
         "price": 9200,
         "buyout": 9200,
         "listed": 163,
-        "sold": 158,
+        "sold": 156,
         "trend": -2.0,
         "vendor": 1500,
         "fetched": true
@@ -12648,7 +12648,7 @@
         "price": 1100,
         "buyout": 1100,
         "listed": 328,
-        "sold": 721,
+        "sold": 712,
         "trend": -31.9,
         "vendor": 250,
         "fetched": true
@@ -12720,7 +12720,7 @@
         "price": 1000,
         "buyout": 1000,
         "listed": 335,
-        "sold": 1259,
+        "sold": 1279,
         "trend": -7.8,
         "vendor": 1000,
         "fetched": true
@@ -12732,7 +12732,7 @@
         "price": 260,
         "buyout": 260,
         "listed": 770,
-        "sold": 1346,
+        "sold": 1331,
         "trend": -14.3,
         "vendor": 250,
         "fetched": true
@@ -12768,7 +12768,7 @@
         "price": 190,
         "buyout": 190,
         "listed": 11900,
-        "sold": 15093,
+        "sold": 14932,
         "trend": -23.6,
         "vendor": 150,
         "fetched": true
@@ -12780,7 +12780,7 @@
         "price": 800,
         "buyout": 800,
         "listed": 3311,
-        "sold": 2701,
+        "sold": 2666,
         "trend": 9.8,
         "vendor": 100,
         "fetched": true
@@ -12792,7 +12792,7 @@
         "price": 25,
         "buyout": 25,
         "listed": 2099,
-        "sold": 3675,
+        "sold": 3642,
         "trend": -69.5,
         "vendor": 25,
         "fetched": true
@@ -12804,7 +12804,7 @@
         "price": 3100,
         "buyout": 3100,
         "listed": 14,
-        "sold": 27,
+        "sold": 28,
         "trend": -20.1,
         "vendor": 2357,
         "fetched": true
@@ -12828,7 +12828,7 @@
         "price": 370,
         "buyout": 370,
         "listed": 89,
-        "sold": 134,
+        "sold": 132,
         "trend": -0.8,
         "vendor": 200,
         "fetched": true
@@ -12840,7 +12840,7 @@
         "price": 7400,
         "buyout": 7400,
         "listed": 1547,
-        "sold": 3070,
+        "sold": 3031,
         "trend": -4.8,
         "vendor": 250,
         "fetched": true
@@ -12924,7 +12924,7 @@
         "price": 1800,
         "buyout": 1800,
         "listed": 49,
-        "sold": 18,
+        "sold": 21,
         "trend": -35.9,
         "vendor": 250,
         "fetched": true
@@ -12936,7 +12936,7 @@
         "price": 15000,
         "buyout": 15000,
         "listed": 138,
-        "sold": 113,
+        "sold": 115,
         "trend": -11.3,
         "vendor": 2500,
         "fetched": true
@@ -12948,7 +12948,7 @@
         "price": 25,
         "buyout": 25,
         "listed": 213,
-        "sold": 23033,
+        "sold": 22736,
         "trend": 1365.8,
         "vendor": null,
         "fetched": true
@@ -12972,7 +12972,7 @@
         "price": 640,
         "buyout": 640,
         "listed": 854,
-        "sold": 4904,
+        "sold": 4866,
         "trend": -16.1,
         "vendor": 250,
         "fetched": true
@@ -12984,7 +12984,7 @@
         "price": 850,
         "buyout": 850,
         "listed": 413,
-        "sold": 1282,
+        "sold": 1265,
         "trend": 38.9,
         "vendor": 350,
         "fetched": true
@@ -12996,7 +12996,7 @@
         "price": 200,
         "buyout": 200,
         "listed": 5608,
-        "sold": 14780,
+        "sold": 14692,
         "trend": -22.7,
         "vendor": 100,
         "fetched": true
@@ -13056,7 +13056,7 @@
         "price": 610,
         "buyout": 610,
         "listed": 190,
-        "sold": 159,
+        "sold": 157,
         "trend": -7.6,
         "vendor": 600,
         "fetched": true
@@ -13068,7 +13068,7 @@
         "price": 5400,
         "buyout": 5400,
         "listed": 554,
-        "sold": 1291,
+        "sold": 1305,
         "trend": 0.8,
         "vendor": 5000,
         "fetched": true
@@ -13104,7 +13104,7 @@
         "price": 1000,
         "buyout": 1000,
         "listed": 1989,
-        "sold": 4114,
+        "sold": 4061,
         "trend": -8.8,
         "vendor": 60,
         "fetched": true
@@ -13128,7 +13128,7 @@
         "price": 8700,
         "buyout": 8700,
         "listed": 1111,
-        "sold": 1435,
+        "sold": 1416,
         "trend": 5.0,
         "vendor": 125,
         "fetched": true
@@ -13140,7 +13140,7 @@
         "price": 370,
         "buyout": 370,
         "listed": 62300,
-        "sold": 42268,
+        "sold": 42312,
         "trend": 3.3,
         "vendor": null,
         "fetched": true
@@ -13152,7 +13152,7 @@
         "price": 450,
         "buyout": 450,
         "listed": 33700,
-        "sold": 20235,
+        "sold": 19974,
         "trend": 44.4,
         "vendor": null,
         "fetched": true
@@ -13164,7 +13164,7 @@
         "price": 2500,
         "buyout": 2500,
         "listed": 325,
-        "sold": 231,
+        "sold": 228,
         "trend": -8.3,
         "vendor": 75,
         "fetched": true
@@ -13176,7 +13176,7 @@
         "price": 6000,
         "buyout": 6000,
         "listed": 399,
-        "sold": 120,
+        "sold": 118,
         "trend": 11.9,
         "vendor": 750,
         "fetched": true
@@ -13188,7 +13188,7 @@
         "price": 450,
         "buyout": 450,
         "listed": 16100,
-        "sold": 18287,
+        "sold": 18234,
         "trend": 48.7,
         "vendor": 300,
         "fetched": true
@@ -13200,8 +13200,8 @@
         "price": 750,
         "buyout": 750,
         "listed": 862,
-        "sold": 1119,
-        "trend": -9.6,
+        "sold": 1105,
+        "trend": -9.3,
         "vendor": 750,
         "fetched": true
       },
@@ -13212,7 +13212,7 @@
         "price": 1600,
         "buyout": 1600,
         "listed": 3745,
-        "sold": 16116,
+        "sold": 15908,
         "trend": -15.3,
         "vendor": 600,
         "fetched": true
@@ -13224,7 +13224,7 @@
         "price": 5000,
         "buyout": 5000,
         "listed": 205,
-        "sold": 421,
+        "sold": 416,
         "trend": -7.1,
         "vendor": 1500,
         "fetched": true
@@ -13236,7 +13236,7 @@
         "price": 70000,
         "buyout": 70000,
         "listed": 10,
-        "sold": 4,
+        "sold": 5,
         "trend": 51.8,
         "vendor": 19739,
         "fetched": true
@@ -13248,7 +13248,7 @@
         "price": 33,
         "buyout": 33,
         "listed": 203000,
-        "sold": 173750,
+        "sold": 172117,
         "trend": 0.0,
         "vendor": 10,
         "fetched": true
@@ -13260,7 +13260,7 @@
         "price": 9900,
         "buyout": 9900,
         "listed": 532,
-        "sold": 368,
+        "sold": 363,
         "trend": -23.1,
         "vendor": 3750,
         "fetched": true
@@ -13272,7 +13272,7 @@
         "price": 3800,
         "buyout": 3800,
         "listed": 684,
-        "sold": 2060,
+        "sold": 2033,
         "trend": -6.4,
         "vendor": 2500,
         "fetched": true
@@ -13284,7 +13284,7 @@
         "price": 200,
         "buyout": 200,
         "listed": 874,
-        "sold": 1209,
+        "sold": 1199,
         "trend": -35.4,
         "vendor": 100,
         "fetched": true
@@ -13308,7 +13308,7 @@
         "price": 13000,
         "buyout": 13000,
         "listed": 82,
-        "sold": 34,
+        "sold": 35,
         "trend": 46.1,
         "vendor": 750,
         "fetched": true
@@ -13320,7 +13320,7 @@
         "price": 1700,
         "buyout": 1700,
         "listed": 1617,
-        "sold": 2503,
+        "sold": 2615,
         "trend": -14.9,
         "vendor": 1250,
         "fetched": true
@@ -13332,7 +13332,7 @@
         "price": 74000,
         "buyout": 74000,
         "listed": 212,
-        "sold": 119,
+        "sold": 117,
         "trend": 27.4,
         "vendor": 3000,
         "fetched": true
@@ -13356,7 +13356,7 @@
         "price": 185000,
         "buyout": 185000,
         "listed": 3,
-        "sold": 15,
+        "sold": 14,
         "trend": -8.8,
         "vendor": null,
         "fetched": true
@@ -13392,7 +13392,7 @@
         "price": 27000,
         "buyout": 27000,
         "listed": 83,
-        "sold": 22,
+        "sold": 27,
         "trend": 7.0,
         "vendor": 1500,
         "fetched": true
@@ -13404,7 +13404,7 @@
         "price": 2900,
         "buyout": 2900,
         "listed": 539,
-        "sold": 860,
+        "sold": 858,
         "trend": -4.8,
         "vendor": 1000,
         "fetched": true
@@ -13416,7 +13416,7 @@
         "price": 1500,
         "buyout": 1500,
         "listed": 1145,
-        "sold": 1694,
+        "sold": 1706,
         "trend": -9.6,
         "vendor": 375,
         "fetched": true
@@ -13440,7 +13440,7 @@
         "price": 150,
         "buyout": 150,
         "listed": 895,
-        "sold": 1026,
+        "sold": 1013,
         "trend": -2.0,
         "vendor": 25,
         "fetched": true
@@ -13464,7 +13464,7 @@
         "price": 630,
         "buyout": 630,
         "listed": 267,
-        "sold": 769,
+        "sold": 759,
         "trend": -5.2,
         "vendor": 115,
         "fetched": true
@@ -13488,8 +13488,8 @@
         "price": 240,
         "buyout": 240,
         "listed": 1355,
-        "sold": 2145,
-        "trend": -4.6,
+        "sold": 2185,
+        "trend": -4.2,
         "vendor": 5,
         "fetched": true
       },
@@ -13512,8 +13512,8 @@
         "price": 120,
         "buyout": 120,
         "listed": 17800,
-        "sold": 24141,
-        "trend": -19.1,
+        "sold": 23998,
+        "trend": -18.7,
         "vendor": 33,
         "fetched": true
       },
@@ -20399,7 +20399,7 @@
         "price": 12000,
         "buyout": 12000,
         "listed": 474,
-        "sold": 253,
+        "sold": 250,
         "trend": -21.8,
         "vendor": 10000,
         "fetched": true
@@ -20447,8 +20447,8 @@
         "price": 2500,
         "buyout": 2500,
         "listed": 57,
-        "sold": 30,
-        "trend": -40.5,
+        "sold": 31,
+        "trend": -40.4,
         "vendor": null,
         "fetched": true
       },
@@ -20471,7 +20471,7 @@
         "price": 30000,
         "buyout": 30000,
         "listed": 22,
-        "sold": 28,
+        "sold": 27,
         "trend": 19.6,
         "vendor": null,
         "fetched": true
@@ -20484,7 +20484,7 @@
         "buyout": 20000,
         "listed": 7,
         "sold": 15,
-        "trend": -52.4,
+        "trend": -51.2,
         "vendor": null,
         "fetched": true
       },
@@ -20520,7 +20520,7 @@
         "buyout": 23000,
         "listed": 12,
         "sold": 12,
-        "trend": -0.2,
+        "trend": -0.1,
         "vendor": null,
         "fetched": true
       },
@@ -20579,7 +20579,7 @@
         "price": 3600,
         "buyout": 3600,
         "listed": 12,
-        "sold": 8,
+        "sold": 7,
         "trend": 3.9,
         "vendor": null,
         "fetched": true
@@ -20639,7 +20639,7 @@
         "price": 3100,
         "buyout": 3100,
         "listed": 65,
-        "sold": 62,
+        "sold": 61,
         "trend": -7.3,
         "vendor": 2738,
         "fetched": true
@@ -20663,7 +20663,7 @@
         "price": 2600,
         "buyout": 2600,
         "listed": 327,
-        "sold": 161,
+        "sold": 162,
         "trend": -1.9,
         "vendor": 2609,
         "fetched": true
@@ -20675,7 +20675,7 @@
         "price": 9900,
         "buyout": 9900,
         "listed": 54,
-        "sold": 46,
+        "sold": 45,
         "trend": -2.6,
         "vendor": 6323,
         "fetched": true
@@ -20687,7 +20687,7 @@
         "price": 7000,
         "buyout": 7000,
         "listed": 18,
-        "sold": 44,
+        "sold": 45,
         "trend": -0.5,
         "vendor": 5350,
         "fetched": true
@@ -20736,7 +20736,7 @@
         "buyout": null,
         "listed": null,
         "sold": null,
-        "trend": 132.8,
+        "trend": 39.8,
         "vendor": 11612,
         "price_carried": true,
         "fetched": true
@@ -20760,8 +20760,8 @@
         "price": 19,
         "buyout": 19,
         "listed": 4648,
-        "sold": 6137,
-        "trend": -91.4,
+        "sold": 6067,
+        "trend": -90.9,
         "vendor": null,
         "fetched": true
       },
@@ -20772,7 +20772,7 @@
         "price": 3700,
         "buyout": 3700,
         "listed": 1716,
-        "sold": 2428,
+        "sold": 2538,
         "trend": -20.1,
         "vendor": 1000,
         "fetched": true
@@ -20844,7 +20844,7 @@
         "price": 950,
         "buyout": 950,
         "listed": 351,
-        "sold": 216,
+        "sold": 213,
         "trend": -2.7,
         "vendor": 250,
         "fetched": true
@@ -20856,7 +20856,7 @@
         "price": 1100,
         "buyout": 1100,
         "listed": 884,
-        "sold": 478,
+        "sold": 512,
         "trend": -45.9,
         "vendor": 1000,
         "fetched": true
@@ -20868,7 +20868,7 @@
         "price": 830,
         "buyout": 830,
         "listed": 30,
-        "sold": 27,
+        "sold": 26,
         "trend": -43.2,
         "vendor": 519,
         "fetched": true
@@ -20880,7 +20880,7 @@
         "price": 28,
         "buyout": 28,
         "listed": 1680,
-        "sold": 874,
+        "sold": 876,
         "trend": -28.8,
         "vendor": 25,
         "fetched": true
@@ -20905,7 +20905,7 @@
         "buyout": 3000,
         "listed": 25,
         "sold": 22,
-        "trend": -2.1,
+        "trend": -2.0,
         "vendor": 743,
         "fetched": true
       },
@@ -20916,7 +20916,7 @@
         "price": 36,
         "buyout": 36,
         "listed": 878,
-        "sold": 482,
+        "sold": 485,
         "trend": -18.2,
         "vendor": 6,
         "fetched": true
@@ -20964,7 +20964,7 @@
         "price": 590,
         "buyout": 590,
         "listed": 334,
-        "sold": 622,
+        "sold": 615,
         "trend": -26.5,
         "vendor": 500,
         "fetched": true
@@ -21000,7 +21000,7 @@
         "price": 204000,
         "buyout": 204000,
         "listed": 11,
-        "sold": 5,
+        "sold": 4,
         "trend": -28.8,
         "vendor": 31083,
         "fetched": true
@@ -21025,7 +21025,7 @@
         "price": 57,
         "buyout": 57,
         "listed": 468,
-        "sold": 982,
+        "sold": 969,
         "trend": -17.1,
         "vendor": 12,
         "fetched": true
@@ -21037,8 +21037,8 @@
         "price": 137000,
         "buyout": 137000,
         "listed": 222,
-        "sold": 377,
-        "trend": -3.9,
+        "sold": 373,
+        "trend": -3.8,
         "vendor": 7000,
         "fetched": true
       },
@@ -21061,7 +21061,7 @@
         "price": 18000,
         "buyout": 18000,
         "listed": 35,
-        "sold": 63,
+        "sold": 66,
         "trend": -10.0,
         "vendor": null,
         "fetched": true
@@ -21073,7 +21073,7 @@
         "price": 18000,
         "buyout": 18000,
         "listed": 238,
-        "sold": 140,
+        "sold": 139,
         "trend": -1.0,
         "vendor": null,
         "fetched": true
@@ -21085,7 +21085,7 @@
         "price": 11000,
         "buyout": 11000,
         "listed": 119,
-        "sold": 254,
+        "sold": 250,
         "trend": -9.1,
         "vendor": null,
         "fetched": true
@@ -21097,7 +21097,7 @@
         "price": 30000,
         "buyout": 30000,
         "listed": 18,
-        "sold": 188,
+        "sold": 186,
         "trend": -0.2,
         "vendor": null,
         "fetched": true
@@ -21121,7 +21121,7 @@
         "price": 11000,
         "buyout": 11000,
         "listed": 89,
-        "sold": 324,
+        "sold": 320,
         "trend": -5.7,
         "vendor": null,
         "fetched": true
@@ -21145,8 +21145,8 @@
         "price": 2800,
         "buyout": 2800,
         "listed": 1936,
-        "sold": 6946,
-        "trend": -3.9,
+        "sold": 7023,
+        "trend": -3.7,
         "vendor": 2000,
         "fetched": true
       },
@@ -21169,7 +21169,7 @@
         "price": 520,
         "buyout": 520,
         "listed": 767,
-        "sold": 6303,
+        "sold": 6322,
         "trend": 1.4,
         "vendor": 100,
         "fetched": true
@@ -21325,7 +21325,7 @@
         "price": 8300,
         "buyout": 8300,
         "listed": 82,
-        "sold": 178,
+        "sold": 184,
         "trend": -26.6,
         "vendor": 8048,
         "fetched": true
@@ -21350,7 +21350,7 @@
         "buyout": null,
         "listed": null,
         "sold": null,
-        "trend": 104.8,
+        "trend": 0.0,
         "vendor": 13275,
         "fetched": true
       },
@@ -21373,7 +21373,7 @@
         "price": 510,
         "buyout": 510,
         "listed": 746,
-        "sold": 1175,
+        "sold": 1174,
         "trend": -6.6,
         "vendor": null,
         "fetched": true
@@ -21397,8 +21397,8 @@
         "price": 19000,
         "buyout": 19000,
         "listed": 232,
-        "sold": 808,
-        "trend": -2.4,
+        "sold": 798,
+        "trend": -2.2,
         "vendor": 75,
         "fetched": true
       },
@@ -21507,7 +21507,7 @@
         "price": 570,
         "buyout": 570,
         "listed": 1216,
-        "sold": 2622,
+        "sold": 2712,
         "trend": -45.8,
         "vendor": 500,
         "fetched": true
@@ -21532,7 +21532,7 @@
         "buyout": null,
         "listed": null,
         "sold": null,
-        "trend": -1.9,
+        "trend": -1.7,
         "vendor": 6867,
         "fetched": true
       },
@@ -21555,7 +21555,7 @@
         "price": 25000,
         "buyout": 25000,
         "listed": 68,
-        "sold": 43,
+        "sold": 42,
         "trend": 1.5,
         "vendor": 18449,
         "fetched": true
@@ -21568,7 +21568,7 @@
         "buyout": 859000,
         "listed": 3,
         "sold": 7,
-        "trend": 3.2,
+        "trend": 3.3,
         "vendor": 23006,
         "fetched": true
       },
@@ -21603,7 +21603,7 @@
         "price": 970,
         "buyout": 970,
         "listed": 183,
-        "sold": 1244,
+        "sold": 1239,
         "trend": -18.7,
         "vendor": 800,
         "fetched": true
@@ -21615,7 +21615,7 @@
         "price": 3600,
         "buyout": 3600,
         "listed": 10,
-        "sold": 10,
+        "sold": 11,
         "trend": -9.5,
         "vendor": null,
         "fetched": true
@@ -21627,7 +21627,7 @@
         "price": 2500,
         "buyout": 2500,
         "listed": 147,
-        "sold": 83,
+        "sold": 86,
         "trend": -31.4,
         "vendor": null,
         "fetched": true
@@ -21663,7 +21663,7 @@
         "price": 3600,
         "buyout": 3600,
         "listed": 21,
-        "sold": 9,
+        "sold": 8,
         "trend": 6.8,
         "vendor": null,
         "fetched": true
@@ -21737,7 +21737,7 @@
         "buyout": null,
         "listed": null,
         "sold": null,
-        "trend": 24.8,
+        "trend": 24.3,
         "vendor": null,
         "fetched": true
       },
@@ -21808,7 +21808,7 @@
         "price": 600,
         "buyout": 600,
         "listed": 676,
-        "sold": 577,
+        "sold": 569,
         "trend": -0.2,
         "vendor": 608,
         "fetched": true
@@ -21820,7 +21820,7 @@
         "price": 13,
         "buyout": 13,
         "listed": 1292,
-        "sold": 3915,
+        "sold": 3895,
         "trend": -38.1,
         "vendor": 2,
         "fetched": true
@@ -21832,7 +21832,7 @@
         "price": 18000,
         "buyout": 18000,
         "listed": 38,
-        "sold": 30,
+        "sold": 32,
         "trend": -0.1,
         "vendor": 4131,
         "fetched": true
@@ -21844,8 +21844,8 @@
         "price": 210,
         "buyout": 210,
         "listed": 7527,
-        "sold": 15569,
-        "trend": -33.2,
+        "sold": 15368,
+        "trend": -33.1,
         "vendor": 10,
         "fetched": true
       },
@@ -21880,7 +21880,7 @@
         "price": 800,
         "buyout": 800,
         "listed": 1018,
-        "sold": 868,
+        "sold": 858,
         "trend": -40.2,
         "vendor": 400,
         "fetched": true
@@ -21916,7 +21916,7 @@
         "price": 1600,
         "buyout": 1600,
         "listed": 684,
-        "sold": 1577,
+        "sold": 1557,
         "trend": 1.7,
         "vendor": 225,
         "fetched": true
@@ -21928,7 +21928,7 @@
         "price": 180,
         "buyout": 180,
         "listed": 707,
-        "sold": 753,
+        "sold": 744,
         "trend": -35.9,
         "vendor": 110,
         "fetched": true
@@ -21940,7 +21940,7 @@
         "price": 1900,
         "buyout": 1900,
         "listed": 847,
-        "sold": 2143,
+        "sold": 2118,
         "trend": -10.2,
         "vendor": 200,
         "fetched": true
@@ -21952,7 +21952,7 @@
         "price": 48000,
         "buyout": 48000,
         "listed": 665,
-        "sold": 826,
+        "sold": 815,
         "trend": -17.8,
         "vendor": 500,
         "fetched": true
@@ -21964,7 +21964,7 @@
         "price": 1300,
         "buyout": 1300,
         "listed": 651,
-        "sold": 1463,
+        "sold": 1445,
         "trend": -0.2,
         "vendor": 500,
         "fetched": true
@@ -21976,7 +21976,7 @@
         "price": 700,
         "buyout": 700,
         "listed": 220,
-        "sold": 150,
+        "sold": 148,
         "trend": -15.8,
         "vendor": 703,
         "fetched": true
@@ -22000,8 +22000,8 @@
         "price": 700,
         "buyout": 700,
         "listed": 253,
-        "sold": 234,
-        "trend": -28.1,
+        "sold": 231,
+        "trend": -27.1,
         "vendor": 408,
         "fetched": true
       },
@@ -22024,7 +22024,7 @@
         "price": 1100,
         "buyout": 1100,
         "listed": 80,
-        "sold": 61,
+        "sold": 62,
         "trend": -1.3,
         "vendor": 1089,
         "fetched": true
@@ -22036,7 +22036,7 @@
         "price": 5000,
         "buyout": 5000,
         "listed": 28,
-        "sold": 92,
+        "sold": 91,
         "trend": -0.9,
         "vendor": 1457,
         "fetched": true
@@ -22048,8 +22048,8 @@
         "price": 2700,
         "buyout": 2700,
         "listed": 61,
-        "sold": 82,
-        "trend": -16.9,
+        "sold": 84,
+        "trend": -16.6,
         "vendor": 689,
         "fetched": true
       },
@@ -22060,7 +22060,7 @@
         "price": 1820000,
         "buyout": 1820000,
         "listed": 22,
-        "sold": 40,
+        "sold": 39,
         "trend": -7.1,
         "vendor": null,
         "fetched": true
@@ -22084,7 +22084,7 @@
         "price": 250,
         "buyout": 250,
         "listed": 1530,
-        "sold": 3951,
+        "sold": 4048,
         "trend": -49.5,
         "vendor": 250,
         "fetched": true
@@ -22204,7 +22204,7 @@
         "price": 99,
         "buyout": 99,
         "listed": 1175,
-        "sold": 1367,
+        "sold": 1365,
         "trend": -13.3,
         "vendor": 20,
         "fetched": true
@@ -22216,7 +22216,7 @@
         "price": 90000,
         "buyout": 90000,
         "listed": 33,
-        "sold": 31,
+        "sold": 30,
         "trend": 53.6,
         "vendor": 658,
         "fetched": true
@@ -22252,7 +22252,7 @@
         "price": 120000,
         "buyout": 120000,
         "listed": 84,
-        "sold": 179,
+        "sold": 177,
         "trend": -7.7,
         "vendor": 11701,
         "fetched": true
@@ -22264,7 +22264,7 @@
         "price": 8000,
         "buyout": 8000,
         "listed": 401,
-        "sold": 2124,
+        "sold": 2097,
         "trend": -3.3,
         "vendor": 500,
         "fetched": true
@@ -22300,7 +22300,7 @@
         "price": 34000,
         "buyout": 34000,
         "listed": 10,
-        "sold": 35,
+        "sold": 34,
         "trend": -20.1,
         "vendor": 5979,
         "fetched": true
@@ -22312,8 +22312,8 @@
         "price": 2800,
         "buyout": 2800,
         "listed": 7743,
-        "sold": 7401,
-        "trend": -8.2,
+        "sold": 7902,
+        "trend": -7.9,
         "vendor": 1,
         "fetched": true
       },
@@ -22360,7 +22360,7 @@
         "price": 7500,
         "buyout": 7500,
         "listed": 73,
-        "sold": 29,
+        "sold": 30,
         "trend": 0.7,
         "vendor": 2587,
         "fetched": true
@@ -22384,7 +22384,7 @@
         "price": 5000,
         "buyout": 5000,
         "listed": 94,
-        "sold": 57,
+        "sold": 56,
         "trend": 32.7,
         "vendor": 2146,
         "fetched": true
@@ -22396,7 +22396,7 @@
         "price": 3900,
         "buyout": 3900,
         "listed": 42,
-        "sold": 47,
+        "sold": 48,
         "trend": -5.9,
         "vendor": 3760,
         "fetched": true
@@ -22457,7 +22457,7 @@
         "price": 17000,
         "buyout": 17000,
         "listed": 189,
-        "sold": 710,
+        "sold": 701,
         "trend": 10.8,
         "vendor": 400,
         "fetched": true
@@ -22469,7 +22469,7 @@
         "price": 16000,
         "buyout": 16000,
         "listed": 1177,
-        "sold": 3181,
+        "sold": 3141,
         "trend": 4.8,
         "vendor": 400,
         "fetched": true
@@ -22481,7 +22481,7 @@
         "price": 1800,
         "buyout": 1800,
         "listed": 1227,
-        "sold": 3055,
+        "sold": 3029,
         "trend": 73.2,
         "vendor": 400,
         "fetched": true
@@ -22493,7 +22493,7 @@
         "price": 790,
         "buyout": 790,
         "listed": 347,
-        "sold": 1266,
+        "sold": 1336,
         "trend": 11.1,
         "vendor": 200,
         "fetched": true
@@ -22505,7 +22505,7 @@
         "price": 780,
         "buyout": 780,
         "listed": 971,
-        "sold": 847,
+        "sold": 836,
         "trend": 27.2,
         "vendor": 200,
         "fetched": true
@@ -22517,7 +22517,7 @@
         "price": 1700,
         "buyout": 1700,
         "listed": 833,
-        "sold": 464,
+        "sold": 528,
         "trend": -0.4,
         "vendor": 95,
         "fetched": true
@@ -22529,7 +22529,7 @@
         "price": 5800,
         "buyout": 5800,
         "listed": 2354,
-        "sold": 3917,
+        "sold": 4024,
         "trend": -11.2,
         "vendor": 700,
         "fetched": true
@@ -22541,7 +22541,7 @@
         "price": 1500,
         "buyout": 1500,
         "listed": 1864,
-        "sold": 453,
+        "sold": 471,
         "trend": 59.7,
         "vendor": 35,
         "fetched": true
@@ -22553,7 +22553,7 @@
         "price": 640,
         "buyout": 640,
         "listed": 505,
-        "sold": 736,
+        "sold": 727,
         "trend": -2.9,
         "vendor": 40,
         "fetched": true
@@ -22565,7 +22565,7 @@
         "price": 1000,
         "buyout": 1000,
         "listed": 1266,
-        "sold": 566,
+        "sold": 601,
         "trend": -7.1,
         "vendor": 15,
         "fetched": true
@@ -22577,7 +22577,7 @@
         "price": 22,
         "buyout": 22,
         "listed": 1888,
-        "sold": 1372,
+        "sold": 1354,
         "trend": 79.1,
         "vendor": 15,
         "fetched": true
@@ -22589,7 +22589,7 @@
         "price": 290,
         "buyout": 290,
         "listed": 54,
-        "sold": 1044,
+        "sold": 1030,
         "trend": 66.7,
         "vendor": 20,
         "fetched": true
@@ -22601,7 +22601,7 @@
         "price": 360,
         "buyout": 360,
         "listed": 1465,
-        "sold": 1763,
+        "sold": 1816,
         "trend": -19.4,
         "vendor": 20,
         "fetched": true
@@ -22613,7 +22613,7 @@
         "price": 100,
         "buyout": 100,
         "listed": 1922,
-        "sold": 905,
+        "sold": 916,
         "trend": -16.7,
         "vendor": 100,
         "fetched": true
@@ -22625,8 +22625,8 @@
         "price": 1200,
         "buyout": 1200,
         "listed": 176,
-        "sold": 102,
-        "trend": -39.0,
+        "sold": 101,
+        "trend": -38.5,
         "vendor": 217,
         "fetched": true
       },
@@ -22637,7 +22637,7 @@
         "price": 300,
         "buyout": 300,
         "listed": 35,
-        "sold": 93,
+        "sold": 94,
         "trend": -38.6,
         "vendor": 112,
         "fetched": true
@@ -22649,7 +22649,7 @@
         "price": 180,
         "buyout": 180,
         "listed": 185,
-        "sold": 809,
+        "sold": 805,
         "trend": -16.3,
         "vendor": 71,
         "fetched": true
@@ -22673,7 +22673,7 @@
         "price": 450,
         "buyout": 450,
         "listed": 14,
-        "sold": 30,
+        "sold": 32,
         "trend": -42.1,
         "vendor": 192,
         "fetched": true
@@ -22685,7 +22685,7 @@
         "price": 14000,
         "buyout": 14000,
         "listed": 601,
-        "sold": 1731,
+        "sold": 1805,
         "trend": 3.1,
         "vendor": 500,
         "fetched": true
@@ -22697,7 +22697,7 @@
         "price": 4900,
         "buyout": 4900,
         "listed": 504,
-        "sold": 1298,
+        "sold": 1281,
         "trend": 53.2,
         "vendor": 400,
         "fetched": true
@@ -22709,7 +22709,7 @@
         "price": 15000,
         "buyout": 15000,
         "listed": 532,
-        "sold": 706,
+        "sold": 704,
         "trend": 33.6,
         "vendor": 400,
         "fetched": true
@@ -22721,7 +22721,7 @@
         "price": 15000,
         "buyout": 15000,
         "listed": 701,
-        "sold": 795,
+        "sold": 791,
         "trend": 12.9,
         "vendor": 400,
         "fetched": true
@@ -22733,8 +22733,8 @@
         "price": 32000,
         "buyout": 32000,
         "listed": 764,
-        "sold": 1856,
-        "trend": -11.8,
+        "sold": 1865,
+        "trend": -10.1,
         "vendor": 400,
         "fetched": true
       },
@@ -22781,7 +22781,7 @@
         "price": 12000,
         "buyout": 12000,
         "listed": 287,
-        "sold": 755,
+        "sold": 800,
         "trend": 2.5,
         "vendor": 750,
         "fetched": true
@@ -22793,7 +22793,7 @@
         "price": 3800,
         "buyout": 3800,
         "listed": 3476,
-        "sold": 14423,
+        "sold": 14948,
         "trend": -3.0,
         "vendor": 750,
         "fetched": true
@@ -22805,7 +22805,7 @@
         "price": 7000,
         "buyout": 7000,
         "listed": 360,
-        "sold": 1838,
+        "sold": 1880,
         "trend": 46.3,
         "vendor": 2000,
         "fetched": true
@@ -22829,7 +22829,7 @@
         "price": 440,
         "buyout": 440,
         "listed": 239,
-        "sold": 447,
+        "sold": 441,
         "trend": -17.7,
         "vendor": 125,
         "fetched": true
@@ -22841,7 +22841,7 @@
         "price": 420,
         "buyout": 420,
         "listed": 174,
-        "sold": 96,
+        "sold": 97,
         "trend": -19.7,
         "vendor": 195,
         "fetched": true
@@ -22865,8 +22865,8 @@
         "price": 1100,
         "buyout": 1100,
         "listed": 41,
-        "sold": 50,
-        "trend": -40.2,
+        "sold": 49,
+        "trend": -39.9,
         "vendor": 181,
         "fetched": true
       },
@@ -22877,7 +22877,7 @@
         "price": 2600,
         "buyout": 2600,
         "listed": 69,
-        "sold": 35,
+        "sold": 36,
         "trend": -17.5,
         "vendor": 829,
         "fetched": true
@@ -22889,7 +22889,7 @@
         "price": 1300,
         "buyout": 1300,
         "listed": 62,
-        "sold": 49,
+        "sold": 48,
         "trend": -26.4,
         "vendor": 461,
         "fetched": true
@@ -22901,7 +22901,7 @@
         "price": 98,
         "buyout": 98,
         "listed": 4385,
-        "sold": 3369,
+        "sold": 3495,
         "trend": -31.3,
         "vendor": 25,
         "fetched": true
@@ -22913,7 +22913,7 @@
         "price": 560,
         "buyout": 560,
         "listed": 523,
-        "sold": 503,
+        "sold": 505,
         "trend": -13.5,
         "vendor": 500,
         "fetched": true
@@ -22925,7 +22925,7 @@
         "price": 250,
         "buyout": 250,
         "listed": 1366,
-        "sold": 1851,
+        "sold": 1870,
         "trend": -11.3,
         "vendor": 250,
         "fetched": true
@@ -22949,7 +22949,7 @@
         "price": 20000,
         "buyout": 20000,
         "listed": 2,
-        "sold": 149,
+        "sold": 150,
         "trend": 207.1,
         "vendor": null,
         "fetched": true
@@ -22961,7 +22961,7 @@
         "price": 1300,
         "buyout": 1300,
         "listed": 335,
-        "sold": 74,
+        "sold": 73,
         "trend": -8.5,
         "vendor": null,
         "fetched": true
@@ -22985,7 +22985,7 @@
         "price": 6300,
         "buyout": 6300,
         "listed": 379,
-        "sold": 185,
+        "sold": 186,
         "trend": -2.3,
         "vendor": null,
         "fetched": true
@@ -23009,7 +23009,7 @@
         "price": 26000,
         "buyout": 26000,
         "listed": 39,
-        "sold": 39,
+        "sold": 44,
         "trend": -11.7,
         "vendor": 11443,
         "fetched": true
@@ -23033,7 +23033,7 @@
         "price": 600,
         "buyout": 600,
         "listed": 2185,
-        "sold": 1483,
+        "sold": 1464,
         "trend": -15.8,
         "vendor": 500,
         "fetched": true
@@ -23081,7 +23081,7 @@
         "price": 81000,
         "buyout": 81000,
         "listed": 41,
-        "sold": 9,
+        "sold": 10,
         "trend": 5.8,
         "vendor": 5363,
         "fetched": true
@@ -23093,7 +23093,7 @@
         "price": 4900,
         "buyout": 4900,
         "listed": 81,
-        "sold": 38,
+        "sold": 37,
         "trend": -41.1,
         "vendor": 2652,
         "fetched": true
@@ -23142,7 +23142,7 @@
         "price": 799000,
         "buyout": 799000,
         "listed": 11,
-        "sold": 6,
+        "sold": 7,
         "trend": -8.1,
         "vendor": 21845,
         "fetched": true
@@ -23166,7 +23166,7 @@
         "price": 310,
         "buyout": 310,
         "listed": 24,
-        "sold": 378,
+        "sold": 424,
         "trend": -19.4,
         "vendor": 87,
         "fetched": true
@@ -23178,7 +23178,7 @@
         "price": 600,
         "buyout": 600,
         "listed": 385,
-        "sold": 277,
+        "sold": 273,
         "trend": 35.0,
         "vendor": 307,
         "fetched": true
@@ -23190,7 +23190,7 @@
         "price": 440,
         "buyout": 440,
         "listed": 255,
-        "sold": 1344,
+        "sold": 1327,
         "trend": 4.7,
         "vendor": 150,
         "fetched": true
@@ -23202,7 +23202,7 @@
         "price": 500,
         "buyout": 500,
         "listed": 734,
-        "sold": 1563,
+        "sold": 1577,
         "trend": -1.8,
         "vendor": 500,
         "fetched": true
@@ -23227,7 +23227,7 @@
         "buyout": 123000,
         "listed": 23,
         "sold": 8,
-        "trend": -11.6,
+        "trend": -11.4,
         "vendor": 12590,
         "fetched": true
       },
@@ -23238,7 +23238,7 @@
         "price": 60000,
         "buyout": 60000,
         "listed": 21,
-        "sold": 9,
+        "sold": 8,
         "trend": 33.8,
         "vendor": 22482,
         "fetched": true
@@ -23250,7 +23250,7 @@
         "price": 140,
         "buyout": 140,
         "listed": 396,
-        "sold": 1140,
+        "sold": 1150,
         "trend": -6.2,
         "vendor": 25,
         "fetched": true
@@ -23274,7 +23274,7 @@
         "price": 1800,
         "buyout": 1800,
         "listed": 12,
-        "sold": 32,
+        "sold": 33,
         "trend": -6.0,
         "vendor": 1311,
         "fetched": true
@@ -23286,7 +23286,7 @@
         "price": 2100,
         "buyout": 2100,
         "listed": 69,
-        "sold": 24,
+        "sold": 25,
         "trend": -3.2,
         "vendor": 1934,
         "fetched": true
@@ -23298,7 +23298,7 @@
         "price": 8500,
         "buyout": 8500,
         "listed": 37,
-        "sold": 8,
+        "sold": 7,
         "trend": 73.4,
         "vendor": 3773,
         "fetched": true
@@ -23323,8 +23323,8 @@
         "price": 680,
         "buyout": 680,
         "listed": 134,
-        "sold": 337,
-        "trend": 19.7,
+        "sold": 343,
+        "trend": 19.9,
         "vendor": 200,
         "fetched": true
       },
@@ -23359,7 +23359,7 @@
         "price": 7800,
         "buyout": 7800,
         "listed": 61,
-        "sold": 40,
+        "sold": 39,
         "trend": -2.2,
         "vendor": 2536,
         "fetched": true
@@ -23371,7 +23371,7 @@
         "price": 1600,
         "buyout": 1600,
         "listed": 25,
-        "sold": 378,
+        "sold": 375,
         "trend": -1.9,
         "vendor": 1374,
         "fetched": true
@@ -23395,7 +23395,7 @@
         "price": 2800,
         "buyout": 2800,
         "listed": 27,
-        "sold": 24,
+        "sold": 25,
         "trend": -18.1,
         "vendor": 2794,
         "fetched": true
@@ -23407,7 +23407,7 @@
         "price": 39000,
         "buyout": 39000,
         "listed": 280,
-        "sold": 848,
+        "sold": 852,
         "trend": -17.4,
         "vendor": 10000,
         "fetched": true
@@ -23419,7 +23419,7 @@
         "price": 1600,
         "buyout": 1600,
         "listed": 136,
-        "sold": 120,
+        "sold": 118,
         "trend": 69.6,
         "vendor": 34,
         "fetched": true
@@ -23443,7 +23443,7 @@
         "price": 120,
         "buyout": 120,
         "listed": 29,
-        "sold": 26,
+        "sold": 25,
         "trend": -47.0,
         "vendor": 28,
         "fetched": true
@@ -23467,7 +23467,7 @@
         "price": 670,
         "buyout": 670,
         "listed": 150,
-        "sold": 69,
+        "sold": 68,
         "trend": -19.1,
         "vendor": 71,
         "fetched": true
@@ -23479,7 +23479,7 @@
         "price": 270,
         "buyout": 270,
         "listed": 89,
-        "sold": 131,
+        "sold": 129,
         "trend": -6.2,
         "vendor": 40,
         "fetched": true
@@ -23491,8 +23491,8 @@
         "price": 6000,
         "buyout": 6000,
         "listed": 536,
-        "sold": 1040,
-        "trend": -14.8,
+        "sold": 1050,
+        "trend": -14.6,
         "vendor": 400,
         "fetched": true
       },
@@ -23503,7 +23503,7 @@
         "price": 900,
         "buyout": 900,
         "listed": 83,
-        "sold": 301,
+        "sold": 332,
         "trend": -14.5,
         "vendor": 650,
         "fetched": true
@@ -23528,7 +23528,7 @@
         "price": 1200,
         "buyout": 1200,
         "listed": 1134,
-        "sold": 2062,
+        "sold": 2083,
         "trend": -13.2,
         "vendor": 200,
         "fetched": true
@@ -23540,7 +23540,7 @@
         "price": 340,
         "buyout": 340,
         "listed": 4497,
-        "sold": 20967,
+        "sold": 20773,
         "trend": -15.6,
         "vendor": 150,
         "fetched": true
@@ -23552,7 +23552,7 @@
         "price": 1600,
         "buyout": 1600,
         "listed": 23,
-        "sold": 43,
+        "sold": 44,
         "trend": -6.2,
         "vendor": 500,
         "fetched": true
@@ -23564,7 +23564,7 @@
         "price": 1400,
         "buyout": 1400,
         "listed": 160,
-        "sold": 113,
+        "sold": 111,
         "trend": -27.0,
         "vendor": 5,
         "fetched": true
@@ -23576,7 +23576,7 @@
         "price": 1500,
         "buyout": 1500,
         "listed": 29,
-        "sold": 45,
+        "sold": 46,
         "trend": 199.3,
         "vendor": 500,
         "fetched": true
@@ -23588,7 +23588,7 @@
         "price": 20000,
         "buyout": 20000,
         "listed": 51,
-        "sold": 34,
+        "sold": 33,
         "trend": -12.4,
         "vendor": 10375,
         "fetched": true
@@ -23636,7 +23636,7 @@
         "price": 35000,
         "buyout": 35000,
         "listed": 28,
-        "sold": 31,
+        "sold": 30,
         "trend": -16.8,
         "vendor": 18230,
         "fetched": true
@@ -23660,7 +23660,7 @@
         "price": 1100,
         "buyout": 1100,
         "listed": 962,
-        "sold": 2958,
+        "sold": 2920,
         "trend": -18.5,
         "vendor": 500,
         "fetched": true
@@ -23708,7 +23708,7 @@
         "price": 1800,
         "buyout": 1800,
         "listed": 761,
-        "sold": 1050,
+        "sold": 1128,
         "trend": -5.4,
         "vendor": 500,
         "fetched": true
@@ -23720,7 +23720,7 @@
         "price": 330000,
         "buyout": 330000,
         "listed": 8,
-        "sold": 6,
+        "sold": 5,
         "trend": 4.4,
         "vendor": 13291,
         "fetched": true
@@ -23744,7 +23744,7 @@
         "price": 114000,
         "buyout": 114000,
         "listed": 9,
-        "sold": 18,
+        "sold": 17,
         "trend": -5.0,
         "vendor": 10819,
         "fetched": true
@@ -23768,7 +23768,7 @@
         "price": 28000,
         "buyout": 28000,
         "listed": 10,
-        "sold": 52,
+        "sold": 53,
         "trend": 341.2,
         "vendor": 861,
         "fetched": true
@@ -23792,7 +23792,7 @@
         "price": 750,
         "buyout": 750,
         "listed": 118,
-        "sold": 35,
+        "sold": 34,
         "trend": 3.2,
         "vendor": 705,
         "fetched": true
@@ -23804,7 +23804,7 @@
         "price": 3000,
         "buyout": 3000,
         "listed": 299,
-        "sold": 250,
+        "sold": 247,
         "trend": 38.4,
         "vendor": 1027,
         "fetched": true
@@ -23828,7 +23828,7 @@
         "price": 1700,
         "buyout": 1700,
         "listed": 115,
-        "sold": 356,
+        "sold": 351,
         "trend": -11.3,
         "vendor": 1049,
         "fetched": true
@@ -23840,7 +23840,7 @@
         "price": 3600,
         "buyout": 3600,
         "listed": 17,
-        "sold": 17,
+        "sold": 18,
         "trend": 149.9,
         "vendor": 723,
         "fetched": true
@@ -23852,7 +23852,7 @@
         "price": 1700,
         "buyout": 1700,
         "listed": 225,
-        "sold": 725,
+        "sold": 716,
         "trend": -9.5,
         "vendor": 659,
         "fetched": true
@@ -23900,7 +23900,7 @@
         "price": 11000,
         "buyout": 11000,
         "listed": 407,
-        "sold": 613,
+        "sold": 605,
         "trend": 4.5,
         "vendor": 10000,
         "fetched": true
@@ -23960,7 +23960,7 @@
         "price": 1200,
         "buyout": 1200,
         "listed": 127,
-        "sold": 1225,
+        "sold": 1237,
         "trend": -22.1,
         "vendor": 750,
         "fetched": true
@@ -23972,7 +23972,7 @@
         "price": 1800,
         "buyout": 1800,
         "listed": 53,
-        "sold": 679,
+        "sold": 677,
         "trend": 388.1,
         "vendor": 100,
         "fetched": true
@@ -23984,7 +23984,7 @@
         "price": 110,
         "buyout": 110,
         "listed": 3064,
-        "sold": 7905,
+        "sold": 8031,
         "trend": -25.1,
         "vendor": 100,
         "fetched": true
@@ -23996,7 +23996,7 @@
         "price": 160000,
         "buyout": 160000,
         "listed": 13,
-        "sold": 19,
+        "sold": 18,
         "trend": -2.5,
         "vendor": 23650,
         "fetched": true
@@ -24032,7 +24032,7 @@
         "price": 8700,
         "buyout": 8700,
         "listed": 686,
-        "sold": 2468,
+        "sold": 2436,
         "trend": -12.2,
         "vendor": 2500,
         "fetched": true
@@ -24056,7 +24056,7 @@
         "price": 1000,
         "buyout": 1000,
         "listed": 716,
-        "sold": 1298,
+        "sold": 1281,
         "trend": -7.6,
         "vendor": 700,
         "fetched": true
@@ -24068,7 +24068,7 @@
         "price": 100,
         "buyout": 100,
         "listed": 1351,
-        "sold": 1175,
+        "sold": 1160,
         "trend": -23.1,
         "vendor": 100,
         "fetched": true
@@ -24080,7 +24080,7 @@
         "price": 100,
         "buyout": 100,
         "listed": 6968,
-        "sold": 17216,
+        "sold": 18138,
         "trend": -25.5,
         "vendor": 30,
         "fetched": true
@@ -24093,7 +24093,7 @@
         "buyout": null,
         "listed": null,
         "sold": null,
-        "trend": -0.1,
+        "trend": 0.3,
         "vendor": 250,
         "price_carried": true,
         "fetched": true
@@ -24105,7 +24105,7 @@
         "price": 110,
         "buyout": 110,
         "listed": 2838,
-        "sold": 1922,
+        "sold": 1897,
         "trend": -55.2,
         "vendor": 75,
         "fetched": true
@@ -24117,7 +24117,7 @@
         "price": 7000,
         "buyout": 7000,
         "listed": 337,
-        "sold": 454,
+        "sold": 448,
         "trend": -9.0,
         "vendor": 7000,
         "fetched": true
@@ -24129,8 +24129,8 @@
         "price": 4600,
         "buyout": 4600,
         "listed": 317,
-        "sold": 520,
-        "trend": -15.7,
+        "sold": 514,
+        "trend": -15.1,
         "vendor": 4000,
         "fetched": true
       },
@@ -24165,7 +24165,7 @@
         "price": 32,
         "buyout": 32,
         "listed": 329,
-        "sold": 1289,
+        "sold": 1281,
         "trend": -10.0,
         "vendor": 30,
         "fetched": true
@@ -24177,7 +24177,7 @@
         "price": 15,
         "buyout": 15,
         "listed": 949,
-        "sold": 532,
+        "sold": 525,
         "trend": -6.3,
         "vendor": 15,
         "fetched": true
@@ -24189,7 +24189,7 @@
         "price": 93,
         "buyout": 93,
         "listed": 2755,
-        "sold": 1813,
+        "sold": 1790,
         "trend": -7.7,
         "vendor": 50,
         "fetched": true
@@ -24201,7 +24201,7 @@
         "price": 71,
         "buyout": 71,
         "listed": 18100,
-        "sold": 14972,
+        "sold": 14939,
         "trend": -24.0,
         "vendor": 15,
         "fetched": true
@@ -24213,7 +24213,7 @@
         "price": 550,
         "buyout": 550,
         "listed": 97,
-        "sold": 95,
+        "sold": 94,
         "trend": -59.2,
         "vendor": 84,
         "fetched": true
@@ -24225,7 +24225,7 @@
         "price": 650,
         "buyout": 650,
         "listed": 86,
-        "sold": 76,
+        "sold": 78,
         "trend": 7.1,
         "vendor": 599,
         "fetched": true
@@ -24237,7 +24237,7 @@
         "price": 210,
         "buyout": 210,
         "listed": 311,
-        "sold": 84,
+        "sold": 83,
         "trend": 34.8,
         "vendor": 25,
         "fetched": true
@@ -24249,7 +24249,7 @@
         "price": 2000,
         "buyout": 2000,
         "listed": 109,
-        "sold": 81,
+        "sold": 82,
         "trend": -1.4,
         "vendor": 100,
         "fetched": true
@@ -24261,7 +24261,7 @@
         "price": 4000,
         "buyout": 4000,
         "listed": 293,
-        "sold": 64,
+        "sold": 63,
         "trend": 60.6,
         "vendor": 2000,
         "fetched": true
@@ -24297,7 +24297,7 @@
         "price": 53000,
         "buyout": 53000,
         "listed": 356,
-        "sold": 1405,
+        "sold": 1393,
         "trend": -3.4,
         "vendor": 500,
         "fetched": true
@@ -24321,7 +24321,7 @@
         "price": 333000,
         "buyout": 333000,
         "listed": 9,
-        "sold": 9,
+        "sold": 8,
         "trend": 2.3,
         "vendor": 13803,
         "fetched": true
@@ -24333,7 +24333,7 @@
         "price": 300,
         "buyout": 300,
         "listed": 865,
-        "sold": 562,
+        "sold": 557,
         "trend": -11.0,
         "vendor": 303,
         "fetched": true
@@ -24345,7 +24345,7 @@
         "price": 1300,
         "buyout": 1300,
         "listed": 501,
-        "sold": 202,
+        "sold": 200,
         "trend": -1.9,
         "vendor": 72,
         "fetched": true
@@ -24357,8 +24357,8 @@
         "price": 430,
         "buyout": 430,
         "listed": 4761,
-        "sold": 24035,
-        "trend": 0.4,
+        "sold": 24364,
+        "trend": 0.7,
         "vendor": 250,
         "fetched": true
       },
@@ -24369,7 +24369,7 @@
         "price": 9900,
         "buyout": 9900,
         "listed": 1262,
-        "sold": 3792,
+        "sold": 3743,
         "trend": -11.3,
         "vendor": 1500,
         "fetched": true
@@ -24381,7 +24381,7 @@
         "price": 699000,
         "buyout": 699000,
         "listed": 151,
-        "sold": 195,
+        "sold": 192,
         "trend": -5.7,
         "vendor": null,
         "fetched": true
@@ -24393,7 +24393,7 @@
         "price": 160,
         "buyout": 160,
         "listed": 1266,
-        "sold": 3244,
+        "sold": 3202,
         "trend": -32.6,
         "vendor": 120,
         "fetched": true
@@ -24405,7 +24405,7 @@
         "price": 550,
         "buyout": 550,
         "listed": 89,
-        "sold": 564,
+        "sold": 557,
         "trend": -20.6,
         "vendor": 200,
         "fetched": true
@@ -24417,7 +24417,7 @@
         "price": 1500,
         "buyout": 1500,
         "listed": 1000,
-        "sold": 3402,
+        "sold": 3361,
         "trend": 4.0,
         "vendor": 125,
         "fetched": true
@@ -24429,7 +24429,7 @@
         "price": 94,
         "buyout": 94,
         "listed": 7957,
-        "sold": 16351,
+        "sold": 16342,
         "trend": -46.7,
         "vendor": 50,
         "fetched": true
@@ -24621,7 +24621,7 @@
         "price": 150,
         "buyout": 150,
         "listed": 341,
-        "sold": 978,
+        "sold": 965,
         "trend": 1112.5,
         "vendor": 10,
         "fetched": true
@@ -24669,7 +24669,7 @@
         "price": 350000,
         "buyout": 350000,
         "listed": 202,
-        "sold": 528,
+        "sold": 529,
         "trend": -6.8,
         "vendor": 4000,
         "fetched": true
@@ -24705,7 +24705,7 @@
         "price": 550,
         "buyout": 550,
         "listed": 601,
-        "sold": 1255,
+        "sold": 1257,
         "trend": -25.3,
         "vendor": 400,
         "fetched": true
@@ -24729,7 +24729,7 @@
         "price": 2500,
         "buyout": 2500,
         "listed": 7,
-        "sold": 35,
+        "sold": 36,
         "trend": -24.6,
         "vendor": 260,
         "fetched": true
@@ -24754,7 +24754,7 @@
         "price": 5500,
         "buyout": 5500,
         "listed": 21,
-        "sold": 35,
+        "sold": 34,
         "trend": 37.7,
         "vendor": 601,
         "fetched": true
@@ -24778,7 +24778,7 @@
         "price": 1000,
         "buyout": 1000,
         "listed": 24,
-        "sold": 136,
+        "sold": 144,
         "trend": -9.5,
         "vendor": null,
         "fetched": true
@@ -24790,7 +24790,7 @@
         "price": 1400,
         "buyout": 1400,
         "listed": 595,
-        "sold": 170,
+        "sold": 171,
         "trend": -14.7,
         "vendor": null,
         "fetched": true
@@ -24802,7 +24802,7 @@
         "price": 74000,
         "buyout": 74000,
         "listed": 292,
-        "sold": 187,
+        "sold": 185,
         "trend": -1.7,
         "vendor": null,
         "fetched": true
@@ -24814,7 +24814,7 @@
         "price": 6400,
         "buyout": 6400,
         "listed": 920,
-        "sold": 772,
+        "sold": 762,
         "trend": -2.0,
         "vendor": null,
         "fetched": true
@@ -24826,7 +24826,7 @@
         "price": 10000,
         "buyout": 10000,
         "listed": 35,
-        "sold": 191,
+        "sold": 189,
         "trend": -6.4,
         "vendor": 7158,
         "fetched": true
@@ -24838,7 +24838,7 @@
         "price": 9900,
         "buyout": 9900,
         "listed": 10,
-        "sold": 135,
+        "sold": 133,
         "trend": -12.5,
         "vendor": 5263,
         "fetched": true
@@ -24850,7 +24850,7 @@
         "price": 4500,
         "buyout": 4500,
         "listed": 499,
-        "sold": 788,
+        "sold": 778,
         "trend": -1.7,
         "vendor": 2922,
         "fetched": true
@@ -24862,7 +24862,7 @@
         "price": 9900,
         "buyout": 9900,
         "listed": 90,
-        "sold": 576,
+        "sold": 596,
         "trend": -5.2,
         "vendor": 8708,
         "fetched": true
@@ -24874,7 +24874,7 @@
         "price": 35000,
         "buyout": 35000,
         "listed": 23,
-        "sold": 55,
+        "sold": 54,
         "trend": 253.6,
         "vendor": 4782,
         "fetched": true
@@ -24934,7 +24934,7 @@
         "price": 170000,
         "buyout": 170000,
         "listed": 7,
-        "sold": 13,
+        "sold": 15,
         "trend": -7.1,
         "vendor": 15198,
         "fetched": true
@@ -24946,7 +24946,7 @@
         "price": 1100,
         "buyout": 1100,
         "listed": 55,
-        "sold": 229,
+        "sold": 232,
         "trend": -21.9,
         "vendor": 250,
         "fetched": true
@@ -24970,7 +24970,7 @@
         "price": 6000,
         "buyout": 6000,
         "listed": 125,
-        "sold": 497,
+        "sold": 490,
         "trend": -5.3,
         "vendor": 500,
         "fetched": true
@@ -24982,7 +24982,7 @@
         "price": 7400,
         "buyout": 7400,
         "listed": 57,
-        "sold": 56,
+        "sold": 55,
         "trend": 36.4,
         "vendor": 885,
         "fetched": true
@@ -25102,7 +25102,7 @@
         "price": 250,
         "buyout": 250,
         "listed": 3263,
-        "sold": 5551,
+        "sold": 5522,
         "trend": -28.6,
         "vendor": 250,
         "fetched": true
@@ -25114,7 +25114,7 @@
         "price": 400,
         "buyout": 400,
         "listed": 1662,
-        "sold": 3591,
+        "sold": 3545,
         "trend": -35.8,
         "vendor": 125,
         "fetched": true
@@ -25126,7 +25126,7 @@
         "price": 19000,
         "buyout": 19000,
         "listed": 770,
-        "sold": 2195,
+        "sold": 2167,
         "trend": 14.2,
         "vendor": 375,
         "fetched": true
@@ -25246,7 +25246,7 @@
         "price": 2500,
         "buyout": 2500,
         "listed": 94,
-        "sold": 87,
+        "sold": 86,
         "trend": -38.6,
         "vendor": 1000,
         "fetched": true
@@ -25258,7 +25258,7 @@
         "price": 200,
         "buyout": 200,
         "listed": 1225,
-        "sold": 2387,
+        "sold": 2356,
         "trend": -8.4,
         "vendor": 208,
         "fetched": true
@@ -25295,7 +25295,7 @@
         "price": 1900,
         "buyout": 1900,
         "listed": 197,
-        "sold": 414,
+        "sold": 418,
         "trend": -2.8,
         "vendor": 1500,
         "fetched": true
@@ -25331,7 +25331,7 @@
         "price": 7100,
         "buyout": 7100,
         "listed": 121,
-        "sold": 81,
+        "sold": 80,
         "trend": 67.7,
         "vendor": 586,
         "fetched": true
@@ -25343,7 +25343,7 @@
         "price": 430,
         "buyout": 430,
         "listed": 482,
-        "sold": 1291,
+        "sold": 1297,
         "trend": -14.4,
         "vendor": 100,
         "fetched": true
@@ -25355,7 +25355,7 @@
         "price": 87000,
         "buyout": 87000,
         "listed": 446,
-        "sold": 695,
+        "sold": 686,
         "trend": -21.2,
         "vendor": 1000,
         "fetched": true
@@ -25367,7 +25367,7 @@
         "price": 6900,
         "buyout": 6900,
         "listed": 196,
-        "sold": 559,
+        "sold": 571,
         "trend": -5.5,
         "vendor": 1000,
         "fetched": true
@@ -25379,7 +25379,7 @@
         "price": 500,
         "buyout": 500,
         "listed": 698,
-        "sold": 1460,
+        "sold": 1565,
         "trend": -12.8,
         "vendor": 500,
         "fetched": true
@@ -25391,7 +25391,7 @@
         "price": 1300,
         "buyout": 1300,
         "listed": 6471,
-        "sold": 20726,
+        "sold": 20507,
         "trend": 15.4,
         "vendor": 500,
         "fetched": true
@@ -25415,7 +25415,7 @@
         "price": 24,
         "buyout": 24,
         "listed": 8556,
-        "sold": 12417,
+        "sold": 12457,
         "trend": -22.7,
         "vendor": 7,
         "fetched": true
@@ -25427,7 +25427,7 @@
         "price": 4400,
         "buyout": 4400,
         "listed": 867,
-        "sold": 3430,
+        "sold": 3386,
         "trend": -61.6,
         "vendor": 1250,
         "fetched": true
@@ -25439,7 +25439,7 @@
         "price": 460,
         "buyout": 460,
         "listed": 11100,
-        "sold": 46715,
+        "sold": 48070,
         "trend": -8.0,
         "vendor": 400,
         "fetched": true
@@ -25464,7 +25464,7 @@
         "price": 23000,
         "buyout": 23000,
         "listed": 41,
-        "sold": 61,
+        "sold": 60,
         "trend": 28.4,
         "vendor": 8368,
         "fetched": true
@@ -25476,7 +25476,7 @@
         "price": 12000,
         "buyout": 12000,
         "listed": 61,
-        "sold": 127,
+        "sold": 126,
         "trend": -12.9,
         "vendor": 7656,
         "fetched": true
@@ -25488,7 +25488,7 @@
         "price": 11000,
         "buyout": 11000,
         "listed": 22,
-        "sold": 98,
+        "sold": 96,
         "trend": -6.2,
         "vendor": 7195,
         "fetched": true
@@ -25500,7 +25500,7 @@
         "price": 18000,
         "buyout": 18000,
         "listed": 46,
-        "sold": 337,
+        "sold": 333,
         "trend": -1.3,
         "vendor": 14155,
         "fetched": true
@@ -25536,7 +25536,7 @@
         "price": 70,
         "buyout": 70,
         "listed": 4095,
-        "sold": 1879,
+        "sold": 1883,
         "trend": 14.5,
         "vendor": 12,
         "fetched": true
@@ -25584,7 +25584,7 @@
         "price": 40000,
         "buyout": 40000,
         "listed": 89,
-        "sold": 48,
+        "sold": 47,
         "trend": -12.6,
         "vendor": 5000,
         "fetched": true
@@ -25633,7 +25633,7 @@
         "price": 530,
         "buyout": 530,
         "listed": 1127,
-        "sold": 1868,
+        "sold": 1863,
         "trend": -25.2,
         "vendor": 250,
         "fetched": true
@@ -25645,7 +25645,7 @@
         "price": 25000,
         "buyout": 25000,
         "listed": 285,
-        "sold": 150,
+        "sold": 148,
         "trend": 16.2,
         "vendor": null,
         "fetched": true
@@ -25657,7 +25657,7 @@
         "price": 4400,
         "buyout": 4400,
         "listed": 1822,
-        "sold": 807,
+        "sold": 845,
         "trend": 44.6,
         "vendor": 150,
         "fetched": true
@@ -25669,7 +25669,7 @@
         "price": 250,
         "buyout": 250,
         "listed": 168,
-        "sold": 222,
+        "sold": 220,
         "trend": -39.8,
         "vendor": 250,
         "fetched": true
@@ -25681,7 +25681,7 @@
         "price": 260,
         "buyout": 260,
         "listed": 770,
-        "sold": 1346,
+        "sold": 1331,
         "trend": -14.3,
         "vendor": 250,
         "fetched": true
@@ -25717,7 +25717,7 @@
         "price": 1000,
         "buyout": 1000,
         "listed": 579,
-        "sold": 522,
+        "sold": 515,
         "trend": -2.2,
         "vendor": 1000,
         "fetched": true
@@ -25729,7 +25729,7 @@
         "price": 580,
         "buyout": 580,
         "listed": 1462,
-        "sold": 2392,
+        "sold": 2416,
         "trend": 11.8,
         "vendor": 125,
         "fetched": true
@@ -25741,7 +25741,7 @@
         "price": 45,
         "buyout": 45,
         "listed": 1252,
-        "sold": 2669,
+        "sold": 2634,
         "trend": -15.7,
         "vendor": 9,
         "fetched": true
@@ -26125,7 +26125,7 @@
         "price": 74,
         "buyout": 74,
         "listed": 1919,
-        "sold": 1353,
+        "sold": 1345,
         "trend": -3.8,
         "vendor": 75,
         "fetched": true
@@ -26149,7 +26149,7 @@
         "price": 200,
         "buyout": 200,
         "listed": 975,
-        "sold": 1379,
+        "sold": 1377,
         "trend": -38.8,
         "vendor": 200,
         "fetched": true
@@ -26173,7 +26173,7 @@
         "price": 590,
         "buyout": 590,
         "listed": 8773,
-        "sold": 5205,
+        "sold": 5246,
         "trend": 19.9,
         "vendor": 1,
         "fetched": true
@@ -26185,7 +26185,7 @@
         "price": 990,
         "buyout": 990,
         "listed": 975,
-        "sold": 1046,
+        "sold": 1044,
         "trend": -24.4,
         "vendor": 387,
         "fetched": true
@@ -26234,7 +26234,7 @@
         "buyout": null,
         "listed": null,
         "sold": null,
-        "trend": 28.5,
+        "trend": -10.6,
         "vendor": 30523,
         "fetched": true
       },
@@ -26377,7 +26377,7 @@
         "price": 140,
         "buyout": 140,
         "listed": 17900,
-        "sold": 7458,
+        "sold": 7452,
         "trend": -1.0,
         "vendor": 125,
         "fetched": true
@@ -26533,7 +26533,7 @@
         "price": 120000,
         "buyout": 120000,
         "listed": 15,
-        "sold": 10,
+        "sold": 9,
         "trend": -13.7,
         "vendor": 18728,
         "fetched": true
@@ -26557,7 +26557,7 @@
         "price": 140,
         "buyout": 140,
         "listed": 22900,
-        "sold": 9667,
+        "sold": 10343,
         "trend": 17.1,
         "vendor": 1,
         "fetched": true
@@ -26569,7 +26569,7 @@
         "price": 8700,
         "buyout": 8700,
         "listed": 1111,
-        "sold": 1435,
+        "sold": 1416,
         "trend": 5.0,
         "vendor": 125,
         "fetched": true
@@ -26581,7 +26581,7 @@
         "price": 19000,
         "buyout": 19000,
         "listed": 12,
-        "sold": 13,
+        "sold": 14,
         "trend": 0.0,
         "vendor": null,
         "fetched": true
@@ -26605,7 +26605,7 @@
         "price": 12000,
         "buyout": 12000,
         "listed": 52,
-        "sold": 29,
+        "sold": 28,
         "trend": -10.4,
         "vendor": null,
         "fetched": true
@@ -26617,7 +26617,7 @@
         "price": 22000,
         "buyout": 22000,
         "listed": 7,
-        "sold": 7,
+        "sold": 8,
         "trend": 2.0,
         "vendor": null,
         "fetched": true
@@ -26641,7 +26641,7 @@
         "price": 60000,
         "buyout": 60000,
         "listed": 27,
-        "sold": 49,
+        "sold": 48,
         "trend": 99.9,
         "vendor": null,
         "fetched": true
@@ -26665,7 +26665,7 @@
         "price": 32000,
         "buyout": 32000,
         "listed": 7,
-        "sold": 13,
+        "sold": 12,
         "trend": -4.5,
         "vendor": null,
         "fetched": true
@@ -26677,7 +26677,7 @@
         "price": 10000,
         "buyout": 10000,
         "listed": 19,
-        "sold": 49,
+        "sold": 48,
         "trend": 6.8,
         "vendor": 4253,
         "fetched": true
@@ -26701,7 +26701,7 @@
         "price": 830,
         "buyout": 830,
         "listed": 1193,
-        "sold": 2838,
+        "sold": 2835,
         "trend": -15.2,
         "vendor": 25,
         "fetched": true
@@ -26713,7 +26713,7 @@
         "price": 1400,
         "buyout": 1400,
         "listed": 1358,
-        "sold": 734,
+        "sold": 730,
         "trend": -22.9,
         "vendor": null,
         "fetched": true
@@ -26725,7 +26725,7 @@
         "price": 2500,
         "buyout": 2500,
         "listed": 249,
-        "sold": 1500,
+        "sold": 1481,
         "trend": -9.7,
         "vendor": 1000,
         "fetched": true
@@ -26737,7 +26737,7 @@
         "price": 550,
         "buyout": 550,
         "listed": 1596,
-        "sold": 2857,
+        "sold": 2861,
         "trend": -14.8,
         "vendor": 500,
         "fetched": true
@@ -26749,7 +26749,7 @@
         "price": 450,
         "buyout": 450,
         "listed": 16100,
-        "sold": 18287,
+        "sold": 18234,
         "trend": 48.7,
         "vendor": 300,
         "fetched": true
@@ -26761,8 +26761,8 @@
         "price": 7900,
         "buyout": 7900,
         "listed": 25,
-        "sold": 68,
-        "trend": 131.6,
+        "sold": 71,
+        "trend": 135.3,
         "vendor": 1000,
         "fetched": true
       },
@@ -26785,7 +26785,7 @@
         "price": 500,
         "buyout": 500,
         "listed": 631,
-        "sold": 698,
+        "sold": 691,
         "trend": -6.0,
         "vendor": 500,
         "fetched": true
@@ -26797,8 +26797,8 @@
         "price": 750,
         "buyout": 750,
         "listed": 862,
-        "sold": 1119,
-        "trend": -9.6,
+        "sold": 1105,
+        "trend": -9.3,
         "vendor": 750,
         "fetched": true
       },
@@ -26809,7 +26809,7 @@
         "price": 1000,
         "buyout": 1000,
         "listed": 568,
-        "sold": 524,
+        "sold": 517,
         "trend": -1.4,
         "vendor": 1000,
         "fetched": true
@@ -26821,7 +26821,7 @@
         "price": 300,
         "buyout": 300,
         "listed": 492,
-        "sold": 162,
+        "sold": 160,
         "trend": -8.0,
         "vendor": 25,
         "fetched": true
@@ -26845,7 +26845,7 @@
         "price": 2200000,
         "buyout": 2200000,
         "listed": 9,
-        "sold": 33,
+        "sold": 34,
         "trend": -1.2,
         "vendor": null,
         "fetched": true
@@ -26881,7 +26881,7 @@
         "price": 12000,
         "buyout": 12000,
         "listed": 54,
-        "sold": 46,
+        "sold": 45,
         "trend": -15.6,
         "vendor": null,
         "fetched": true
@@ -26893,7 +26893,7 @@
         "price": 19000,
         "buyout": 19000,
         "listed": 98,
-        "sold": 167,
+        "sold": 165,
         "trend": 8.7,
         "vendor": null,
         "fetched": true
@@ -26905,7 +26905,7 @@
         "price": 20000,
         "buyout": 20000,
         "listed": 20,
-        "sold": 56,
+        "sold": 55,
         "trend": -2.2,
         "vendor": null,
         "fetched": true
@@ -27137,7 +27137,7 @@
         "price": 15000,
         "buyout": 15000,
         "listed": 2,
-        "sold": 13,
+        "sold": 14,
         "trend": -0.8,
         "vendor": 8978,
         "fetched": true
@@ -27149,7 +27149,7 @@
         "price": 740,
         "buyout": 740,
         "listed": 65,
-        "sold": 63,
+        "sold": 62,
         "trend": -9.1,
         "vendor": 743,
         "fetched": true
@@ -27293,7 +27293,7 @@
         "price": 360,
         "buyout": 360,
         "listed": 2273,
-        "sold": 5029,
+        "sold": 4989,
         "trend": 17.1,
         "vendor": 100,
         "fetched": true
@@ -27305,8 +27305,8 @@
         "price": 10000,
         "buyout": 10000,
         "listed": 41,
-        "sold": 24,
-        "trend": -23.6,
+        "sold": 27,
+        "trend": -23.1,
         "vendor": 4013,
         "fetched": true
       },
@@ -27317,7 +27317,7 @@
         "price": 9900,
         "buyout": 9900,
         "listed": 10,
-        "sold": 58,
+        "sold": 60,
         "trend": -17.9,
         "vendor": 7567,
         "fetched": true
@@ -27329,7 +27329,7 @@
         "price": 9800,
         "buyout": 9800,
         "listed": 20,
-        "sold": 39,
+        "sold": 40,
         "trend": -18.8,
         "vendor": 3477,
         "fetched": true
@@ -27377,7 +27377,7 @@
         "price": 7600,
         "buyout": 7600,
         "listed": 569,
-        "sold": 444,
+        "sold": 438,
         "trend": 0.1,
         "vendor": 5000,
         "fetched": true
@@ -27389,7 +27389,7 @@
         "price": 780,
         "buyout": 780,
         "listed": 8327,
-        "sold": 5964,
+        "sold": 5917,
         "trend": 8.7,
         "vendor": 1,
         "fetched": true
@@ -27401,7 +27401,7 @@
         "price": 88000,
         "buyout": 88000,
         "listed": 21,
-        "sold": 20,
+        "sold": 19,
         "trend": 44.9,
         "vendor": 9501,
         "fetched": true
@@ -27426,7 +27426,7 @@
         "price": 72000,
         "buyout": 72000,
         "listed": 1,
-        "sold": 7,
+        "sold": 6,
         "trend": 70.1,
         "vendor": 16019,
         "fetched": true
@@ -27438,7 +27438,7 @@
         "price": 160000,
         "buyout": 160000,
         "listed": 30,
-        "sold": 24,
+        "sold": 25,
         "trend": 49.8,
         "vendor": 19717,
         "fetched": true
@@ -27462,7 +27462,7 @@
         "price": 3400,
         "buyout": 3400,
         "listed": 396,
-        "sold": 1646,
+        "sold": 1625,
         "trend": -6.1,
         "vendor": 600,
         "fetched": true
@@ -27594,7 +27594,7 @@
         "price": 500,
         "buyout": 500,
         "listed": 459,
-        "sold": 1568,
+        "sold": 1567,
         "trend": -11.7,
         "vendor": 500,
         "fetched": true
@@ -27618,7 +27618,7 @@
         "price": 35000,
         "buyout": 35000,
         "listed": 18,
-        "sold": 182,
+        "sold": 180,
         "trend": 94.4,
         "vendor": 9901,
         "fetched": true
@@ -27630,7 +27630,7 @@
         "price": 19000,
         "buyout": 19000,
         "listed": 133,
-        "sold": 73,
+        "sold": 72,
         "trend": 8.5,
         "vendor": null,
         "fetched": true
@@ -27642,7 +27642,7 @@
         "price": 11000,
         "buyout": 11000,
         "listed": 10,
-        "sold": 190,
+        "sold": 188,
         "trend": -6.1,
         "vendor": 7311,
         "fetched": true
@@ -27654,7 +27654,7 @@
         "price": 11000,
         "buyout": 11000,
         "listed": 30,
-        "sold": 794,
+        "sold": 783,
         "trend": -4.8,
         "vendor": 6872,
         "fetched": true
@@ -27666,7 +27666,7 @@
         "price": 17000,
         "buyout": 17000,
         "listed": 35,
-        "sold": 70,
+        "sold": 69,
         "trend": -1.9,
         "vendor": 13154,
         "fetched": true
@@ -27702,7 +27702,7 @@
         "price": 130000,
         "buyout": 130000,
         "listed": 132,
-        "sold": 343,
+        "sold": 345,
         "trend": -5.1,
         "vendor": 5000,
         "fetched": true
@@ -27738,7 +27738,7 @@
         "price": 10000,
         "buyout": 10000,
         "listed": 94,
-        "sold": 40,
+        "sold": 41,
         "trend": 7.0,
         "vendor": 6230,
         "fetched": true
@@ -27798,8 +27798,8 @@
         "price": 240,
         "buyout": 240,
         "listed": 1355,
-        "sold": 2145,
-        "trend": -4.6,
+        "sold": 2185,
+        "trend": -4.2,
         "vendor": 5,
         "fetched": true
       },
@@ -27810,7 +27810,7 @@
         "price": 13000,
         "buyout": 13000,
         "listed": 59,
-        "sold": 98,
+        "sold": 97,
         "trend": -0.8,
         "vendor": 1,
         "fetched": true
@@ -27942,7 +27942,7 @@
         "price": 500,
         "buyout": 500,
         "listed": 850,
-        "sold": 1717,
+        "sold": 1699,
         "trend": -10.9,
         "vendor": 500,
         "fetched": true
