@@ -53,7 +53,8 @@
     sort: "net",
     dir: -1,
     search: "",
-    hideIlliquid: true,
+    minSold: 25,
+    positiveOnly: false,
     showAllZones: false
   };
   var A = {
@@ -61,28 +62,32 @@
     sort: "net",
     dir: -1,
     search: "",
-    hideIlliquid: true
+    minSold: 25,
+    positiveOnly: false
   };
   var K = {
     cat: "",
     sort: "net",
     dir: -1,
     search: "",
-    hideIlliquid: true
+    minSold: 25,
+    positiveOnly: false
   };
   var E = {
     cat: "",
     sort: "net",
     dir: -1,
     search: "",
-    hideIlliquid: true
+    minSold: 25,
+    positiveOnly: false
   };
   var L = {
     cat: "",
     sort: "net",
     dir: -1,
     search: "",
-    hideIlliquid: true
+    minSold: 25,
+    positiveOnly: false
   };
 
   var $ = function (sel) { return document.querySelector(sel); };
@@ -92,6 +97,10 @@
     });
   };
   var isNum = function (v) { return typeof v === "number" && isFinite(v); };
+  var minSoldValue = function (v) {
+    var n = parseInt(v, 10);
+    return isFinite(n) && n > 0 ? n : 0;
+  };
 
   /* copper -> 1.4g / 9.2s / 76c */
   function money(c) {
@@ -449,7 +458,8 @@
   function visible() {
     var q = S.search.trim().toLowerCase();
     var list = ALL.filter(function (p) {
-      if (S.hideIlliquid && isNum(p.sold) && p.sold < 25) return false;
+      if (S.minSold > 0 && isNum(p.sold) && p.sold < S.minSold) return false;
+      if (S.positiveOnly && !(isNum(p.net) && p.net > 0)) return false;
       if (S.zone && p.zones.indexOf(S.zone) === -1) return false;
       if (q) {
         var hay = (p.name + " " + p.outName + " " + p.zones.join(" ") + " " + p.sub).toLowerCase();
@@ -600,7 +610,8 @@
   function visibleAlch() {
     var q = A.search.trim().toLowerCase();
     var list = ALCH.filter(function (p) {
-      if (A.hideIlliquid && isNum(p.sold) && p.sold < 25) return false;
+      if (A.minSold > 0 && isNum(p.sold) && p.sold < A.minSold) return false;
+      if (A.positiveOnly && !(isNum(p.margin) && p.margin > 0)) return false;
       if (A.cat && p.cat !== A.cat) return false;
       if (q) {
         var hay = (p.name + " " + p.outName + " " + p.matsText + " " +
@@ -1208,7 +1219,8 @@
   function visibleCook() {
     var q = K.search.trim().toLowerCase();
     var list = COOK.filter(function (p) {
-      if (K.hideIlliquid && isNum(p.sold) && p.sold < 25) return false;
+      if (K.minSold > 0 && isNum(p.sold) && p.sold < K.minSold) return false;
+      if (K.positiveOnly && !(isNum(p.margin) && p.margin > 0)) return false;
       if (K.cat && p.cat !== K.cat) return false;
       if (q) {
         var hay = (p.name + " " + p.outName + " " + p.matsText + " " +
@@ -1567,7 +1579,8 @@
   function visibleEng() {
     var q = E.search.trim().toLowerCase();
     var list = ENG.filter(function (p) {
-      if (E.hideIlliquid && isNum(p.sold) && p.sold < 25) return false;
+      if (E.minSold > 0 && isNum(p.sold) && p.sold < E.minSold) return false;
+      if (E.positiveOnly && !(isNum(p.margin) && p.margin > 0)) return false;
       if (E.cat && p.cat !== E.cat) return false;
       if (q) {
         var hay = (p.name + " " + p.outName + " " + p.matsText + " " +
@@ -1931,7 +1944,8 @@
   function visibleLeather() {
     var q = L.search.trim().toLowerCase();
     var list = LEATHER.filter(function (p) {
-      if (L.hideIlliquid && isNum(p.sold) && p.sold < 25) return false;
+      if (L.minSold > 0 && isNum(p.sold) && p.sold < L.minSold) return false;
+      if (L.positiveOnly && !(isNum(p.margin) && p.margin > 0)) return false;
       if (L.cat && p.cat !== L.cat) return false;
       if (q) {
         var hay = (p.name + " " + p.outName + " " + p.matsText + " " +
@@ -2274,11 +2288,16 @@
     $("#cSort").value = K.sort;
     $("#eSort").value = E.sort;
     $("#lSort").value = L.sort;
-    $("#hideIlliquid").checked = S.hideIlliquid;
-    $("#aHideIlliquid").checked = A.hideIlliquid;
-    $("#cHideIlliquid").checked = K.hideIlliquid;
-    $("#eHideIlliquid").checked = E.hideIlliquid;
-    $("#lHideIlliquid").checked = L.hideIlliquid;
+    $("#minSold").value = String(S.minSold);
+    $("#aMinSold").value = String(A.minSold);
+    $("#cMinSold").value = String(K.minSold);
+    $("#eMinSold").value = String(E.minSold);
+    $("#lMinSold").value = String(L.minSold);
+    $("#positiveOnly").checked = S.positiveOnly;
+    $("#aPositiveOnly").checked = A.positiveOnly;
+    $("#cPositiveOnly").checked = K.positiveOnly;
+    $("#ePositiveOnly").checked = E.positiveOnly;
+    $("#lPositiveOnly").checked = L.positiveOnly;
 
     $("#mode").addEventListener("change", function (e) {
       S.mode = e.target.value;
@@ -2295,7 +2314,8 @@
       S.sort = e.target.value; S.dir = defaultSortDir(S.sort); renderTable();
     });
     $("#search").addEventListener("input", function (e) { S.search = e.target.value; renderTable(); });
-    $("#hideIlliquid").addEventListener("change", function (e) { S.hideIlliquid = e.target.checked; renderTable(); });
+    $("#minSold").addEventListener("input", function (e) { S.minSold = minSoldValue(e.target.value); renderTable(); });
+    $("#positiveOnly").addEventListener("change", function (e) { S.positiveOnly = e.target.checked; renderTable(); });
     $("#toggleZones").addEventListener("click", function () {
       S.showAllZones = !S.showAllZones;
       renderZones();
@@ -2307,7 +2327,8 @@
       A.sort = e.target.value; A.dir = defaultSortDir(A.sort); renderAlchTable();
     });
     $("#aSearch").addEventListener("input", function (e) { A.search = e.target.value; renderAlchTable(); });
-    $("#aHideIlliquid").addEventListener("change", function (e) { A.hideIlliquid = e.target.checked; renderAlchTable(); });
+    $("#aMinSold").addEventListener("input", function (e) { A.minSold = minSoldValue(e.target.value); renderAlchTable(); });
+    $("#aPositiveOnly").addEventListener("change", function (e) { A.positiveOnly = e.target.checked; renderAlchTable(); });
     $("#aCopyList").addEventListener("click", copyAlchList);
 
     $("#cCat").addEventListener("change", function (e) { K.cat = e.target.value; renderCookTable(); });
@@ -2315,7 +2336,8 @@
       K.sort = e.target.value; K.dir = defaultSortDir(K.sort); renderCookTable();
     });
     $("#cSearch").addEventListener("input", function (e) { K.search = e.target.value; renderCookTable(); });
-    $("#cHideIlliquid").addEventListener("change", function (e) { K.hideIlliquid = e.target.checked; renderCookTable(); });
+    $("#cMinSold").addEventListener("input", function (e) { K.minSold = minSoldValue(e.target.value); renderCookTable(); });
+    $("#cPositiveOnly").addEventListener("change", function (e) { K.positiveOnly = e.target.checked; renderCookTable(); });
     $("#cCopyList").addEventListener("click", copyCookList);
 
     $("#eCat").addEventListener("change", function (e) { E.cat = e.target.value; renderEngTable(); });
@@ -2323,7 +2345,8 @@
       E.sort = e.target.value; E.dir = defaultSortDir(E.sort); renderEngTable();
     });
     $("#eSearch").addEventListener("input", function (e) { E.search = e.target.value; renderEngTable(); });
-    $("#eHideIlliquid").addEventListener("change", function (e) { E.hideIlliquid = e.target.checked; renderEngTable(); });
+    $("#eMinSold").addEventListener("input", function (e) { E.minSold = minSoldValue(e.target.value); renderEngTable(); });
+    $("#ePositiveOnly").addEventListener("change", function (e) { E.positiveOnly = e.target.checked; renderEngTable(); });
     $("#eCopyList").addEventListener("click", copyEngList);
 
     $("#lCat").addEventListener("change", function (e) { L.cat = e.target.value; renderLeatherTable(); });
@@ -2331,7 +2354,8 @@
       L.sort = e.target.value; L.dir = defaultSortDir(L.sort); renderLeatherTable();
     });
     $("#lSearch").addEventListener("input", function (e) { L.search = e.target.value; renderLeatherTable(); });
-    $("#lHideIlliquid").addEventListener("change", function (e) { L.hideIlliquid = e.target.checked; renderLeatherTable(); });
+    $("#lMinSold").addEventListener("input", function (e) { L.minSold = minSoldValue(e.target.value); renderLeatherTable(); });
+    $("#lPositiveOnly").addEventListener("change", function (e) { L.positiveOnly = e.target.checked; renderLeatherTable(); });
     $("#lCopyList").addEventListener("click", copyLeatherList);
 
     bindHeaderSort("#plays", S, "#sort", renderTable);

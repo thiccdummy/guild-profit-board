@@ -133,8 +133,10 @@ visible list).
 `ENGINEERING_ITEMS` and `LEATHERWORKING_ITEMS`; shared slugs are fetched once and reused. The
 tabs, filters and copy buttons in `assets/app.js` read whatever those catalogs produce. Click
 any column header to sort by that column; click it again to flip the direction. Blank or
-unpriced cells always stay at the bottom. `assets/data.js` and `data/latest.json` are generated
-— don't hand-edit them.
+unpriced cells always stay at the bottom. Every tab has a **Min sold / day** filter (25 by
+default, matching the old illiquid rule; set 0 for no floor) and a **Positive margin only**
+checkbox (positive net only on Fishing); unpriced rows stay visible unless Positive margin
+only is checked. `assets/data.js` and `data/latest.json` are generated — don't hand-edit them.
 
 ---
 
@@ -307,7 +309,7 @@ Turning it off does not break the board — GitHub's schedule keeps refreshing o
   25+ sold/day; `VOLUME` is a 500g+/day market with a positive craft; `ILLIQUID` is under 25
   sold/day (the default filter hides those); missing prices stay visible as `UNPRICED`. The KPI
   row and trap notes use the same thresholds. Many high-ticket Forever armor pieces are thin
-  (under 25 sold/day), so unhide illiquid to see them.
+  (under 25 sold/day), so lower **Min sold / day** to 0 to see them.
 - **Categories** — armor and gear are split by the item slot ForeverEcon labels (Head, Shoulder,
   Back, Chest, Wrist, Hands, Waist, Legs, Feet); the rest are Armor kits & camp and Leathers &
   trade goods. The slot/type lives on the item page; there is no separate Leatherworking-only

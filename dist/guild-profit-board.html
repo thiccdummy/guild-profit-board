@@ -276,7 +276,7 @@ main {
 .controls label.check > span { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--text); }
 .controls label.check input[type="checkbox"] { width: 15px; height: 15px; min-width: 0; padding: 0; flex: 0 0 auto; accent-color: var(--violet); }
 
-select, input[type="search"] {
+select, input[type="search"], input[type="number"] {
   appearance: none;
   background: #150a1e;
   color: var(--text);
@@ -288,6 +288,7 @@ select, input[type="search"] {
   min-width: 150px;
 }
 input[type="search"] { padding-right: 10px; min-width: 190px; }
+input[type="number"] { padding-right: 10px; min-width: 96px; width: 96px; }
 select:focus, input:focus, .btn:focus-visible {
   outline: 2px solid rgba(255, 138, 31, .55);
   outline-offset: 1px;
@@ -677,9 +678,13 @@ footer p { margin: 4px 0; }
         <span>Search</span>
         <input id="search" type="search" placeholder="lobster, pearl, Tanaris…" autocomplete="off">
       </label>
+      <label>
+        <span>Min sold / day</span>
+        <input id="minSold" type="number" min="0" step="5" value="25" inputmode="numeric">
+      </label>
       <label class="check">
-        <input id="hideIlliquid" type="checkbox" checked>
-        <span>Hide illiquid (&lt;25 sold/day)</span>
+        <input id="positiveOnly" type="checkbox">
+        <span>Positive net only</span>
       </label>
       <button id="copyList" class="btn" type="button">Copy shopping list</button>
     </section>
@@ -777,9 +782,13 @@ footer p { margin: 4px 0; }
         <span>Search</span>
         <input id="aSearch" type="search" placeholder="flask, arcanite, dreamfoil…" autocomplete="off">
       </label>
+      <label>
+        <span>Min sold / day</span>
+        <input id="aMinSold" type="number" min="0" step="5" value="25" inputmode="numeric">
+      </label>
       <label class="check">
-        <input id="aHideIlliquid" type="checkbox" checked>
-        <span>Hide illiquid (&lt;25 sold/day)</span>
+        <input id="aPositiveOnly" type="checkbox">
+        <span>Positive margin only</span>
       </label>
       <button id="aCopyList" class="btn" type="button">Copy shopping list</button>
     </section>
@@ -878,9 +887,13 @@ footer p { margin: 4px 0; }
         <span>Search</span>
         <input id="cSearch" type="search" placeholder="tea, stew, agility…" autocomplete="off">
       </label>
+      <label>
+        <span>Min sold / day</span>
+        <input id="cMinSold" type="number" min="0" step="5" value="25" inputmode="numeric">
+      </label>
       <label class="check">
-        <input id="cHideIlliquid" type="checkbox" checked>
-        <span>Hide illiquid (&lt;25 sold/day)</span>
+        <input id="cPositiveOnly" type="checkbox">
+        <span>Positive margin only</span>
       </label>
       <button id="cCopyList" class="btn" type="button">Copy shopping list</button>
     </section>
@@ -983,9 +996,13 @@ footer p { margin: 4px 0; }
         <span>Search</span>
         <input id="eSearch" type="search" placeholder="scope, dynamite, goggles…" autocomplete="off">
       </label>
+      <label>
+        <span>Min sold / day</span>
+        <input id="eMinSold" type="number" min="0" step="5" value="25" inputmode="numeric">
+      </label>
       <label class="check">
-        <input id="eHideIlliquid" type="checkbox" checked>
-        <span>Hide illiquid (&lt;25 sold/day)</span>
+        <input id="ePositiveOnly" type="checkbox">
+        <span>Positive margin only</span>
       </label>
       <button id="eCopyList" class="btn" type="button">Copy shopping list</button>
     </section>
@@ -1097,9 +1114,13 @@ footer p { margin: 4px 0; }
         <span>Search</span>
         <input id="lSearch" type="search" placeholder="gloves, dragonscale, armor kit…" autocomplete="off">
       </label>
+      <label>
+        <span>Min sold / day</span>
+        <input id="lMinSold" type="number" min="0" step="5" value="25" inputmode="numeric">
+      </label>
       <label class="check">
-        <input id="lHideIlliquid" type="checkbox" checked>
-        <span>Hide illiquid (&lt;25 sold/day)</span>
+        <input id="lPositiveOnly" type="checkbox">
+        <span>Positive margin only</span>
       </label>
       <button id="lCopyList" class="btn" type="button">Copy shopping list</button>
     </section>
@@ -1259,7 +1280,8 @@ window.FOREVER_DATA = {"generated":"2026-12-28T05:34:57+00:00","generated_displa
     sort: "net",
     dir: -1,
     search: "",
-    hideIlliquid: true,
+    minSold: 25,
+    positiveOnly: false,
     showAllZones: false
   };
   var A = {
@@ -1267,28 +1289,32 @@ window.FOREVER_DATA = {"generated":"2026-12-28T05:34:57+00:00","generated_displa
     sort: "net",
     dir: -1,
     search: "",
-    hideIlliquid: true
+    minSold: 25,
+    positiveOnly: false
   };
   var K = {
     cat: "",
     sort: "net",
     dir: -1,
     search: "",
-    hideIlliquid: true
+    minSold: 25,
+    positiveOnly: false
   };
   var E = {
     cat: "",
     sort: "net",
     dir: -1,
     search: "",
-    hideIlliquid: true
+    minSold: 25,
+    positiveOnly: false
   };
   var L = {
     cat: "",
     sort: "net",
     dir: -1,
     search: "",
-    hideIlliquid: true
+    minSold: 25,
+    positiveOnly: false
   };
 
   var $ = function (sel) { return document.querySelector(sel); };
@@ -1298,6 +1324,10 @@ window.FOREVER_DATA = {"generated":"2026-12-28T05:34:57+00:00","generated_displa
     });
   };
   var isNum = function (v) { return typeof v === "number" && isFinite(v); };
+  var minSoldValue = function (v) {
+    var n = parseInt(v, 10);
+    return isFinite(n) && n > 0 ? n : 0;
+  };
 
   /* copper -> 1.4g / 9.2s / 76c */
   function money(c) {
@@ -1655,7 +1685,8 @@ window.FOREVER_DATA = {"generated":"2026-12-28T05:34:57+00:00","generated_displa
   function visible() {
     var q = S.search.trim().toLowerCase();
     var list = ALL.filter(function (p) {
-      if (S.hideIlliquid && isNum(p.sold) && p.sold < 25) return false;
+      if (S.minSold > 0 && isNum(p.sold) && p.sold < S.minSold) return false;
+      if (S.positiveOnly && !(isNum(p.net) && p.net > 0)) return false;
       if (S.zone && p.zones.indexOf(S.zone) === -1) return false;
       if (q) {
         var hay = (p.name + " " + p.outName + " " + p.zones.join(" ") + " " + p.sub).toLowerCase();
@@ -1806,7 +1837,8 @@ window.FOREVER_DATA = {"generated":"2026-12-28T05:34:57+00:00","generated_displa
   function visibleAlch() {
     var q = A.search.trim().toLowerCase();
     var list = ALCH.filter(function (p) {
-      if (A.hideIlliquid && isNum(p.sold) && p.sold < 25) return false;
+      if (A.minSold > 0 && isNum(p.sold) && p.sold < A.minSold) return false;
+      if (A.positiveOnly && !(isNum(p.margin) && p.margin > 0)) return false;
       if (A.cat && p.cat !== A.cat) return false;
       if (q) {
         var hay = (p.name + " " + p.outName + " " + p.matsText + " " +
@@ -2414,7 +2446,8 @@ window.FOREVER_DATA = {"generated":"2026-12-28T05:34:57+00:00","generated_displa
   function visibleCook() {
     var q = K.search.trim().toLowerCase();
     var list = COOK.filter(function (p) {
-      if (K.hideIlliquid && isNum(p.sold) && p.sold < 25) return false;
+      if (K.minSold > 0 && isNum(p.sold) && p.sold < K.minSold) return false;
+      if (K.positiveOnly && !(isNum(p.margin) && p.margin > 0)) return false;
       if (K.cat && p.cat !== K.cat) return false;
       if (q) {
         var hay = (p.name + " " + p.outName + " " + p.matsText + " " +
@@ -2773,7 +2806,8 @@ window.FOREVER_DATA = {"generated":"2026-12-28T05:34:57+00:00","generated_displa
   function visibleEng() {
     var q = E.search.trim().toLowerCase();
     var list = ENG.filter(function (p) {
-      if (E.hideIlliquid && isNum(p.sold) && p.sold < 25) return false;
+      if (E.minSold > 0 && isNum(p.sold) && p.sold < E.minSold) return false;
+      if (E.positiveOnly && !(isNum(p.margin) && p.margin > 0)) return false;
       if (E.cat && p.cat !== E.cat) return false;
       if (q) {
         var hay = (p.name + " " + p.outName + " " + p.matsText + " " +
@@ -3137,7 +3171,8 @@ window.FOREVER_DATA = {"generated":"2026-12-28T05:34:57+00:00","generated_displa
   function visibleLeather() {
     var q = L.search.trim().toLowerCase();
     var list = LEATHER.filter(function (p) {
-      if (L.hideIlliquid && isNum(p.sold) && p.sold < 25) return false;
+      if (L.minSold > 0 && isNum(p.sold) && p.sold < L.minSold) return false;
+      if (L.positiveOnly && !(isNum(p.margin) && p.margin > 0)) return false;
       if (L.cat && p.cat !== L.cat) return false;
       if (q) {
         var hay = (p.name + " " + p.outName + " " + p.matsText + " " +
@@ -3480,11 +3515,16 @@ window.FOREVER_DATA = {"generated":"2026-12-28T05:34:57+00:00","generated_displa
     $("#cSort").value = K.sort;
     $("#eSort").value = E.sort;
     $("#lSort").value = L.sort;
-    $("#hideIlliquid").checked = S.hideIlliquid;
-    $("#aHideIlliquid").checked = A.hideIlliquid;
-    $("#cHideIlliquid").checked = K.hideIlliquid;
-    $("#eHideIlliquid").checked = E.hideIlliquid;
-    $("#lHideIlliquid").checked = L.hideIlliquid;
+    $("#minSold").value = String(S.minSold);
+    $("#aMinSold").value = String(A.minSold);
+    $("#cMinSold").value = String(K.minSold);
+    $("#eMinSold").value = String(E.minSold);
+    $("#lMinSold").value = String(L.minSold);
+    $("#positiveOnly").checked = S.positiveOnly;
+    $("#aPositiveOnly").checked = A.positiveOnly;
+    $("#cPositiveOnly").checked = K.positiveOnly;
+    $("#ePositiveOnly").checked = E.positiveOnly;
+    $("#lPositiveOnly").checked = L.positiveOnly;
 
     $("#mode").addEventListener("change", function (e) {
       S.mode = e.target.value;
@@ -3501,7 +3541,8 @@ window.FOREVER_DATA = {"generated":"2026-12-28T05:34:57+00:00","generated_displa
       S.sort = e.target.value; S.dir = defaultSortDir(S.sort); renderTable();
     });
     $("#search").addEventListener("input", function (e) { S.search = e.target.value; renderTable(); });
-    $("#hideIlliquid").addEventListener("change", function (e) { S.hideIlliquid = e.target.checked; renderTable(); });
+    $("#minSold").addEventListener("input", function (e) { S.minSold = minSoldValue(e.target.value); renderTable(); });
+    $("#positiveOnly").addEventListener("change", function (e) { S.positiveOnly = e.target.checked; renderTable(); });
     $("#toggleZones").addEventListener("click", function () {
       S.showAllZones = !S.showAllZones;
       renderZones();
@@ -3513,7 +3554,8 @@ window.FOREVER_DATA = {"generated":"2026-12-28T05:34:57+00:00","generated_displa
       A.sort = e.target.value; A.dir = defaultSortDir(A.sort); renderAlchTable();
     });
     $("#aSearch").addEventListener("input", function (e) { A.search = e.target.value; renderAlchTable(); });
-    $("#aHideIlliquid").addEventListener("change", function (e) { A.hideIlliquid = e.target.checked; renderAlchTable(); });
+    $("#aMinSold").addEventListener("input", function (e) { A.minSold = minSoldValue(e.target.value); renderAlchTable(); });
+    $("#aPositiveOnly").addEventListener("change", function (e) { A.positiveOnly = e.target.checked; renderAlchTable(); });
     $("#aCopyList").addEventListener("click", copyAlchList);
 
     $("#cCat").addEventListener("change", function (e) { K.cat = e.target.value; renderCookTable(); });
@@ -3521,7 +3563,8 @@ window.FOREVER_DATA = {"generated":"2026-12-28T05:34:57+00:00","generated_displa
       K.sort = e.target.value; K.dir = defaultSortDir(K.sort); renderCookTable();
     });
     $("#cSearch").addEventListener("input", function (e) { K.search = e.target.value; renderCookTable(); });
-    $("#cHideIlliquid").addEventListener("change", function (e) { K.hideIlliquid = e.target.checked; renderCookTable(); });
+    $("#cMinSold").addEventListener("input", function (e) { K.minSold = minSoldValue(e.target.value); renderCookTable(); });
+    $("#cPositiveOnly").addEventListener("change", function (e) { K.positiveOnly = e.target.checked; renderCookTable(); });
     $("#cCopyList").addEventListener("click", copyCookList);
 
     $("#eCat").addEventListener("change", function (e) { E.cat = e.target.value; renderEngTable(); });
@@ -3529,7 +3572,8 @@ window.FOREVER_DATA = {"generated":"2026-12-28T05:34:57+00:00","generated_displa
       E.sort = e.target.value; E.dir = defaultSortDir(E.sort); renderEngTable();
     });
     $("#eSearch").addEventListener("input", function (e) { E.search = e.target.value; renderEngTable(); });
-    $("#eHideIlliquid").addEventListener("change", function (e) { E.hideIlliquid = e.target.checked; renderEngTable(); });
+    $("#eMinSold").addEventListener("input", function (e) { E.minSold = minSoldValue(e.target.value); renderEngTable(); });
+    $("#ePositiveOnly").addEventListener("change", function (e) { E.positiveOnly = e.target.checked; renderEngTable(); });
     $("#eCopyList").addEventListener("click", copyEngList);
 
     $("#lCat").addEventListener("change", function (e) { L.cat = e.target.value; renderLeatherTable(); });
@@ -3537,7 +3581,8 @@ window.FOREVER_DATA = {"generated":"2026-12-28T05:34:57+00:00","generated_displa
       L.sort = e.target.value; L.dir = defaultSortDir(L.sort); renderLeatherTable();
     });
     $("#lSearch").addEventListener("input", function (e) { L.search = e.target.value; renderLeatherTable(); });
-    $("#lHideIlliquid").addEventListener("change", function (e) { L.hideIlliquid = e.target.checked; renderLeatherTable(); });
+    $("#lMinSold").addEventListener("input", function (e) { L.minSold = minSoldValue(e.target.value); renderLeatherTable(); });
+    $("#lPositiveOnly").addEventListener("change", function (e) { L.positiveOnly = e.target.checked; renderLeatherTable(); });
     $("#lCopyList").addEventListener("click", copyLeatherList);
 
     bindHeaderSort("#plays", S, "#sort", renderTable);

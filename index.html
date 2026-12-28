@@ -114,9 +114,13 @@
         <span>Search</span>
         <input id="search" type="search" placeholder="lobster, pearl, Tanaris…" autocomplete="off">
       </label>
+      <label>
+        <span>Min sold / day</span>
+        <input id="minSold" type="number" min="0" step="5" value="25" inputmode="numeric">
+      </label>
       <label class="check">
-        <input id="hideIlliquid" type="checkbox" checked>
-        <span>Hide illiquid (&lt;25 sold/day)</span>
+        <input id="positiveOnly" type="checkbox">
+        <span>Positive net only</span>
       </label>
       <button id="copyList" class="btn" type="button">Copy shopping list</button>
     </section>
@@ -214,9 +218,13 @@
         <span>Search</span>
         <input id="aSearch" type="search" placeholder="flask, arcanite, dreamfoil…" autocomplete="off">
       </label>
+      <label>
+        <span>Min sold / day</span>
+        <input id="aMinSold" type="number" min="0" step="5" value="25" inputmode="numeric">
+      </label>
       <label class="check">
-        <input id="aHideIlliquid" type="checkbox" checked>
-        <span>Hide illiquid (&lt;25 sold/day)</span>
+        <input id="aPositiveOnly" type="checkbox">
+        <span>Positive margin only</span>
       </label>
       <button id="aCopyList" class="btn" type="button">Copy shopping list</button>
     </section>
@@ -315,9 +323,13 @@
         <span>Search</span>
         <input id="cSearch" type="search" placeholder="tea, stew, agility…" autocomplete="off">
       </label>
+      <label>
+        <span>Min sold / day</span>
+        <input id="cMinSold" type="number" min="0" step="5" value="25" inputmode="numeric">
+      </label>
       <label class="check">
-        <input id="cHideIlliquid" type="checkbox" checked>
-        <span>Hide illiquid (&lt;25 sold/day)</span>
+        <input id="cPositiveOnly" type="checkbox">
+        <span>Positive margin only</span>
       </label>
       <button id="cCopyList" class="btn" type="button">Copy shopping list</button>
     </section>
@@ -420,9 +432,13 @@
         <span>Search</span>
         <input id="eSearch" type="search" placeholder="scope, dynamite, goggles…" autocomplete="off">
       </label>
+      <label>
+        <span>Min sold / day</span>
+        <input id="eMinSold" type="number" min="0" step="5" value="25" inputmode="numeric">
+      </label>
       <label class="check">
-        <input id="eHideIlliquid" type="checkbox" checked>
-        <span>Hide illiquid (&lt;25 sold/day)</span>
+        <input id="ePositiveOnly" type="checkbox">
+        <span>Positive margin only</span>
       </label>
       <button id="eCopyList" class="btn" type="button">Copy shopping list</button>
     </section>
@@ -534,9 +550,13 @@
         <span>Search</span>
         <input id="lSearch" type="search" placeholder="gloves, dragonscale, armor kit…" autocomplete="off">
       </label>
+      <label>
+        <span>Min sold / day</span>
+        <input id="lMinSold" type="number" min="0" step="5" value="25" inputmode="numeric">
+      </label>
       <label class="check">
-        <input id="lHideIlliquid" type="checkbox" checked>
-        <span>Hide illiquid (&lt;25 sold/day)</span>
+        <input id="lPositiveOnly" type="checkbox">
+        <span>Positive margin only</span>
       </label>
       <button id="lCopyList" class="btn" type="button">Copy shopping list</button>
     </section>

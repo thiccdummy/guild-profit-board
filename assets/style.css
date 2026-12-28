@@ -249,7 +249,7 @@ main {
 .controls label.check > span { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--text); }
 .controls label.check input[type="checkbox"] { width: 15px; height: 15px; min-width: 0; padding: 0; flex: 0 0 auto; accent-color: var(--violet); }
 
-select, input[type="search"] {
+select, input[type="search"], input[type="number"] {
   appearance: none;
   background: #150a1e;
   color: var(--text);
@@ -261,6 +261,7 @@ select, input[type="search"] {
   min-width: 150px;
 }
 input[type="search"] { padding-right: 10px; min-width: 190px; }
+input[type="number"] { padding-right: 10px; min-width: 96px; width: 96px; }
 select:focus, input:focus, .btn:focus-visible {
   outline: 2px solid rgba(255, 138, 31, .55);
   outline-offset: 1px;
