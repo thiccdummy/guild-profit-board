@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-28T17:07:08+00:00",
   "generated_display": "Dec 28, 2026 17:07 UTC",
-  "refreshed": "2026-12-28T17:34:41+00:00",
+  "refreshed": "2026-12-28T17:41:18+00:00",
   "market": "PvP Alliance US",
   "market_id": "us-pvp-alliance",
   "source": "https://api.ahledger.com/v1/crafting/forever.pvp.alliance.us",
@@ -426,7 +426,7 @@
       "slug": "i-raw-summer-bass",
       "url": "https://foreverecon.com/item/i-raw-summer-bass",
       "vendor": 9,
-      "fetched": true
+      "fetched": false
     },
     "golden-pearl": {
       "key": "golden-pearl",
@@ -1193,7 +1193,7 @@
         "sold": 4660,
         "trend": 1.0,
         "buy": 6100,
-        "fetched": true
+        "fetched": false
       },
       "elixir-of-the-mongoose": {
         "slug": "elixir-of-the-mongoose",
@@ -1416,7 +1416,7 @@
         "trend": 30.1,
         "vendor": 75,
         "buy": 7000,
-        "fetched": true
+        "fetched": false
       },
       "i-death-lotus": {
         "slug": "i-death-lotus",
@@ -2189,7 +2189,7 @@
         "trend": -17.4,
         "vendor": 1,
         "buy": 2800,
-        "fetched": true
+        "fetched": false
       },
       "i-superior-spellblasting-potion": {
         "slug": "i-superior-spellblasting-potion",
@@ -2244,7 +2244,7 @@
         "trend": 13.1,
         "vendor": 105,
         "buy": 640,
-        "fetched": true
+        "fetched": false
       },
       "i-wintersbite": {
         "slug": "i-wintersbite",
@@ -3710,7 +3710,7 @@
       "goods": "Trade goods"
     },
     "cooldown_source": "ForeverEcon /cooldowns, client build 1.60.1.70938",
-    "failures": 0
+    "failures": 4
   },
   "cooking": {
     "items": {
@@ -4012,7 +4012,7 @@
         "slug": "i-chimaerok-tenderloin",
         "name": "Chimaerok Tenderloin",
         "url": "https://foreverecon.com/item/i-chimaerok-tenderloin",
-        "fetched": true
+        "fetched": false
       },
       "i-chunk-of-boar-meat": {
         "slug": "i-chunk-of-boar-meat",
@@ -4418,7 +4418,7 @@
         "slug": "i-exquisite-spices",
         "name": "Exquisite Spices",
         "url": "https://foreverecon.com/item/i-exquisite-spices",
-        "fetched": true
+        "fetched": false
       },
       "i-fadeleaf": {
         "slug": "i-fadeleaf",
@@ -4787,7 +4787,7 @@
         "slug": "i-holy-salts",
         "name": "Holy Salts",
         "url": "https://foreverecon.com/item/i-holy-salts",
-        "fetched": true
+        "fetched": false
       },
       "i-hot-lion-chops": {
         "slug": "i-hot-lion-chops",
@@ -5703,7 +5703,7 @@
         "name": "Raw Summer Bass",
         "url": "https://foreverecon.com/item/i-raw-summer-bass",
         "vendor": 9,
-        "fetched": true
+        "fetched": false
       },
       "i-raw-sunscale-salmon": {
         "slug": "i-raw-sunscale-salmon",
@@ -9831,7 +9831,7 @@
       "feast": "Feasts & camp"
     },
     "cooldown_source": "Client item text via ForeverEcon (camping features share a 1-hour cooldown)",
-    "failures": 18
+    "failures": 22
   },
   "engineering": {
     "items": {
@@ -10092,7 +10092,7 @@
         "name": "Bloodvine",
         "url": "https://foreverecon.com/item/i-bloodvine",
         "vendor": 500,
-        "fetched": true
+        "fetched": false
       },
       "i-bloodvine-goggles": {
         "slug": "i-bloodvine-goggles",
@@ -11215,7 +11215,7 @@
         "name": "Fiery Core",
         "url": "https://foreverecon.com/item/i-fiery-core",
         "vendor": 2000,
-        "fetched": true
+        "fetched": false
       },
       "i-fire-goggles": {
         "slug": "i-fire-goggles",
@@ -11535,7 +11535,7 @@
         "name": "Gnomish Weather Machine NYI",
         "url": "https://foreverecon.com/item/i-gnomish-weather-machine-nyi",
         "vendor": 5000,
-        "fetched": true
+        "fetched": false
       },
       "i-goblin-bomb-dispenser": {
         "slug": "i-goblin-bomb-dispenser",
@@ -12341,7 +12341,7 @@
         "name": "Lava Core",
         "url": "https://foreverecon.com/item/i-lava-core",
         "vendor": 2000,
-        "fetched": true
+        "fetched": false
       },
       "i-legionite-bar": {
         "slug": "i-legionite-bar",
@@ -12772,7 +12772,7 @@
         "sold": 0,
         "trend": -0.0,
         "buy": 5550000,
-        "fetched": true
+        "fetched": false
       },
       "i-moonsight-rifle": {
         "slug": "i-moonsight-rifle",
@@ -12876,7 +12876,7 @@
         "slug": "i-pile-of-tarnished-gears",
         "name": "Pile of Tarnished Gears",
         "url": "https://foreverecon.com/item/i-pile-of-tarnished-gears",
-        "fetched": true
+        "fetched": false
       },
       "i-pitchblende": {
         "slug": "i-pitchblende",
@@ -13013,7 +13013,7 @@
         "slug": "i-radiant-power-crystal",
         "name": "Radiant Power Crystal",
         "url": "https://foreverecon.com/item/i-radiant-power-crystal",
-        "fetched": true
+        "fetched": false
       },
       "i-razor-arrow": {
         "slug": "i-razor-arrow",
@@ -13778,7 +13778,7 @@
         "name": "Souldarite",
         "url": "https://foreverecon.com/item/i-souldarite",
         "vendor": 5000,
-        "fetched": true
+        "fetched": false
       },
       "i-spellpower-goggles-xtreme": {
         "slug": "i-spellpower-goggles-xtreme",
@@ -21194,7 +21194,7 @@
       "goods": "Trade goods"
     },
     "cooldown_source": "Client item text via ForeverEcon (camping features share a 1-hour cooldown)",
-    "failures": 69
+    "failures": 77
   },
   "leatherworking": {
     "items": {
@@ -21790,7 +21790,7 @@
         "name": "Bloodvine",
         "url": "https://foreverecon.com/item/i-bloodvine",
         "vendor": 500,
-        "fetched": true
+        "fetched": false
       },
       "i-blue-dragonscale": {
         "slug": "i-blue-dragonscale",
@@ -22670,7 +22670,7 @@
         "name": "Core Leather",
         "url": "https://foreverecon.com/item/i-core-leather",
         "vendor": 1000,
-        "fetched": true
+        "fetched": false
       },
       "i-core-of-earth": {
         "slug": "i-core-of-earth",
@@ -23104,7 +23104,7 @@
         "name": "Dreamscale",
         "url": "https://foreverecon.com/item/i-dreamscale",
         "vendor": 5000,
-        "fetched": true
+        "fetched": false
       },
       "i-dreamscale-breastplate": {
         "slug": "i-dreamscale-breastplate",
@@ -23123,7 +23123,7 @@
         "sold": 4,
         "trend": -17.0,
         "buy": 1400000,
-        "fetched": true
+        "fetched": false
       },
       "i-dusky-belt": {
         "slug": "i-dusky-belt",
@@ -23655,7 +23655,7 @@
         "name": "Fiery Core",
         "url": "https://foreverecon.com/item/i-fiery-core",
         "vendor": 2000,
-        "fetched": true
+        "fetched": false
       },
       "i-fine-leather-belt": {
         "slug": "i-fine-leather-belt",
@@ -23939,7 +23939,7 @@
         "name": "Frozen Rune",
         "url": "https://foreverecon.com/item/i-frozen-rune",
         "vendor": 20000,
-        "fetched": true
+        "fetched": false
       },
       "i-gauntlets-of-the-sea": {
         "slug": "i-gauntlets-of-the-sea",
@@ -25030,7 +25030,7 @@
         "slug": "i-irradiated-leather-scraps",
         "name": "Irradiated Leather Scraps",
         "url": "https://foreverecon.com/item/i-irradiated-leather-scraps",
-        "fetched": true
+        "fetched": false
       },
       "i-jade": {
         "slug": "i-jade",
@@ -25142,7 +25142,7 @@
         "name": "Lava Core",
         "url": "https://foreverecon.com/item/i-lava-core",
         "vendor": 2000,
-        "fetched": true
+        "fetched": false
       },
       "i-lesser-mana-potion": {
         "slug": "i-lesser-mana-potion",
@@ -25870,7 +25870,7 @@
         "slug": "i-ogre-tannin",
         "name": "Ogre Tannin",
         "url": "https://foreverecon.com/item/i-ogre-tannin",
-        "fetched": true
+        "fetched": false
       },
       "i-onyxia-scale-breastplate": {
         "slug": "i-onyxia-scale-breastplate",
@@ -25990,7 +25990,7 @@
         "name": "Primal Bat Leather",
         "url": "https://foreverecon.com/item/i-primal-bat-leather",
         "vendor": 2000,
-        "fetched": true
+        "fetched": false
       },
       "i-primal-batskin-bracers": {
         "slug": "i-primal-batskin-bracers",
@@ -26018,7 +26018,7 @@
         "name": "Primal Tiger Leather",
         "url": "https://foreverecon.com/item/i-primal-tiger-leather",
         "vendor": 2000,
-        "fetched": true
+        "fetched": false
       },
       "i-pristine-hide": {
         "slug": "i-pristine-hide",
@@ -26686,7 +26686,7 @@
         "slug": "i-skin-of-shadow",
         "name": "Skin of Shadow",
         "url": "https://foreverecon.com/item/i-skin-of-shadow",
-        "fetched": true
+        "fetched": false
       },
       "i-skirmishers-leather-belt": {
         "slug": "i-skirmishers-leather-belt",
@@ -26925,7 +26925,7 @@
         "slug": "i-smoldering-hide-of-the-beast",
         "name": "Smoldering Hide of the Beast",
         "url": "https://foreverecon.com/item/i-smoldering-hide-of-the-beast",
-        "fetched": true
+        "fetched": false
       },
       "i-soul-dust": {
         "slug": "i-soul-dust",
@@ -43044,7 +43044,7 @@
       "feet": "Feet"
     },
     "cooldown_source": "Client item text via ForeverEcon (camping features share a 1-hour cooldown)",
-    "failures": 185
+    "failures": 198
   },
   "blacksmithing": {
     "items": {
@@ -43545,9 +43545,9 @@
         "buyout": 358000,
         "listed": 1,
         "sold": 6,
+        "trend": 32.4,
         "buy": 358000,
-        "fetched": true,
-        "trend": 32.4
+        "fetched": true
       },
       "i-bleakwood-hew": {
         "slug": "i-bleakwood-hew",
@@ -43678,7 +43678,7 @@
         "name": "Blood of Heroes",
         "url": "https://foreverecon.com/item/i-blood-of-heroes",
         "id": 12938,
-        "fetched": true
+        "fetched": false
       },
       "i-blood-of-the-mountain": {
         "slug": "i-blood-of-the-mountain",
@@ -43728,7 +43728,7 @@
         "url": "https://foreverecon.com/item/i-bloodvine",
         "id": 19726,
         "vendor": 500,
-        "fetched": true
+        "fetched": false
       },
       "i-blue-glittering-axe": {
         "slug": "i-blue-glittering-axe",
@@ -44324,7 +44324,7 @@
         "url": "https://foreverecon.com/item/i-core-leather",
         "id": 17012,
         "vendor": 1000,
-        "fetched": true
+        "fetched": false
       },
       "i-core-of-earth": {
         "slug": "i-core-of-earth",
@@ -44681,7 +44681,7 @@
         "url": "https://foreverecon.com/item/i-demonic-rune",
         "id": 12662,
         "vendor": 600,
-        "fetched": true
+        "fetched": false
       },
       "i-dense-grinding-stone": {
         "slug": "i-dense-grinding-stone",
@@ -44776,7 +44776,7 @@
         "url": "https://foreverecon.com/item/i-dreamscale",
         "id": 20381,
         "vendor": 5000,
-        "fetched": true
+        "fetched": false
       },
       "i-dreamscale-visor-234487": {
         "slug": "i-dreamscale-visor-234487",
@@ -45106,7 +45106,7 @@
         "url": "https://foreverecon.com/item/i-fiery-core",
         "id": 17010,
         "vendor": 2000,
-        "fetched": true
+        "fetched": false
       },
       "i-fiery-plate-gauntlets": {
         "slug": "i-fiery-plate-gauntlets",
@@ -45232,7 +45232,7 @@
         "url": "https://foreverecon.com/item/i-frozen-rune",
         "id": 22682,
         "vendor": 20000,
-        "fetched": true
+        "fetched": false
       },
       "i-frozen-rune-236656": {
         "slug": "i-frozen-rune-236656",
@@ -45858,9 +45858,9 @@
         "buyout": 36746,
         "listed": 2,
         "sold": 4,
+        "trend": 65.6,
         "buy": 36746,
-        "fetched": true,
-        "trend": 65.6
+        "fetched": true
       },
       "i-hard-gold-coif": {
         "slug": "i-hard-gold-coif",
@@ -45964,9 +45964,9 @@
         "buyout": 3507400,
         "listed": 2,
         "sold": 5,
+        "trend": 8.3,
         "buy": 3507400,
-        "fetched": true,
-        "trend": 8.3
+        "fetched": true
       },
       "i-heavy-bronze-mace": {
         "slug": "i-heavy-bronze-mace",
@@ -46926,7 +46926,7 @@
         "url": "https://foreverecon.com/item/i-large-obsidian-shard",
         "id": 22203,
         "vendor": 5000,
-        "fetched": true
+        "fetched": false
       },
       "i-large-opal": {
         "slug": "i-large-opal",
@@ -46948,7 +46948,7 @@
         "url": "https://foreverecon.com/item/i-lava-core",
         "id": 17011,
         "vendor": 2000,
-        "fetched": true
+        "fetched": false
       },
       "i-legguards-of-glory-273948": {
         "slug": "i-legguards-of-glory-273948",
@@ -48098,7 +48098,7 @@
         "name": "Reflective Scrapmetal",
         "url": "https://foreverecon.com/item/i-reflective-scrapmetal",
         "id": 213373,
-        "fetched": true
+        "fetched": false
       },
       "righteous-orb": {
         "slug": "righteous-orb",
@@ -48864,7 +48864,7 @@
         "name": "Skin of Shadow",
         "url": "https://foreverecon.com/item/i-skin-of-shadow",
         "id": 12753,
-        "fetched": true
+        "fetched": false
       },
       "i-skyriders-masterwork-stormhammer-227886": {
         "slug": "i-skyriders-masterwork-stormhammer-227886",
@@ -48893,7 +48893,7 @@
         "url": "https://foreverecon.com/item/i-small-obsidian-shard",
         "id": 22202,
         "vendor": 2500,
-        "fetched": true
+        "fetched": false
       },
       "i-solid-grinding-stone": {
         "slug": "i-solid-grinding-stone",
@@ -48967,7 +48967,7 @@
         "url": "https://foreverecon.com/item/i-souldarite",
         "id": 19774,
         "vendor": 5000,
-        "fetched": true
+        "fetched": false
       },
       "i-stalwart-helm": {
         "slug": "i-stalwart-helm",
@@ -49083,9 +49083,9 @@
         "buyout": 24998,
         "listed": 1,
         "sold": 1,
+        "trend": 0.0,
         "buy": 24998,
-        "fetched": true,
-        "trend": 0.0
+        "fetched": true
       },
       "i-sterling-silver-gauntlet": {
         "slug": "i-sterling-silver-gauntlet",
@@ -49150,12 +49150,12 @@
         "price": 1990,
         "buyout": 1990,
         "listed": 314,
+        "sold": 340,
         "trend": 12.4,
         "vendor": 500,
         "buy": 1990,
         "vendor_buy": 2000,
-        "fetched": true,
-        "sold": 340
+        "fetched": true
       },
       "i-stronger-hold-gauntlets-227885": {
         "slug": "i-stronger-hold-gauntlets-227885",
@@ -49210,7 +49210,7 @@
         "url": "https://foreverecon.com/item/i-sulfuron-ingot",
         "id": 17203,
         "vendor": 100000,
-        "fetched": true
+        "fetched": false
       },
       "i-swiftness-potion": {
         "slug": "i-swiftness-potion",
@@ -64574,7 +64574,7 @@
       "goods": "Bars, stones & goods"
     },
     "cooldown_source": "Client item text via ForeverEcon (Sharpening Wheel, Anvil and Master Forge share a 1-hour camping cooldown)",
-    "failures": 266
+    "failures": 280
   },
   "enchanting": {
     "items": {
@@ -69284,7 +69284,7 @@
         "name": "Blood of Heroes",
         "url": "https://foreverecon.com/item/i-blood-of-heroes",
         "id": 12938,
-        "fetched": true
+        "fetched": false
       },
       "i-bloodvine": {
         "slug": "i-bloodvine",
@@ -69292,7 +69292,7 @@
         "url": "https://foreverecon.com/item/i-bloodvine",
         "id": 19726,
         "vendor": 500,
-        "fetched": true
+        "fetched": false
       },
       "i-bloodvine-boots": {
         "slug": "i-bloodvine-boots",
@@ -69792,9 +69792,9 @@
         "buyout": 99900,
         "listed": 1,
         "sold": 5,
+        "trend": -9.9,
         "buy": 99900,
-        "fetched": true,
-        "trend": -9.9
+        "fetched": true
       },
       "i-cloak-of-warding": {
         "slug": "i-cloak-of-warding",
@@ -69948,7 +69948,7 @@
         "url": "https://foreverecon.com/item/i-core-leather",
         "id": 17012,
         "vendor": 1000,
-        "fetched": true
+        "fetched": false
       },
       "i-crimson-dawnwoven-bag": {
         "slug": "i-crimson-dawnwoven-bag",
@@ -70168,7 +70168,7 @@
         "url": "https://foreverecon.com/item/i-demonic-rune",
         "id": 12662,
         "vendor": 600,
-        "fetched": true
+        "fetched": false
       },
       "i-double-stitched-woolen-shoulders": {
         "slug": "i-double-stitched-woolen-shoulders",
@@ -70203,7 +70203,7 @@
         "url": "https://foreverecon.com/item/i-dreamscale",
         "id": 20381,
         "vendor": 5000,
-        "fetched": true
+        "fetched": false
       },
       "i-dreamscale-bracers-234484": {
         "slug": "i-dreamscale-bracers-234484",
@@ -70865,7 +70865,7 @@
         "url": "https://foreverecon.com/item/i-fiery-core",
         "id": 17010,
         "vendor": 2000,
-        "fetched": true
+        "fetched": false
       },
       "i-fiery-gloves": {
         "slug": "i-fiery-gloves",
@@ -71309,7 +71309,7 @@
         "url": "https://foreverecon.com/item/i-frozen-rune",
         "id": 22682,
         "vendor": 20000,
-        "fetched": true
+        "fetched": false
       },
       "i-frozen-rune-236656": {
         "slug": "i-frozen-rune-236656",
@@ -72281,7 +72281,7 @@
         "url": "https://foreverecon.com/item/i-lava-core",
         "id": 17011,
         "vendor": 2000,
-        "fetched": true
+        "fetched": false
       },
       "i-lavender-mageweave-shirt": {
         "slug": "i-lavender-mageweave-shirt",
@@ -72978,7 +72978,7 @@
         "name": "Ogre Tannin",
         "url": "https://foreverecon.com/item/i-ogre-tannin",
         "id": 18240,
-        "fetched": true
+        "fetched": false
       },
       "i-orange-dye": {
         "slug": "i-orange-dye",
@@ -74907,7 +74907,7 @@
         "name": "Unstable Microfilament",
         "url": "https://foreverecon.com/item/i-unstable-microfilament",
         "id": 213378,
-        "fetched": true
+        "fetched": false
       },
       "i-vampiric-cowl-233826": {
         "slug": "i-vampiric-cowl-233826",
@@ -89277,6 +89277,6 @@
       "goods": "Cloth & trade goods"
     },
     "cooldown_source": "Client item text via ForeverEcon (Faction Banner, Loom and Spinning Wheel share a 1-hour camping cooldown); Mooncloth has a 4-day cooldown",
-    "failures": 206
+    "failures": 216
   }
 }
