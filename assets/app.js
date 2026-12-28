@@ -52,10 +52,6 @@
   var encItems = ENC.items || {};
   var encRecipes = ENC.recipes || [];
   var encCats = ENC.categories || {};
-  var FAD = D.first_aid || {};
-  var faItems = FAD.items || {};
-  var faRecipes = FAD.recipes || [];
-  var faCats = FAD.categories || {};
   var TLR = D.tailoring || {};
   var taItems = TLR.items || {};
   var taRecipes = TLR.recipes || [];
@@ -2211,7 +2207,7 @@
   }
 
   /* ======================================================================
-     EXTRA CRAFT PROFESSIONS — Blacksmithing, Enchanting, First Aid, Tailoring
+     EXTRA CRAFT PROFESSIONS — Blacksmithing, Enchanting, Tailoring
      ====================================================================== */
 
   function extraVerdict(cfg, net, sold, pool, gap) {
@@ -2595,20 +2591,6 @@
       hintTail: "Enchanting has no per-craft cooldown; its three camping features share a 1-hour camping cooldown per character."
     },
     {
-      key: "first_aid", label: "First Aid",
-      items: faItems, recipes: faRecipes, cats: faCats,
-      state: { cat: "", sort: "net", dir: -1, search: "", minSold: 25, positiveOnly: false },
-      list: [],
-      table: "#faPlays", count: "#faRowCount", kpis: "#faKpis", traps: "#faTraps", pantry: "#faPantry", hint: "#faHint",
-      catSel: "#faCat", cutSel: "#faCut", sortSel: "#faSort", search: "#faSearch", minSold: "#faMinSold", pos: "#faPositiveOnly", copyBtn: "#faCopyList",
-      coreNet: 300, coreSold: 100, strongNet: 150, strongSold: 25, volumePool: 2000000,
-      coreBlurb: "3s+ profit / craft, 100+ sold/day",
-      copyTitle: "Guild first aid plan",
-      cooldownTitle: "First Aid camping features share a 1-hour cooldown per character (client item text via ForeverEcon)",
-      cooldownNote: "First Aid has <b>no per-craft cooldown</b>. Its three camping features \u2014 First Aid Kit, Toxin Study and Plague Doctor's Laboratory \u2014 share a <b>1-hour cooldown per character</b> (client item text via ForeverEcon), so their profit is per craft, not a daily wage.",
-      hintTail: "First Aid has no per-craft cooldown; its three camping features share a 1-hour camping cooldown per character."
-    },
-    {
       key: "tailoring", label: "Tailoring",
       items: taItems, recipes: taRecipes, cats: taCats,
       state: { cat: "", sort: "net", dir: -1, search: "", minSold: 25, positiveOnly: false },
@@ -2693,7 +2675,6 @@
     var h = (location.hash || "").toLowerCase();
     if (h.indexOf("blacksmith") !== -1) return "blacksmithing";
     if (h.indexOf("enchant") !== -1) return "enchanting";
-    if (h.indexOf("first") !== -1) return "first_aid";
     if (h.indexOf("tailor") !== -1) return "tailoring";
     if (h.indexOf("alch") !== -1) return "alchemy";
     if (h.indexOf("cook") !== -1) return "cooking";
@@ -2704,7 +2685,7 @@
 
   function setTab(tab, writeHash) {
     var valid = ["fishing", "alchemy", "cooking", "engineering", "leatherworking",
-                 "blacksmithing", "enchanting", "first_aid", "tailoring"];
+                 "blacksmithing", "enchanting", "tailoring"];
     if (valid.indexOf(tab) === -1) tab = "fishing";
     S.tab = tab;
     var tabs = [
@@ -2715,7 +2696,6 @@
       ["#tabLeatherworking", "#panel-leatherworking", tab === "leatherworking"],
       ["#tabBlacksmithing", "#panel-blacksmithing", tab === "blacksmithing"],
       ["#tabEnchanting", "#panel-enchanting", tab === "enchanting"],
-      ["#tabFirstAid", "#panel-first-aid", tab === "first_aid"],
       ["#tabTailoring", "#panel-tailoring", tab === "tailoring"]
     ];
     tabs.forEach(function (t) {
@@ -2728,7 +2708,7 @@
         fishing: location.pathname + location.search,
         alchemy: "#alchemy", cooking: "#cooking", engineering: "#engineering",
         leatherworking: "#leatherworking", blacksmithing: "#blacksmithing",
-        enchanting: "#enchanting", first_aid: "#firstaid", tailoring: "#tailoring"
+        enchanting: "#enchanting", tailoring: "#tailoring"
       };
       history.replaceState(null, "", hashes[tab]);
     }
@@ -2761,7 +2741,7 @@
       });
     }
     add(items); add(alchItems); add(cookItems); add(engItems); add(lwItems);
-    add(bsItems); add(encItems); add(faItems); add(taItems);
+    add(bsItems); add(encItems); add(taItems);
     liveById = byId;
     return idx;
   }
@@ -2785,11 +2765,11 @@
       Object.keys(engItems).length + " engineering + " +
       Object.keys(lwItems).length + " leatherworking + " +
       Object.keys(bsItems).length + " blacksmithing + " + Object.keys(encItems).length + " enchanting + " +
-      Object.keys(faItems).length + " first aid + " + Object.keys(taItems).length + " tailoring items \u00b7 " +
+      Object.keys(taItems).length + " tailoring items \u00b7 " +
       alchRecipes.length + " alchemy + " + cookRecipes.length + " cooking + " +
       engRecipes.length + " engineering + " + lwRecipes.length + " leatherworking + " +
       bsRecipes.length + " blacksmithing + " + encRecipes.length + " enchanting + " +
-      faRecipes.length + " first aid + " + taRecipes.length + " tailoring recipes \u00b7 " +
+      taRecipes.length + " tailoring recipes \u00b7 " +
       (D.failures || 0) + " fetch failures";
   }
 
@@ -3000,7 +2980,7 @@
     $("#tabLeatherworking").addEventListener("click", function () { setTab("leatherworking", true); });
     var extraTabButtons = {
       blacksmithing: "#tabBlacksmithing", enchanting: "#tabEnchanting",
-      first_aid: "#tabFirstAid", tailoring: "#tabTailoring"
+      tailoring: "#tabTailoring"
     };
     EXTRA_TABS.forEach(function (cfg) {
       var st = cfg.state;

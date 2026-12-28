@@ -1,7 +1,7 @@
 # Guild Profit Board
 
-A nine-tab profit board — **Fishing**, **Alchemy**, **Cooking**, **Engineering**,
-**Leatherworking**, **Blacksmithing**, **Enchanting**, **First Aid** and **Tailoring** — for
+An eight-tab profit board — **Fishing**, **Alchemy**, **Cooking**, **Engineering**,
+**Leatherworking**, **Blacksmithing**, **Enchanting** and **Tailoring** — for
 **World of Warcraft Forever**, on the **US PvP Alliance** market.
 Prices come straight from **AHledger's public API** (the same player auction scans behind
 [ForeverEcon](https://foreverecon.com/)); AltBank cross-fills listing depth and 7-day trends,
@@ -10,12 +10,12 @@ handful of items outside AHledger's recipe data. The browser also quietly overla
 AHledger prices on page load and every five minutes, while the baked snapshot keeps the
 offline copy useful. It was born as the guild's fishing board and grew into the full crafting
 ledger: the Monarch's board now covers the fishing rod, the alchemy lab, the kitchen, the
-workshop, the tannery, the forge, the enchanter's table, the infirmary and the tailor's shop.
+workshop, the tannery, the forge, the enchanter's table and the tailor's shop.
 
 Pearls are priced **per pearl**, not per cast — a pearl is a roll of the dice inside a clam, so it
 sits high on the board without being a reliable per-catch number.
 
-It answers twelve questions for a guildmate:
+It answers eleven questions for a guildmate:
 
 1. **What do I fish?** — ranked by gold per catch, then by how much the market actually absorbs.
 2. **Where do I stand?** — the zone list carries the Alliance hub, the skill gate and the catches.
@@ -35,11 +35,9 @@ It answers twelve questions for a guildmate:
    cooldown on the sharpening wheel, anvil and master forge.
 9. **What do I enchant?** — 82 Enchanting recipes across oils, wands and staves, runed rods,
    relics, enchanted goods and camp tools; ranked by net profit per craft and profit margin.
-10. **What do I prepare?** — 31 First Aid recipes for bandages, tourniquets, potions, poultices,
-    anti-venoms and camp kits, ranked by net profit per craft and profit margin.
-11. **What do I tailor?** — 470 Tailoring recipes for armor by slot, bags, cloth and trade goods,
+10. **What do I tailor?** — 470 Tailoring recipes for armor by slot, bags, cloth and trade goods,
     and camp banners/looms/spinning wheels; ranked by net profit per craft and profit margin.
-12. **Craft or sell the mats?** — every crafting tab's verdicts and trap notes check whether
+11. **Craft or sell the mats?** — every crafting tab's verdicts and trap notes check whether
     crafting actually beats selling the materials, and warn when a recipe is rationed by a
     per-character cooldown.
 
@@ -54,7 +52,7 @@ python3 scripts/build_single.py
 ```
 
 That produces **`dist/guild-profit-board.html`** — one self-contained file with the CSS, JS and
-the current price snapshot baked in (all nine tabs).
+the current price snapshot baked in (all eight tabs).
 
 - It opens by **double-clicking**, in Chrome, Firefox, Edge, Safari, on phone or desktop.
 - No server, no `assets/` folder, no `localhost` link needed. When online it will try one
@@ -73,7 +71,7 @@ file is also published at `/guild-profit-board.html` on the hosted site.
 ```bash
 cd guild-profit-board
 python3 -m http.server 8000
-# open http://localhost:8000  (Alchemy #alchemy, Cooking #cooking, Engineering #engineering, Leatherworking #leatherworking, Blacksmithing #blacksmithing, Enchanting #enchanting, First Aid #firstaid, Tailoring #tailoring)
+# open http://localhost:8000  (Alchemy #alchemy, Cooking #cooking, Engineering #engineering, Leatherworking #leatherworking, Blacksmithing #blacksmithing, Enchanting #enchanting, Tailoring #tailoring)
 ```
 
 Or just double-click `index.html` — it works from `file://` too, because the baked data is a
@@ -145,13 +143,12 @@ visible list).
 | `scripts/leatherworking_catalog.py` | Leatherworking recipes, material quantities, yields (`makes`), slot/type categories, effects, camp cooldowns |
 | `scripts/blacksmithing_catalog.py` | Blacksmithing recipes, material quantities, yields, categories, effects, camp cooldowns |
 | `scripts/enchanting_catalog.py` | Enchanting recipes, material quantities, yields, categories, effects, camp cooldowns |
-| `scripts/first_aid_catalog.py` | First Aid recipes, material quantities, yields, categories, effects, camp cooldowns |
 | `scripts/tailoring_catalog.py` | Tailoring recipes, material quantities, yields, categories, effects, camp cooldowns |
 | `assets/style.css` | Colours |
 
 `scripts/refresh.py` covers every item in `CATALOG`, `ALCHEMY_ITEMS`, `COOKING_ITEMS`,
-`ENGINEERING_ITEMS`, `LEATHERWORKING_ITEMS`, `BLACKSMITHING_ITEMS`, `ENCHANTING_ITEMS`,
-`FIRST_AID_ITEMS` and `TAILORING_ITEMS`. New-profession catalogs include explicit AHledger item
+`ENGINEERING_ITEMS`, `LEATHERWORKING_ITEMS`, `BLACKSMITHING_ITEMS`, `ENCHANTING_ITEMS` and
+`TAILORING_ITEMS`. New-profession catalogs include explicit AHledger item
 IDs so duplicate item names resolve to the right price. Fast refreshes read AHledger's craftable-items
 API plus AltBank's market snapshot; an hourly slow pass reads only the raw materials/fish (and
 the few items AHledger does not carry) from ForeverEcon. Shared slugs are fetched once and
@@ -171,9 +168,9 @@ only is checked. `assets/data.js` and `data/latest.json` are generated — don't
 
 `assets/og.png` is the 1200×630 card Discord shows when someone pastes the link. It is generated from `design/og-card.html` (kept out of the published site) and referenced by absolute URL in `index.html`.
 
-To change the card: edit `design/og-card.html`, open it in a browser, and capture the `#card` element at 1200×630 (the `.cap` overlay link exists so the element can be picked in a browser's element screenshot / accessibility tree). Save it over `assets/og.png`, then bump `?v=8` to `?v=9` in both `og:image` and `twitter:image`. Crawlers cache images by URL, so the bump is what makes them refetch.
+To change the card: edit `design/og-card.html`, open it in a browser, and capture the `#card` element at 1200×630 (the `.cap` overlay link exists so the element can be picked in a browser's element screenshot / accessibility tree). Save it over `assets/og.png`, then bump `?v=9` to `?v=10` in both `og:image` and `twitter:image`. Crawlers cache images by URL, so the bump is what makes them refetch.
 
-Discord also caches the whole embed per page URL. If the plain link is already sitting in a channel, paste it again with a query on the end (`…/guild-profit-board/?v=8`) to force a fresh preview.
+Discord also caches the whole embed per page URL. If the plain link is already sitting in a channel, paste it again with a query on the end (`…/guild-profit-board/?v=9`) to force a fresh preview.
 
 ---
 
@@ -263,7 +260,7 @@ Turning it off does not break the board — GitHub's schedule keeps refreshing o
   1 hour on Iron → Gold and Mithril → Truesilver, 10 minutes on Elemental Fire. Profit is shown
   **per craft**, never converted into a gold-per-day wage.
 - **Unpriced / retired recipes are left out.** `Major Healing Potion` is no longer craftable in
-  Forever (it moved to First Aid), so it is not in the catalog.
+  Forever, so it is not in the catalog.
 
 **Cooking**
 
@@ -356,41 +353,38 @@ Turning it off does not break the board — GitHub's schedule keeps refreshing o
   have no output listing yet, and a few recipes need a material with no buyout; those stay visible
   as `UNPRICED` rather than being guessed or hidden.
 
-**Blacksmithing, Enchanting, First Aid, Tailoring**
+**Blacksmithing, Enchanting, Tailoring**
 
-- **Coverage** — the four newest tabs are built from 1,087 tracked AHledger/Forever recipes
-  (Blacksmithing 504, Enchanting 82, First Aid 31, Tailoring 470) and 1,448 item rows (638
-  Blacksmithing, 155 Enchanting, 67 First Aid, 588 Tailoring). All tabs share the same mats-cost,
+- **Coverage** — the three newest tabs are built from 1,056 tracked AHledger/Forever recipes
+  (Blacksmithing 504, Enchanting 82, Tailoring 470) and 1,381 item rows (638 Blacksmithing,
+  155 Enchanting, 588 Tailoring). All tabs share the same mats-cost,
   output, vendor, net-profit, margin, sold/day, market/day and verdict columns.
 - **Categories** — Blacksmithing: camp & forge, weapons, shields, armor by slot (Head, Shoulder,
   Chest, Wrist, Hands, Waist, Legs, Feet) and bars/stones/goods. Enchanting: camp & tools, oils &
-  coatings, wands & staves, runed rods, relics & trinkets, enchanted goods. First Aid: camp & kits,
-  bandages & tourniquets, potions/poultices/venoms. Tailoring: camp & banners, bags & containers,
-  armor by slot (Head, Shoulder, Back, Chest, Wrist, Hands, Waist, Legs, Feet), cloth & trade goods.
+  coatings, wands & staves, runed rods, relics & trinkets, enchanted goods. Tailoring: camp &
+  banners, bags & containers, armor by slot (Head, Shoulder, Back, Chest, Wrist, Hands, Waist, Legs,
+  Feet), cloth & trade goods.
   Enchanting covers the **82 item-producing** Forever recipes (oils, wands, rods, relics, enchanted
   goods and camp tools); service-only weapon/armor enchants have no output item or sale price and
   are not on the profit board.
 - **DATAMINED vs classic** — the new tabs include the original-game recipes ForeverEcon still
   tags as classic: Blacksmithing 4 (Dense Weightstone, Dense Sharpening Stone, Thorium Belt,
-  Elemental Sharpening Stone), Enchanting 1 (Runed Arcanite Rod), First Aid 2 (Heavy Mageweave
-  Bandage, Heavy Runecloth Bandage), Tailoring 4 (Bolt of Mageweave, Bolt of Runecloth, Runecloth
-  Bag, Mooncloth). Their skill numbers are original-game data; everything else is tagged
-  DATAMINED.
+  Elemental Sharpening Stone), Enchanting 1 (Runed Arcanite Rod), Tailoring 4 (Bolt of Mageweave,
+  Bolt of Runecloth, Runecloth Bag, Mooncloth). Their skill numbers are original-game data;
+  everything else is tagged DATAMINED.
 - **Cooldowns are per character, profit is per craft.** Blacksmithing's Sharpening Wheel, Anvil
-  and Master Forge; Enchanting's Enchanted Lute, Arcane Forge and Arcane Salvager; First Aid's
-  First Aid Kit, Toxin Study and Plague Doctor's Laboratory; and Tailoring's Faction Banner, Loom
-  and Spinning Wheel are camping features that share a **1-hour cooldown per character**. Tailoring
-  also has Mooncloth on a **4-day per-character cooldown**. Profit is never multiplied by daily
-  cooldown counts.
+  and Master Forge; Enchanting's Enchanted Lute, Arcane Forge and Arcane Salvager; and Tailoring's
+  Faction Banner, Loom and Spinning Wheel are camping features that share a **1-hour cooldown per
+  character**. Tailoring also has Mooncloth on a **4-day per-character cooldown**. Profit is never
+  multiplied by daily cooldown counts.
 - **Effect** is the item's Use/Equip or “What it does” text where the client/source provides one;
   plain armor, bars, cloth and many trade goods show a dash. **Unpriced** outputs or materials
   stay visible instead of being hidden or guessed, and the trap notes call out losing recipes,
   thin high-profit markets and missing prices per tab.
-- **Verdict thresholds** — Blacksmithing, Enchanting and Tailoring use the same durable-demand
-  bar as Leatherworking/Engineering (CORE 1g+ and 25+ sold/day, STRONG 25s+ and 25+ sold/day,
-  VOLUME 500g+/day); Enchanting uses the Alchemy-style bar (CORE 25s+ and 100+ sold/day, STRONG
-  10s+ and 25+ sold/day, VOLUME 1,000g+/day); First Aid uses the Cooking-style bar (CORE 3s+ and
-  100+ sold/day, STRONG 1.5s+ and 25+ sold/day, VOLUME 200g+/day).
+- **Verdict thresholds** — Blacksmithing and Tailoring use the same durable-demand bar as
+  Leatherworking/Engineering (CORE 1g+ and 25+ sold/day, STRONG 25s+ and 25+ sold/day, VOLUME
+  500g+/day); Enchanting uses the Alchemy-style bar (CORE 25s+ and 100+ sold/day, STRONG 10s+ and
+  25+ sold/day, VOLUME 1,000g+/day).
 
 **All tabs**
 

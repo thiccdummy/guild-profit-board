@@ -509,14 +509,13 @@ footer p { margin: 4px 0; }
   #leatherPlays th:nth-child(2), #leatherPlays td:nth-child(2),
   #bsPlays th:nth-child(2), #bsPlays td:nth-child(2),
   #enPlays th:nth-child(2), #enPlays td:nth-child(2),
-  #faPlays th:nth-child(2), #faPlays td:nth-child(2),
   #taPlays th:nth-child(2), #taPlays td:nth-child(2) { display: none; }
   tbody td { padding: 9px 8px; }
 }
 
 /* Narrower desktop/laptop: drop the secondary money columns so the verdict stays visible */
 @media (max-width: 1279px) {
-  table, #cookPlays, #engPlays, #leatherPlays, #bsPlays, #enPlays, #faPlays, #taPlays { min-width: 0; }
+  table, #cookPlays, #engPlays, #leatherPlays, #bsPlays, #enPlays, #taPlays { min-width: 0; }
   .fate { white-space: normal; min-width: 104px; }
   .where { max-width: 118px; }
   tbody td { padding: 9px 7px; }
@@ -536,8 +535,6 @@ footer p { margin: 4px 0; }
   #bsPlays th:nth-child(10), #bsPlays td:nth-child(10),
   #enPlays th:nth-child(6), #enPlays td:nth-child(6),
   #enPlays th:nth-child(10), #enPlays td:nth-child(10),
-  #faPlays th:nth-child(6), #faPlays td:nth-child(6),
-  #faPlays th:nth-child(10), #faPlays td:nth-child(10),
   #taPlays th:nth-child(6), #taPlays td:nth-child(6),
   #taPlays th:nth-child(10), #taPlays td:nth-child(10) { display: none; }
 }
@@ -548,7 +545,6 @@ footer p { margin: 4px 0; }
   #leatherPlays th:nth-child(2), #leatherPlays td:nth-child(2),
   #bsPlays th:nth-child(2), #bsPlays td:nth-child(2),
   #enPlays th:nth-child(2), #enPlays td:nth-child(2),
-  #faPlays th:nth-child(2), #faPlays td:nth-child(2),
   #taPlays th:nth-child(2), #taPlays td:nth-child(2) { display: none; }
 }
 
@@ -567,7 +563,6 @@ footer p { margin: 4px 0; }
   #leatherPlays thead th, #leatherPlays tbody td,
   #bsPlays thead th, #bsPlays tbody td,
   #enPlays thead th, #enPlays tbody td,
-  #faPlays thead th, #faPlays tbody td,
   #taPlays thead th, #taPlays tbody td { padding-left: 3px; padding-right: 3px; }
 }
 

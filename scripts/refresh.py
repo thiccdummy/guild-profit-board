@@ -19,7 +19,7 @@ page, so the board can never silently mix markets.
 Design notes
 ------------
 * Coverage: the nine tabs (fishing + alchemy, cooking, engineering,
-  leatherworking, blacksmithing, enchanting, first aid and tailoring).
+  leatherworking, blacksmithing, enchanting and tailoring).
 * Fast path: one AHledger API call (~2 MB, cached five minutes upstream), one
   AltBank snapshot call, then a build. Normally finishes in a couple of seconds.
 * Slow path: only items that are not recipe results (~291 item pages) are read
@@ -72,9 +72,6 @@ from blacksmithing_catalog import (  # noqa: E402
 )
 from enchanting_catalog import (  # noqa: E402
     ENCHANTING_CATS, ENCHANTING_ITEMS, ENCHANTING_RECIPES,
-)
-from first_aid_catalog import (  # noqa: E402
-    FIRST_AID_CATS, FIRST_AID_ITEMS, FIRST_AID_RECIPES,
 )
 from tailoring_catalog import (  # noqa: E402
     TAILORING_CATS, TAILORING_ITEMS, TAILORING_RECIPES,
@@ -827,7 +824,6 @@ def main() -> int:
         "leatherworking": (cache.get("leatherworking") or {}).get("items", {}),
         "blacksmithing": (cache.get("blacksmithing") or {}).get("items", {}),
         "enchanting": (cache.get("enchanting") or {}).get("items", {}),
-        "first_aid": (cache.get("first_aid") or {}).get("items", {}),
         "tailoring": (cache.get("tailoring") or {}).get("items", {}),
     }
     specs = [
@@ -845,8 +841,6 @@ def main() -> int:
          "prev": prev_specs["blacksmithing"], "out": {}, "min_priced_frac": 0.25},
         {"name": "enchanting", "key": "enchanting", "items": ENCHANTING_ITEMS, "fish": False,
          "prev": prev_specs["enchanting"], "out": {}, "min_priced_frac": 0.25},
-        {"name": "first_aid", "key": "first_aid", "items": FIRST_AID_ITEMS, "fish": False,
-         "prev": prev_specs["first_aid"], "out": {}, "min_priced_frac": 0.25},
         {"name": "tailoring", "key": "tailoring", "items": TAILORING_ITEMS, "fish": False,
          "prev": prev_specs["tailoring"], "out": {}, "min_priced_frac": 0.25},
     ]
@@ -1046,10 +1040,9 @@ def main() -> int:
     lw_items = specs[4]["out"]
     bs_items = specs[5]["out"]
     en_items = specs[6]["out"]
-    fa_items = specs[7]["out"]
-    ta_items = specs[8]["out"]
+    ta_items = specs[7]["out"]
     all_item_maps = (items, alch_items, cook_items, eng_items, lw_items,
-                     bs_items, en_items, fa_items, ta_items)
+                     bs_items, en_items, ta_items)
 
     def priced_count(m: dict) -> int:
         return sum(1 for v in m.values() if isinstance(v.get("buyout"), (int, float)))
@@ -1126,13 +1119,6 @@ def main() -> int:
             "cooldown_source": "Client item text via ForeverEcon (Enchanted Lute, Arcane Forge and Arcane Salvager share a 1-hour camping cooldown)",
             "failures": sum(1 for v in en_items.values() if not v.get("fetched")),
         },
-        "first_aid": {
-            "items": fa_items,
-            "recipes": catalog_recipe_rows(FIRST_AID_RECIPES),
-            "categories": FIRST_AID_CATS,
-            "cooldown_source": "Client item text via ForeverEcon (First Aid Kit, Toxin Study and Plague Doctor's Laboratory share a 1-hour camping cooldown)",
-            "failures": sum(1 for v in fa_items.values() if not v.get("fetched")),
-        },
         "tailoring": {
             "items": ta_items,
             "recipes": catalog_recipe_rows(TAILORING_RECIPES),
@@ -1175,13 +1161,13 @@ def main() -> int:
             ("buyout", items), ("alchemy", alch_items), ("cooking", cook_items),
             ("engineering", eng_items), ("leatherworking", lw_items),
             ("blacksmithing", bs_items), ("enchanting", en_items),
-            ("first_aid", fa_items), ("tailoring", ta_items)):
+            ("tailoring", ta_items)):
         snapshot_maps[key] = {k: v.get("buyout") for k, v in m.items()
                               if isinstance(v.get("buyout"), (int, float))}
     appended = append_history(payload, snapshot_maps)
 
     labels = ("fishing", "alchemy", "cooking", "engineering", "leatherworking",
-              "blacksmithing", "enchanting", "first aid", "tailoring")
+              "blacksmithing", "enchanting", "tailoring")
     summary = " + ".join(f"{c}/{s} {label}" for c, s, label in zip(counts, sizes, labels))
     print(f"\nWrote {OUT_JS.relative_to(ROOT)}  "
           f"(AHledger scan {payload['generated']}; {matched_names} names matched; "
