@@ -139,8 +139,9 @@ visible list).
 `ENGINEERING_ITEMS` and `LEATHERWORKING_ITEMS`. Fast refreshes read AHledger's craftable-items
 API plus AltBank's market snapshot; an hourly slow pass reads only the raw materials/fish (and
 the few items AHledger does not carry) from ForeverEcon. Shared slugs are fetched once and
-reused. Mats cost uses AHledger's bulk reagent buy price (`buy`) while market/output prices use
-the item market price (`buyout`). The tabs, filters and copy buttons in `assets/app.js` read
+reused. Mats cost uses AHledger's bulk reagent buy price (`buy`), or the static NPC vendor buy
+price (`vendor_buy`) when that is cheaper; market/output prices use the item market price
+(`buyout`). The tabs, filters and copy buttons in `assets/app.js` read
 whatever those catalogs produce. Click
 any column header to sort by that column; click it again to flip the direction. Blank or
 unpriced cells always stay at the bottom. Every tab has a **Min sold / day** filter (25 by
@@ -353,9 +354,9 @@ Turning it off does not break the board — GitHub's schedule keeps refreshing o
 - **Prices are a snapshot** of AHledger's auction scans in copper precision, refreshed server-side
   every ~10 minutes and quietly overlaid in the browser every 5 minutes — not a tick-by-tick
   auction-house feed. The source's own coverage is partial and can lag between player scans.
-- **Mats cost** uses AHledger's bulk reagent buy price (average of the cheapest 20 units, or the
-  cheapest quarter when fewer than 80 are listed), not just the single cheapest listing; output
-  and "sell mats" values use the item market price.
+- **Mats cost** uses the cheaper of AHledger's bulk reagent buy price (average of the cheapest
+  20 units, or the cheapest quarter when fewer than 80 are listed) and the static NPC vendor buy
+  price for vendor-sold reagents; output and "sell mats" values use the item market price.
 
 ## Attribution
 

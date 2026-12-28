@@ -103,7 +103,9 @@
   };
   var buyPrice = function (it) {
     if (!it) return null;
-    return isNum(it.buy) ? it.buy : (isNum(it.buyout) ? it.buyout : null);
+    var ah = isNum(it.buy) ? it.buy : (isNum(it.buyout) ? it.buyout : null);
+    if (isNum(it.vendor_buy) && (ah === null || it.vendor_buy < ah)) return it.vendor_buy;
+    return ah;
   };
 
   /* copper -> 1.4g / 9.2s / 76c */

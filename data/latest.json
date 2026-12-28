@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-28T07:41:18+00:00",
   "generated_display": "Dec 28, 2026 07:41 UTC",
-  "refreshed": "2026-12-28T08:39:54+00:00",
+  "refreshed": "2026-12-28T08:43:40+00:00",
   "market": "PvP Alliance US",
   "market_id": "us-pvp-alliance",
   "source": "https://api.ahledger.com/v1/crafting/forever.pvp.alliance.us",
@@ -780,7 +780,8 @@
       "vendor": 1,
       "buy": 14,
       "id": 159,
-      "fetched": true
+      "fetched": true,
+      "vendor_buy": 5
     },
     "stonescale-oil": {
       "key": "stonescale-oil",
@@ -1137,7 +1138,8 @@
         "vendor": 125,
         "buy": 446,
         "id": 8925,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 500
       },
       "dreamfoil": {
         "slug": "dreamfoil",
@@ -1624,7 +1626,8 @@
         "vendor": 1,
         "buy": 7,
         "id": 3371,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 4
       },
       "i-essence-of-air": {
         "slug": "i-essence-of-air",
@@ -1972,7 +1975,8 @@
         "vendor": 1500,
         "buy": 5188,
         "id": 18256,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 6000
       },
       "i-khadgars-whisker": {
         "slug": "i-khadgars-whisker",
@@ -2000,7 +2004,8 @@
         "vendor": 10,
         "buy": 35,
         "id": 3372,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 40
       },
       "i-legionite-bar": {
         "slug": "i-legionite-bar",
@@ -2126,7 +2131,8 @@
         "vendor": 625,
         "buy": 2200,
         "id": 4342,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 2500
       },
       "i-purple-lotus": {
         "slug": "i-purple-lotus",
@@ -5763,7 +5769,8 @@
         "vendor": 1,
         "buy": 14,
         "id": 159,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 5
       },
       "i-rhapsody-malt": {
         "slug": "i-rhapsody-malt",
@@ -10066,7 +10073,8 @@
         "vendor": 125,
         "buy": 799,
         "id": 10648,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 500
       },
       "i-bloodvine": {
         "slug": "i-bloodvine",
@@ -10867,7 +10875,8 @@
         "vendor": 500,
         "buy": 2200,
         "id": 10647,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 2000
       },
       "i-essence-of-air": {
         "slug": "i-essence-of-air",
@@ -11919,7 +11928,8 @@
         "vendor": 500,
         "buy": 1939,
         "id": 4400,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 2000
       },
       "i-heavy-stone": {
         "slug": "i-heavy-stone",
@@ -13060,7 +13070,8 @@
         "vendor": 1,
         "buy": 14,
         "id": 159,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 5
       },
       "i-repair-bot": {
         "slug": "i-repair-bot",
@@ -14223,7 +14234,8 @@
         "vendor": 25,
         "buy": 91,
         "id": 2880,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 100
       },
       "i-whimsical-waistwrap": {
         "slug": "i-whimsical-waistwrap",
@@ -14279,7 +14291,8 @@
         "vendor": 50,
         "buy": 216,
         "id": 4399,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 200
       },
       "i-wool-cloth": {
         "slug": "i-wool-cloth",
@@ -21659,7 +21672,8 @@
         "vendor": 250,
         "buy": 980,
         "id": 2325,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 1000
       },
       "i-black-pearl": {
         "slug": "i-black-pearl",
@@ -21736,7 +21750,8 @@
         "vendor": 6,
         "buy": 23,
         "id": 2324,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 25
       },
       "i-blood-tiger-breastplate": {
         "slug": "i-blood-tiger-breastplate",
@@ -21840,7 +21855,8 @@
         "vendor": 12,
         "buy": 96,
         "id": 6260,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 50
       },
       "i-blue-sapphire": {
         "slug": "i-blue-sapphire",
@@ -22591,7 +22607,8 @@
         "vendor": 2,
         "buy": 22,
         "id": 2320,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 10
       },
       "i-comfortable-leather-hat": {
         "slug": "i-comfortable-leather-hat",
@@ -23714,7 +23731,8 @@
         "vendor": 25,
         "buy": 94,
         "id": 2321,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 100
       },
       "i-flask-of-big-mojo": {
         "slug": "i-flask-of-big-mojo",
@@ -24010,7 +24028,8 @@
         "vendor": 87,
         "buy": 393,
         "id": 4340,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 350
       },
       "i-gray-leather-boots": {
         "slug": "i-gray-leather-boots",
@@ -24108,7 +24127,8 @@
         "vendor": 25,
         "buy": 127,
         "id": 2605,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 100
       },
       "i-green-leather-armor": {
         "slug": "i-green-leather-armor",
@@ -24639,7 +24659,8 @@
         "vendor": 500,
         "buy": 1781,
         "id": 8343,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 2000
       },
       "i-heavy-timbermaw-belt": {
         "slug": "i-heavy-timbermaw-belt",
@@ -25857,7 +25878,8 @@
         "vendor": 250,
         "buy": 1070,
         "id": 6261,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 1000
       },
       "i-outlaws-collar": {
         "slug": "i-outlaws-collar",
@@ -26298,7 +26320,8 @@
         "vendor": 1250,
         "buy": 4425,
         "id": 14341,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 5000
       },
       "runecloth": {
         "slug": "runecloth",
@@ -26424,7 +26447,8 @@
         "vendor": 12,
         "buy": 65,
         "id": 4289,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 50
       },
       "i-sandstalker-bracers": {
         "slug": "i-sandstalker-bracers",
@@ -26613,7 +26637,8 @@
         "vendor": 125,
         "buy": 722,
         "id": 4291,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 500
       },
       "i-simple-wood": {
         "slug": "i-simple-wood",
@@ -26627,7 +26652,8 @@
         "vendor": 9,
         "buy": 44,
         "id": 4470,
-        "fetched": true
+        "fetched": true,
+        "vendor_buy": 38
       },
       "i-skin-of-shadow": {
         "slug": "i-skin-of-shadow",

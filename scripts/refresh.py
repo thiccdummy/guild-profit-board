@@ -295,6 +295,46 @@ NAME_ALIASES = {
     "winter squid": "raw winter squid",
 }
 
+# Reagent vendor buy prices in copper (client vendor data): recipe cost uses
+# whichever is cheaper, the vendor counter or the AH bulk buy price. These are
+# the consumable/reagent items sold by NPC vendors that appear in the catalogs.
+VENDOR_BUY = {
+    159: 5,          # Refreshing Spring Water
+    3371: 4,         # Empty Vial
+    2320: 10,        # Coarse Thread
+    2324: 25,        # Bleach
+    2604: 50,        # Red Dye
+    3372: 40,        # Leaded Vial
+    4289: 50,        # Salt
+    4470: 38,        # Simple Wood
+    6260: 50,        # Blue Dye
+    2321: 100,       # Fine Thread
+    2605: 100,       # Green Dye
+    2880: 100,       # Weak Flux
+    6217: 124,       # Copper Rod
+    4399: 200,       # Wooden Stock
+    17034: 200,      # Maple Seed
+    4340: 350,       # Gray Dye
+    17035: 400,      # Stranglethorn Seed
+    3857: 500,       # Coal
+    4291: 500,       # Silken Thread
+    4341: 500,       # Yellow Dye
+    8925: 500,       # Crystal Vial
+    10648: 500,      # Blank Parchment
+    2325: 1000,      # Black Dye
+    6261: 1000,      # Orange Dye
+    3466: 2000,      # Strong Flux
+    4400: 2000,      # Heavy Stock
+    8343: 2000,      # Heavy Silken Thread
+    10647: 2000,     # Engineer's Ink
+    4342: 2500,      # Purple Dye
+    10290: 2500,     # Pink Dye
+    11291: 4500,     # Star Wood
+    14341: 5000,     # Rune Thread
+    18256: 6000,     # Imbued Vial
+    18567: 150000,   # Elemental Flux
+}
+
 
 class BlockedError(RuntimeError):
     """The source answered with a bot challenge / rate limit (403/429)."""
@@ -774,7 +814,8 @@ def main() -> int:
                 key = slug
                 row = {"slug": slug, "name": item["name"], "url": f"{BASE}/item/{slug}"}
             prev = spec["prev"].get(key) or {}
-            for field in ("price", "buyout", "listed", "sold", "trend", "vendor", "buy", "id"):
+            for field in ("price", "buyout", "listed", "sold", "trend", "vendor", "buy",
+                          "vendor_buy", "id"):
                 if prev.get(field) is not None:
                     row[field] = prev[field]
             row["fetched"] = False
@@ -811,6 +852,14 @@ def main() -> int:
             if isinstance(rid, (int, float)):
                 row["id"] = int(rid)
             row["fetched"] = True
+
+    # Vendor-bought reagents are often cheaper at the NPC counter than on the
+    # AH; expose the static vendor price so the client can pick the minimum.
+    for rows in name_groups.values():
+        for row in rows:
+            vid = row.get("id")
+            if isinstance(vid, int) and vid in VENDOR_BUY:
+                row["vendor_buy"] = VENDOR_BUY[vid]
 
     # ---- 2. AltBank: item-level listing depth, 7-day average trend, and a
     #         fallback price for anything AHledger has no recipe row for.
