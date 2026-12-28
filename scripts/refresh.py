@@ -18,6 +18,8 @@ page, so the board can never silently mix markets.
 
 Design notes
 ------------
+* Coverage: the nine tabs (fishing + alchemy, cooking, engineering,
+  leatherworking, blacksmithing, enchanting, first aid and tailoring).
 * Fast path: one AHledger API call (~2 MB, cached five minutes upstream), one
   AltBank snapshot call, then a build. Normally finishes in a couple of seconds.
 * Slow path: only items that are not recipe results (~291 item pages) are read
@@ -64,6 +66,18 @@ from engineering_catalog import (  # noqa: E402
 )
 from leatherworking_catalog import (  # noqa: E402
     LEATHERWORKING_CATS, LEATHERWORKING_ITEMS, LEATHERWORKING_RECIPES,
+)
+from blacksmithing_catalog import (  # noqa: E402
+    BLACKSMITHING_CATS, BLACKSMITHING_ITEMS, BLACKSMITHING_RECIPES,
+)
+from enchanting_catalog import (  # noqa: E402
+    ENCHANTING_CATS, ENCHANTING_ITEMS, ENCHANTING_RECIPES,
+)
+from first_aid_catalog import (  # noqa: E402
+    FIRST_AID_CATS, FIRST_AID_ITEMS, FIRST_AID_RECIPES,
+)
+from tailoring_catalog import (  # noqa: E402
+    TAILORING_CATS, TAILORING_ITEMS, TAILORING_RECIPES,
 )
 
 ROOT = SCRIPT_DIR.parent
@@ -586,16 +600,23 @@ def index_ahledger(payload: dict):
     if not isinstance(recipes, list) or len(recipes) < 1500:
         raise RuntimeError("AHledger crafting response is missing recipes")
     results: dict[str, dict] = {}
+    results_by_id: dict[int, dict] = {}
     reagents: dict[str, dict] = {}
+    reagents_by_id: dict[int, dict] = {}
     known_results: set[str] = set()
     known_reagents: set[str] = set()
+    known_result_ids: set[int] = set()
+    known_reagent_ids: set[int] = set()
     for entry in recipes:
         if not isinstance(entry, dict):
             continue
         res = entry.get("result") or {}
         rk = name_key(res.get("name"))
+        rid = res.get("id")
         if rk:
             known_results.add(rk)
+        if isinstance(rid, (int, float)):
+            known_result_ids.add(int(rid))
         rp = entry.get("resultPrice")
         if rk and isinstance(rp, (int, float)) and rp > 0:
             listed = entry.get("resultListed")
@@ -604,21 +625,33 @@ def index_ahledger(payload: dict):
                 "price": int(round(rp)),
                 "listed": int(listed) if isinstance(listed, (int, float)) and listed >= 0 else None,
                 "sold": int(round(sold)) if isinstance(sold, (int, float)) and sold >= 0 else None,
-                "id": res.get("id"),
+                "id": int(rid) if isinstance(rid, (int, float)) else None,
             }
             prev = results.get(rk)
             if prev is None or (prev.get("sold") is None and cand.get("sold") is not None):
                 results[rk] = cand
+            prev_id = results_by_id.get(int(rid)) if isinstance(rid, (int, float)) else None
+            if isinstance(rid, (int, float)) and (
+                    prev_id is None or (prev_id.get("sold") is None and cand.get("sold") is not None)):
+                results_by_id[int(rid)] = cand
         for g in entry.get("reagents") or []:
             gk = name_key(g.get("name"))
+            gid = g.get("id")
             if gk:
                 known_reagents.add(gk)
+            if isinstance(gid, (int, float)):
+                known_reagent_ids.add(int(gid))
             gp = g.get("price")
             if gk and isinstance(gp, (int, float)) and gp > 0:
+                cand = {"price": int(round(gp)),
+                        "id": int(gid) if isinstance(gid, (int, float)) else None}
                 prev = reagents.get(gk)
-                if prev is None or (prev.get("id") is None and g.get("id") is not None):
-                    reagents[gk] = {"price": int(round(gp)), "id": g.get("id")}
-    return results, reagents, known_results, known_reagents
+                if prev is None or (prev.get("id") is None and cand.get("id") is not None):
+                    reagents[gk] = cand
+                if isinstance(gid, (int, float)) and int(gid) not in reagents_by_id:
+                    reagents_by_id[int(gid)] = cand
+    return (results, results_by_id, reagents, reagents_by_id,
+            known_results, known_reagents, known_result_ids, known_reagent_ids)
 
 
 # --------------------------------------------------------------------------
@@ -687,6 +720,11 @@ def engineering_recipe_rows() -> list[dict]:
 
 def leatherworking_recipe_rows() -> list[dict]:
     """Leatherworking catalog as shipped in data.js (URLs + mats + effects)."""
+    return catalog_recipe_rows(LEATHERWORKING_RECIPES)
+
+
+def catalog_recipe_rows(recipes: list[dict]) -> list[dict]:
+    """Recipe rows for the newer profession catalogs (custom URLs supported)."""
     return [{
         "key": r["key"],
         "name": r["name"],
@@ -697,10 +735,10 @@ def leatherworking_recipe_rows() -> list[dict]:
         "output": r["output"],
         "makes": int(r.get("makes", 1)),
         "mats": [[k, q] for k, q in r["mats"]],
-        "recipeUrl": f"{BASE}/recipe/{r['recipe']}",
+        "recipeUrl": r.get("recipe_url") or f"{BASE}/recipe/{r['recipe']}",
         "effect": r.get("effect", ""),
         "effectFull": r.get("effect_full", ""),
-    } for r in LEATHERWORKING_RECIPES]
+    } for r in recipes]
 
 
 def payload_core(payload: dict) -> str:
@@ -770,7 +808,8 @@ def main() -> int:
     # snapshot untouched rather than writing half a market.
     try:
         ah_payload = fetch_json(AHLEDGER_CRAFTING, timeout=35, deadline_s=45)
-        results, reagents, known_results, known_reagents = index_ahledger(ah_payload)
+        (results, results_by_id, reagents, reagents_by_id,
+         known_results, known_reagents, known_result_ids, known_reagent_ids) = index_ahledger(ah_payload)
         alt_payload = fetch_json(ALTBANK_CURRENT, timeout=25, deadline_s=35)
         alt_items = alt_payload.get("i") if alt_payload.get("m") == MARKET_ID else None
         if not isinstance(alt_items, dict):
@@ -786,6 +825,10 @@ def main() -> int:
         "cooking": (cache.get("cooking") or {}).get("items", {}),
         "engineering": (cache.get("engineering") or {}).get("items", {}),
         "leatherworking": (cache.get("leatherworking") or {}).get("items", {}),
+        "blacksmithing": (cache.get("blacksmithing") or {}).get("items", {}),
+        "enchanting": (cache.get("enchanting") or {}).get("items", {}),
+        "first_aid": (cache.get("first_aid") or {}).get("items", {}),
+        "tailoring": (cache.get("tailoring") or {}).get("items", {}),
     }
     specs = [
         {"name": "fishing", "key": "fishing", "items": CATALOG, "fish": True,
@@ -798,6 +841,14 @@ def main() -> int:
          "prev": prev_specs["engineering"], "out": {}},
         {"name": "leatherworking", "key": "leatherworking", "items": LEATHERWORKING_ITEMS, "fish": False,
          "prev": prev_specs["leatherworking"], "out": {}},
+        {"name": "blacksmithing", "key": "blacksmithing", "items": BLACKSMITHING_ITEMS, "fish": False,
+         "prev": prev_specs["blacksmithing"], "out": {}, "min_priced_frac": 0.25},
+        {"name": "enchanting", "key": "enchanting", "items": ENCHANTING_ITEMS, "fish": False,
+         "prev": prev_specs["enchanting"], "out": {}, "min_priced_frac": 0.25},
+        {"name": "first_aid", "key": "first_aid", "items": FIRST_AID_ITEMS, "fish": False,
+         "prev": prev_specs["first_aid"], "out": {}, "min_priced_frac": 0.25},
+        {"name": "tailoring", "key": "tailoring", "items": TAILORING_ITEMS, "fish": False,
+         "prev": prev_specs["tailoring"], "out": {}, "min_priced_frac": 0.25},
     ]
 
     name_groups: dict[str, list] = {}
@@ -812,7 +863,10 @@ def main() -> int:
                 row["url"] = f"{BASE}/item/{slug}"
             else:
                 key = slug
-                row = {"slug": slug, "name": item["name"], "url": f"{BASE}/item/{slug}"}
+                row = {"slug": slug, "name": item["name"],
+                       "url": item.get("url") or f"{BASE}/item/{slug}"}
+                if isinstance(item.get("id"), int):
+                    row["id"] = item["id"]
             prev = spec["prev"].get(key) or {}
             for field in ("price", "buyout", "listed", "sold", "trend", "vendor", "buy",
                           "vendor_buy", "id"):
@@ -824,17 +878,36 @@ def main() -> int:
             name_groups.setdefault(nk, []).append(row)
             slug_groups.setdefault(slug, []).append((row, spec))
 
+    def resolve(nk: str, row: dict):
+        """Match by AHledger item id when the catalog has one, else by name."""
+        rid0 = row.get("id") if isinstance(row.get("id"), int) else None
+        if rid0 is not None:
+            if rid0 in results_by_id:
+                res = results_by_id[rid0]
+            elif rid0 in known_result_ids:
+                res = None
+            else:
+                res = results.get(nk)
+            if rid0 in reagents_by_id:
+                reag = reagents_by_id[rid0]
+            elif rid0 in known_reagent_ids:
+                reag = None
+            else:
+                reag = reagents.get(nk)
+        else:
+            res = results.get(nk)
+            reag = reagents.get(nk)
+        return res, reag
+
     # ---- 1. AHledger: exact copper prices, bulk reagent buy prices, result
     #         listings and estimated sales/day for everything it knows.
-    matched_names = 0
+    matched_seen: set[str] = set()
     for nk, rows in name_groups.items():
-        res = results.get(nk)
-        reag = reagents.get(nk)
-        if not res and not reag:
-            continue
-        matched_names += 1
-        rid = (res or reag).get("id")
         for row in rows:
+            res, reag = resolve(nk, row)
+            if not res and not reag:
+                continue
+            matched_seen.add(nk)
             if reag:
                 row["buy"] = reag["price"]
                 if not res:
@@ -849,9 +922,11 @@ def main() -> int:
                     row["sold"] = res["sold"]
                 if not reag:
                     row["buy"] = res["price"]
+            rid = (res or reag).get("id")
             if isinstance(rid, (int, float)):
                 row["id"] = int(rid)
             row["fetched"] = True
+    matched_names = len(matched_seen)
 
     # Vendor-bought reagents are often cheaper at the NPC counter than on the
     # AH; expose the static vendor price so the client can pick the minimum.
@@ -864,8 +939,6 @@ def main() -> int:
     # ---- 2. AltBank: item-level listing depth, 7-day average trend, and a
     #         fallback price for anything AHledger has no recipe row for.
     for nk, rows in name_groups.items():
-        res = results.get(nk)
-        reag = reagents.get(nk)
         for row in rows:
             rid = row.get("id")
             if not isinstance(rid, int):
@@ -874,6 +947,7 @@ def main() -> int:
             if not isinstance(arr, list) or len(arr) < 11:
                 continue
             p, q, a7 = arr[0], arr[1], arr[6]
+            res, reag = resolve(nk, row)
             if res:
                 price = res["price"]
             elif reag:
@@ -885,7 +959,7 @@ def main() -> int:
                 row["buy"] = row.get("buy") if isinstance(row.get("buy"), (int, float)) else price
                 row["fetched"] = True
             else:
-                price = None
+                price = row.get("buyout") if isinstance(row.get("buyout"), (int, float)) else None
             if not res and isinstance(q, (int, float)) and q >= 0:
                 row["listed"] = int(q)
             if price and isinstance(a7, (int, float)) and a7 > 0:
@@ -901,6 +975,8 @@ def main() -> int:
         full = nk not in known_reagents
         for row in rows:
             slug = row["slug"]
+            if not str(row.get("url", "")).startswith(f"{BASE}/item/"):
+                continue          # fallback AHledger-only item; no ForeverEcon page
             target = slow_targets.setdefault(slug, {"full": False, "name": row.get("name")})
             if full:
                 target["full"] = True
@@ -968,13 +1044,20 @@ def main() -> int:
     cook_items = specs[2]["out"]
     eng_items = specs[3]["out"]
     lw_items = specs[4]["out"]
+    bs_items = specs[5]["out"]
+    en_items = specs[6]["out"]
+    fa_items = specs[7]["out"]
+    ta_items = specs[8]["out"]
+    all_item_maps = (items, alch_items, cook_items, eng_items, lw_items,
+                     bs_items, en_items, fa_items, ta_items)
 
     def priced_count(m: dict) -> int:
         return sum(1 for v in m.values() if isinstance(v.get("buyout"), (int, float)))
 
-    counts = [priced_count(m) for m in (items, alch_items, cook_items, eng_items, lw_items)]
-    sizes = [len(m) for m in (items, alch_items, cook_items, eng_items, lw_items)]
-    if any(c < s * 0.5 for c, s in zip(counts, sizes)):
+    counts = [priced_count(m) for m in all_item_maps]
+    sizes = [len(m) for m in all_item_maps]
+    if any(c < s * float(spec.get("min_priced_frac", 0.5))
+           for c, s, spec in zip(counts, sizes, specs)):
         print(f"error: price coverage collapsed (buyouts {counts} of {sizes}) — refusing to "
               f"overwrite good data.", file=sys.stderr)
         return 2
@@ -1029,6 +1112,34 @@ def main() -> int:
             "cooldown_source": "Client item text via ForeverEcon (camping features share a 1-hour cooldown)",
             "failures": sum(1 for v in lw_items.values() if not v.get("fetched")),
         },
+        "blacksmithing": {
+            "items": bs_items,
+            "recipes": catalog_recipe_rows(BLACKSMITHING_RECIPES),
+            "categories": BLACKSMITHING_CATS,
+            "cooldown_source": "Client item text via ForeverEcon (Sharpening Wheel, Anvil and Master Forge share a 1-hour camping cooldown)",
+            "failures": sum(1 for v in bs_items.values() if not v.get("fetched")),
+        },
+        "enchanting": {
+            "items": en_items,
+            "recipes": catalog_recipe_rows(ENCHANTING_RECIPES),
+            "categories": ENCHANTING_CATS,
+            "cooldown_source": "Client item text via ForeverEcon (Enchanted Lute, Arcane Forge and Arcane Salvager share a 1-hour camping cooldown)",
+            "failures": sum(1 for v in en_items.values() if not v.get("fetched")),
+        },
+        "first_aid": {
+            "items": fa_items,
+            "recipes": catalog_recipe_rows(FIRST_AID_RECIPES),
+            "categories": FIRST_AID_CATS,
+            "cooldown_source": "Client item text via ForeverEcon (First Aid Kit, Toxin Study and Plague Doctor's Laboratory share a 1-hour camping cooldown)",
+            "failures": sum(1 for v in fa_items.values() if not v.get("fetched")),
+        },
+        "tailoring": {
+            "items": ta_items,
+            "recipes": catalog_recipe_rows(TAILORING_RECIPES),
+            "categories": TAILORING_CATS,
+            "cooldown_source": "Client item text via ForeverEcon (Faction Banner, Loom and Spinning Wheel share a 1-hour camping cooldown); Mooncloth has a 4-day cooldown",
+            "failures": sum(1 for v in ta_items.values() if not v.get("fetched")),
+        },
     }
 
     if args.dry_run:
@@ -1059,19 +1170,22 @@ def main() -> int:
         + ";\n"
     )
 
-    appended = append_history(payload, {
-        "buyout": {k: v.get("buyout") for k, v in items.items() if isinstance(v.get("buyout"), (int, float))},
-        "alchemy": {k: v.get("buyout") for k, v in alch_items.items() if isinstance(v.get("buyout"), (int, float))},
-        "cooking": {k: v.get("buyout") for k, v in cook_items.items() if isinstance(v.get("buyout"), (int, float))},
-        "engineering": {k: v.get("buyout") for k, v in eng_items.items() if isinstance(v.get("buyout"), (int, float))},
-        "leatherworking": {k: v.get("buyout") for k, v in lw_items.items() if isinstance(v.get("buyout"), (int, float))},
-    })
+    snapshot_maps = {}
+    for key, m in (
+            ("buyout", items), ("alchemy", alch_items), ("cooking", cook_items),
+            ("engineering", eng_items), ("leatherworking", lw_items),
+            ("blacksmithing", bs_items), ("enchanting", en_items),
+            ("first_aid", fa_items), ("tailoring", ta_items)):
+        snapshot_maps[key] = {k: v.get("buyout") for k, v in m.items()
+                              if isinstance(v.get("buyout"), (int, float))}
+    appended = append_history(payload, snapshot_maps)
 
+    labels = ("fishing", "alchemy", "cooking", "engineering", "leatherworking",
+              "blacksmithing", "enchanting", "first aid", "tailoring")
+    summary = " + ".join(f"{c}/{s} {label}" for c, s, label in zip(counts, sizes, labels))
     print(f"\nWrote {OUT_JS.relative_to(ROOT)}  "
           f"(AHledger scan {payload['generated']}; {matched_names} names matched; "
-          f"{counts[0]}/{sizes[0]} fishing + {counts[1]}/{sizes[1]} alchemy + "
-          f"{counts[2]}/{sizes[2]} cooking + {counts[3]}/{sizes[3]} engineering + "
-          f"{counts[4]}/{sizes[4]} leatherworking items priced; "
+          f"{summary} items priced; "
           f"slow pass {'ran' if slow_due else 'skipped'}, {failures} page failures; "
           f"history {'appended' if appended else 'already current'})")
     return 0

@@ -44,6 +44,22 @@
     head: "Head", shoulder: "Shoulder", back: "Back", chest: "Chest",
     wrist: "Wrist", hands: "Hands", waist: "Waist", legs: "Legs", feet: "Feet"
   };
+  var BSM = D.blacksmithing || {};
+  var bsItems = BSM.items || {};
+  var bsRecipes = BSM.recipes || [];
+  var bsCats = BSM.categories || {};
+  var ENC = D.enchanting || {};
+  var encItems = ENC.items || {};
+  var encRecipes = ENC.recipes || [];
+  var encCats = ENC.categories || {};
+  var FAD = D.first_aid || {};
+  var faItems = FAD.items || {};
+  var faRecipes = FAD.recipes || [];
+  var faCats = FAD.categories || {};
+  var TLR = D.tailoring || {};
+  var taItems = TLR.items || {};
+  var taRecipes = TLR.recipes || [];
+  var taCats = TLR.categories || {};
 
   var S = {
     tab: "fishing",
@@ -2195,6 +2211,424 @@
   }
 
   /* ======================================================================
+     EXTRA CRAFT PROFESSIONS — Blacksmithing, Enchanting, First Aid, Tailoring
+     ====================================================================== */
+
+  function extraVerdict(cfg, net, sold, pool, gap) {
+    if (!isNum(sold) || !isNum(net)) return ["unpriced", "grey"];
+    if (sold < 25) return ["illiquid", "grey"];
+    if (net <= 0) return [isNum(gap) && gap <= 0 ? "sellmats" : "avoid", "red"];
+    if (net >= cfg.coreNet && sold >= cfg.coreSold) return ["core", "gold"];
+    if (net >= cfg.strongNet && sold >= cfg.strongSold) return ["strong", "green"];
+    if (isNum(pool) && pool >= cfg.volumePool) return ["volume", "blue"];
+    return ["ok", "blue"];
+  }
+
+  function buildExtraPlays(cfg) {
+    var mul = 1 - S.cut / 100;
+    var plays = [];
+    cfg.recipes.forEach(function (rec) {
+      var out = cfg.items[rec.output];
+      var makes = Math.max(1, rec.makes || 1);
+      var mats = (rec.mats || []).map(function (pair) {
+        var it = cfg.items[pair[0]];
+        return { key: pair[0], qty: pair[1] || 1, it: it, name: it ? it.name : pair[0] };
+      });
+
+      var allMatsBuy = mats.length > 0 && mats.every(function (m) {
+        return m.it && isNum(buyPrice(m.it));
+      });
+      var allMatsSell = mats.length > 0 && mats.every(function (m) {
+        return m.it && isNum(m.it.buyout);
+      });
+      var allMatsVendor = mats.length > 0 && mats.every(function (m) {
+        return m.it && isNum(m.it.vendor);
+      });
+
+      var cost = allMatsBuy ? mats.reduce(function (s, m) { return s + buyPrice(m.it) * m.qty; }, 0) : null;
+      var matsAH = allMatsSell ? mats.reduce(function (s, m) { return s + m.it.buyout * m.qty; }, 0) * mul : null;
+      var matsVendor = allMatsVendor
+        ? mats.reduce(function (s, m) { return s + m.it.vendor * m.qty; }, 0) : null;
+
+      var outBuyout = out && isNum(out.buyout) ? out.buyout : null;
+      var outVendor = out && isNum(out.vendor) ? out.vendor : null;
+      var craftAH = isNum(outBuyout) ? outBuyout * makes * mul : null;
+      var craftVendor = isNum(outVendor) ? outVendor * makes : null;
+
+      var craftBest = bestOf([
+        isNum(craftAH) ? { v: craftAH, where: "AH" } : null,
+        isNum(craftVendor) ? { v: craftVendor, where: "vendor" } : null
+      ].filter(Boolean));
+      var matsBest = bestOf([
+        isNum(matsAH) ? { v: matsAH, where: "AH" } : null,
+        isNum(matsVendor) ? { v: matsVendor, where: "vendor" } : null
+      ].filter(Boolean));
+
+      var net = craftBest && isNum(cost) ? craftBest.v - cost : null;
+      var margin = isNum(net) && isNum(cost) && cost > 0 ? (net / cost) * 100 : null;
+      var gap = craftBest && matsBest ? craftBest.v - matsBest.v : null;
+
+      var sold = out && isNum(out.sold) ? out.sold : null;
+      var pool = out && isNum(outBuyout) && isNum(sold) ? outBuyout * sold * mul : null;
+
+      var plan = "";
+      var exitTitle = [];
+
+      if (isNum(craftAH)) exitTitle.push("Craft \u2192 AH: " + money(craftAH));
+      if (isNum(craftVendor)) exitTitle.push("Craft \u2192 vendor: " + money(craftVendor));
+      if (isNum(matsAH)) exitTitle.push("Sell mats \u2192 AH: " + money(matsAH));
+      if (isNum(matsVendor)) exitTitle.push("Sell mats \u2192 vendor: " + money(matsVendor));
+
+      if (craftBest && (!matsBest || gap >= 0)) {
+        plan = "Craft" + (makes > 1 ? " \u00d7" + makes : "") + " \u2192 " +
+          (craftBest.where === "AH" ? "AH" : "vendor");
+      } else if (matsBest) {
+        plan = "Sell mats \u2192 " + (matsBest.where === "AH" ? "AH" : "vendor");
+      }
+
+      var v = extraVerdict(cfg, net, sold, pool, gap);
+      var src = mats.map(function (m) {
+        var bp = buyPrice(m.it);
+        return m.qty + "\u00d7 " + m.name + " @ " + money(bp) + " = " +
+          money(isNum(bp) ? bp * m.qty : null);
+      }).join("\n");
+
+      plays.push({
+        key: rec.key,
+        name: rec.name,
+        outName: out ? out.name : "",
+        cat: rec.cat,
+        makes: makes,
+        mats: mats,
+        matsText: mats.map(function (m) { return m.qty + "\u00d7 " + m.name; }).join(", "),
+        matsTitle: src,
+        cost: cost,
+        output: outBuyout,
+        outputVendor: outVendor,
+        fateTitle: exitTitle.join(" \u00b7 ") + (isNum(cost) ? "\nMats cost: " + money(cost) : ""),
+        net: net,
+        margin: margin,
+        sold: sold,
+        pool: pool,
+        verdict: v[0],
+        tone: v[1],
+        classic: !!rec.classic,
+        skill: rec.skill,
+        cooldown: rec.cooldown || "",
+        effect: rec.effect || "",
+        effectFull: rec.effectFull || "",
+        plan: plan,
+        url: rec.recipeUrl || "",
+        outUrl: out && out.url ? out.url : ""
+      });
+    });
+    return plays;
+  }
+
+  function visibleExtra(cfg) {
+    var st = cfg.state;
+    var q = st.search.trim().toLowerCase();
+    return sortPlays(cfg.list.filter(function (p) {
+      if (st.minSold > 0 && isNum(p.sold) && p.sold < st.minSold) return false;
+      if (st.positiveOnly && !(isNum(p.margin) && p.margin > 0)) return false;
+      if (st.cat && p.cat !== st.cat) return false;
+      if (q) {
+        var hay = (p.name + " " + p.outName + " " + p.matsText + " " +
+          p.effect + " " + p.effectFull + " " +
+          (cfg.cats[p.cat] || "") + " " + (p.classic ? "original" : "datamined") +
+          " " + p.plan).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    }), st);
+  }
+
+  function renderExtraKpis(cfg) {
+    var list = cfg.list;
+    var liquid = list.filter(function (p) {
+      return isNum(p.sold) && p.sold >= 25 && isNum(p.net) && p.net > 0;
+    });
+    var best = liquid.slice().sort(function (a, b) { return b.net - a.net; })[0];
+    var profitable = list.filter(function (p) { return isNum(p.net) && p.net > 0; });
+    var big = profitable.slice().sort(function (a, b) { return (b.pool || 0) - (a.pool || 0); })[0];
+    var deep = profitable.slice().sort(function (a, b) { return (b.sold || 0) - (a.sold || 0); })[0];
+    var core = list.filter(function (p) { return p.verdict === "core"; }).length;
+
+    var cards = [
+      ["Best profit / craft", best ? money(best.net) : "\u2014",
+        best ? best.name + (best.outName && best.outName !== best.name ? " \u2192 " + best.outName : "") : "no liquid picks"],
+      ["Biggest market", big && isNum(big.pool) ? money(big.pool) + "/day" : "\u2014",
+        big ? big.name : "no profitable picks"],
+      ["Deepest demand", deep && isNum(deep.sold) ? deep.sold.toLocaleString() + "/day" : "\u2014",
+        deep ? deep.name : "no profitable picks"],
+      ["Core plays", String(core), cfg.coreBlurb]
+    ];
+    $(cfg.kpis).innerHTML = cards.map(function (c) {
+      return '<div class="kpi"><span class="k">' + esc(c[0]) + '</span>' +
+        '<span class="v">' + esc(c[1]) + '</span>' +
+        '<span class="n">' + esc(c[2]) + "</span></div>";
+    }).join("");
+  }
+
+  function renderExtraTable(cfg) {
+    syncSortUI(cfg.table, cfg.state, cfg.sortSel);
+    var rows = visibleExtra(cfg);
+    $(cfg.count).textContent = rows.length + " of " + cfg.list.length + " recipes";
+
+    var body = $(cfg.table).querySelector("tbody");
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="11" class="dim" style="padding:22px">' +
+        "Nothing matches those filters.</td></tr>";
+      return;
+    }
+
+    body.innerHTML = rows.map(function (p) {
+      var netCls = !isNum(p.net) ? "dim" : p.net > 0 ? "pos" : "neg";
+      var marginCls = !isNum(p.margin) ? "dim" : p.margin > 0 ? "pos" : "neg";
+
+      var origin = p.classic
+        ? ''
+        : '<span class="chip origin forever" title="Forever recipe, datamined from the client \u2014 not an official patch note">DATAMINED</span>';
+      var tags = origin;
+      if (p.cooldown) {
+        tags += '<span class="chip cd" title="' + esc(cfg.cooldownTitle) + '">' +
+          esc(p.cooldown) + " cd</span>";
+      }
+      if (p.makes > 1) {
+        tags += '<span class="chip makes" title="One craft produces this many units">creates ' + p.makes + "</span>";
+      }
+      if (isNum(p.skill)) {
+        tags += '<span class="chip skill" title="Skill requirement listed for the original-game recipe">skill ' +
+          p.skill + "</span>";
+      }
+      if (p.outName && p.outName !== p.name) {
+        tags += '<span class="out-ref">&rarr; <a href="' + esc(p.outUrl) + '" target="_blank" rel="noopener">' +
+          esc(p.outName) + "</a></span>";
+      }
+
+      var matsCell = p.mats.map(function (m) {
+        return (m.qty > 1 ? m.qty + "\u00d7 " : "") + esc(m.name);
+      }).join(" \u00b7 ");
+
+      var effectTitle = p.effectFull || (p.classic
+        ? "No effect is listed for this original-game item."
+        : "The source lists no use or equip effect for this item.");
+      var effectCell = p.effect
+        ? '<span class="fx">' + esc(p.effect) + "</span>"
+        : '<span class="dim">\u2014</span>';
+
+      return "<tr>" +
+        '<td class="l"><span class="name"><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' +
+          esc(p.name) + "</a></span>" +
+          (tags ? '<span class="sub-name tags">' + tags + "</span>" : "") + "</td>" +
+        '<td class="l effect" title="' + esc(effectTitle) + '">' + effectCell + "</td>" +
+        '<td class="l mats" title="' + esc(p.matsTitle) + '">' + matsCell + "</td>" +
+        '<td class="r money" title="' + esc(p.matsTitle) + '">' + money(p.cost) + "</td>" +
+        '<td class="r money" title="Lowest market price per unit' + (p.makes > 1 ? " \u00b7 one craft makes " + p.makes : "") + '">' +
+          money(p.output) + "</td>" +
+        '<td class="r money dim" title="What a vendor pays per unit (client data, no auction cut)">' +
+          money(p.outputVendor) + "</td>" +
+        '<td class="r money ' + netCls + '" title="' + esc(p.fateTitle) + '">' + signedMoney(p.net) + "</td>" +
+        '<td class="r money ' + marginCls + '" title="Net profit / craft as a share of mats cost">' +
+          signedPct(p.margin) + "</td>" +
+        '<td class="r money">' + (isNum(p.sold) ? p.sold.toLocaleString() : "\u2014") + "</td>" +
+        '<td class="r money dim">' + (isNum(p.pool) ? money(p.pool) : "\u2014") + "</td>" +
+        '<td class="l"><span class="chip ' + p.tone + '">' + LABEL[p.verdict] + "</span></td>" +
+        "</tr>";
+    }).join("");
+  }
+
+  function renderExtraTraps(cfg) {
+    var list = cfg.list;
+    var out = [];
+    var priced = list.filter(function (p) { return isNum(p.sold) && isNum(p.net); });
+    var losing = priced.filter(function (p) { return isNum(p.net) && p.net <= 0; });
+    if (priced.length) {
+      out.push("<b>" + losing.length + " of " + priced.length + "</b> priced recipes lose money if " +
+        "you buy every material at its lowest buyout. Losing recipes only pay when you farm the " +
+        "inputs yourself \u2014 and the board still charges what those mats would fetch on the AH.");
+    }
+
+    var losers = list.filter(function (p) {
+      return isNum(p.net) && p.net < 0 && isNum(p.cost) && isNum(p.sold);
+    }).sort(function (a, b) { return a.net - b.net; }).slice(0, 4);
+    losers.forEach(function (p) {
+      var why = p.plan.indexOf("Sell mats") !== -1
+        ? "the materials fetch more than the craft \u2014 sell the mats instead."
+        : "the materials cost more than the craft pays even after the auction cut.";
+      out.push("<b>" + esc(p.name) + "</b> loses " + money(Math.abs(p.net)) +
+        " per craft if you buy the mats \u2014 " + why);
+    });
+
+    var thin = list.filter(function (p) {
+      return isNum(p.net) && p.net >= 1000 && isNum(p.sold) && p.sold < 60;
+    }).sort(function (a, b) { return b.net - a.net; }).slice(0, 3);
+    if (thin.length) {
+      out.push("High profit, thin market: " + thin.map(function (p) {
+        return "<b>" + esc(p.name) + "</b> (" + signedMoney(p.net) + " per craft, only " +
+          p.sold + " sold/day region-wide)";
+      }).join("; ") + ". List it one at a time; do not flood it.");
+    }
+
+    var unpriced = list.filter(function (p) { return !isNum(p.sold) || !isNum(p.net); });
+    if (unpriced.length) {
+      var missingMats = {};
+      var missingRecipes = 0;
+      unpriced.forEach(function (p) {
+        var miss = false;
+        p.mats.forEach(function (m) {
+          if (!m.it || !isNum(m.it.buyout)) { missingMats[m.name] = true; miss = true; }
+        });
+        if (miss) missingRecipes++;
+      });
+      var missingNames = Object.keys(missingMats).sort();
+      var shownMissing = missingNames.slice(0, 8).join(", ") +
+        (missingNames.length > 8 ? " and " + (missingNames.length - 8) + " more" : "");
+      var outNo = unpriced.filter(function (p) { return !isNum(p.output); }).length;
+      var reason = outNo
+        ? "the price source has no market price for " + outNo + " of their outputs"
+        : "the price source is missing a price for them";
+      if (missingRecipes) {
+        reason += " and " + missingRecipes + " also need an ingredient with no listing (" +
+          shownMissing + ")";
+      }
+      var shown = unpriced.slice(0, 12).map(function (p) { return "<b>" + esc(p.name) + "</b>"; });
+      var more = unpriced.length > shown.length
+        ? " and " + (unpriced.length - shown.length) + " more"
+        : "";
+      out.push("No price data yet for <b>" + unpriced.length + "</b> recipes: " +
+        shown.join(", ") + more + ". " + reason + ". They stay visible as <b>UNPRICED</b> rather than guessed.");
+    }
+
+    out.push(cfg.cooldownNote);
+
+    var padded = Object.keys(cfg.items).map(function (k) { return cfg.items[k]; })
+      .filter(function (it) {
+        return isNum(it.price) && isNum(it.buyout) && it.buyout > 0 && it.price > it.buyout * 1.35;
+      })
+      .sort(function (a, b) { return (b.price / b.buyout) - (a.price / a.buyout); })
+      .slice(0, 3);
+    if (padded.length) {
+      out.push("Medians are padded on " + padded.map(function (it) {
+        return "<b>" + esc(it.name) + "</b> (" + money(it.price) + " median vs " +
+          money(it.buyout) + " buyout)";
+      }).join(", ") + ". Price to the buyout, not the median.");
+    }
+
+    var classics = list.filter(function (p) { return p.classic; }).map(function (p) { return esc(p.name); });
+    var noEffect = list.filter(function (p) { return !p.effect; }).length;
+    out.push("Recipes tagged <b>DATAMINED</b> are Forever additions found in the client-derived recipe book \u2014 not official Blizzard patch notes. The " + classics.length +
+      " untagged recipe" + (classics.length === 1 ? "" : "s") + " (" + classics.join(", ") + ") " +
+      (classics.length === 1 ? "is an original-game recipe" : "are original-game recipes") +
+      " that ForeverEcon lists for Forever; their skill numbers are original-game data. Effects come from each item's \u201cWhat it does\u201d / Use / Equip text; the source lists no effect for " + noEffect +
+      " of the " + list.length + " recipes.");
+
+    $(cfg.traps).innerHTML = out.map(function (t) { return "<li>" + t + "</li>"; }).join("");
+  }
+
+  function renderExtraHint(cfg) {
+    $(cfg.hint).textContent = "Every recipe assumes you buy every material at its lowest buyout " +
+      "(or the cheaper NPC vendor price) on the PvP Alliance market. Prices are pooled across every " +
+      "US PvP Alliance realm, not just yours. Net profit / craft is after the " + S.cut + "% auction cut " +
+      "and after the mats; profit margin is that profit as a share of mats cost. " + cfg.hintTail;
+  }
+
+  function copyExtraList(cfg) {
+    var rows = visibleExtra(cfg).slice(0, 8);
+    if (!rows.length) return toast("Nothing to copy");
+    var lines = [cfg.copyTitle + " \u2014 " + (D.generated_display || "") +
+      " (" + (D.market || "") + ")"];
+    rows.forEach(function (p, i) {
+      lines.push((i + 1) + ". " + p.name + (p.makes > 1 ? " (creates " + p.makes + ")" : "") +
+        (p.outName && p.outName !== p.name ? " \u2192 " + p.outName : "") +
+        (p.effect ? " \u2014 " + p.effect : "") +
+        " \u2014 " + p.plan +
+        " \u2014 " + signedMoney(p.net) + "/craft" +
+        (isNum(p.margin) ? " (" + signedPct(p.margin) + ")" : "") +
+        " \u00b7 " + (isNum(p.sold) ? p.sold : "?") + " sold/day" +
+        (p.cooldown ? " \u00b7 " + p.cooldown + " cooldown" : "") +
+        " \u00b7 mats: " + p.matsText);
+    });
+    copyText(lines.join("\n"), "Copied " + rows.length + " recipes");
+  }
+
+  function renderExtraPantry(cfg) {
+    renderPantryInto(cfg.pantry, cfg.recipes, cfg.items);
+  }
+
+  function renderExtraDynamic(cfg) {
+    cfg.list = buildExtraPlays(cfg);
+    renderExtraKpis(cfg);
+    renderExtraTable(cfg);
+    renderExtraTraps(cfg);
+    renderExtraHint(cfg);
+    renderExtraPantry(cfg);
+  }
+
+  var EXTRA_TABS = [
+    {
+      key: "blacksmithing", label: "Blacksmithing",
+      items: bsItems, recipes: bsRecipes, cats: bsCats,
+      state: { cat: "", sort: "net", dir: -1, search: "", minSold: 25, positiveOnly: false },
+      list: [],
+      table: "#bsPlays", count: "#bsRowCount", kpis: "#bsKpis", traps: "#bsTraps", pantry: "#bsPantry", hint: "#bsHint",
+      catSel: "#bsCat", cutSel: "#bsCut", sortSel: "#bsSort", search: "#bsSearch", minSold: "#bsMinSold", pos: "#bsPositiveOnly", copyBtn: "#bsCopyList",
+      coreNet: 10000, coreSold: 25, strongNet: 2500, strongSold: 25, volumePool: 5000000,
+      coreBlurb: "1g+ profit / craft, 25+ sold/day",
+      copyTitle: "Guild blacksmithing plan",
+      cooldownTitle: "Blacksmithing camping features share a 1-hour cooldown per character (client item text via ForeverEcon)",
+      cooldownNote: "Blacksmithing has <b>no per-craft cooldown</b>. Its three camping features \u2014 Sharpening Wheel, Anvil and Master Forge \u2014 share a <b>1-hour cooldown per character</b> (client item text via ForeverEcon), so their profit is per craft, not a daily wage.",
+      hintTail: "Blacksmithing has no per-craft cooldown; its three camping features share a 1-hour camping cooldown per character."
+    },
+    {
+      key: "enchanting", label: "Enchanting",
+      items: encItems, recipes: encRecipes, cats: encCats,
+      state: { cat: "", sort: "net", dir: -1, search: "", minSold: 25, positiveOnly: false },
+      list: [],
+      table: "#enPlays", count: "#enRowCount", kpis: "#enKpis", traps: "#enTraps", pantry: "#enPantry", hint: "#enHint",
+      catSel: "#enCat", cutSel: "#enCut", sortSel: "#enSort", search: "#enSearch", minSold: "#enMinSold", pos: "#enPositiveOnly", copyBtn: "#enCopyList",
+      coreNet: 2500, coreSold: 100, strongNet: 1000, strongSold: 25, volumePool: 10000000,
+      coreBlurb: "25s+ profit / craft, 100+ sold/day",
+      copyTitle: "Guild enchanting plan",
+      cooldownTitle: "All camping features share a 1-hour cooldown per character (client item text via ForeverEcon)",
+      cooldownNote: "Enchanting has <b>no per-craft cooldown</b>. Its three camping features \u2014 Enchanted Lute, Arcane Forge and Arcane Salvager \u2014 share a <b>1-hour cooldown per character</b> (client item text via ForeverEcon), so their profit is per craft, not a daily wage.",
+      hintTail: "Enchanting has no per-craft cooldown; its three camping features share a 1-hour camping cooldown per character."
+    },
+    {
+      key: "first_aid", label: "First Aid",
+      items: faItems, recipes: faRecipes, cats: faCats,
+      state: { cat: "", sort: "net", dir: -1, search: "", minSold: 25, positiveOnly: false },
+      list: [],
+      table: "#faPlays", count: "#faRowCount", kpis: "#faKpis", traps: "#faTraps", pantry: "#faPantry", hint: "#faHint",
+      catSel: "#faCat", cutSel: "#faCut", sortSel: "#faSort", search: "#faSearch", minSold: "#faMinSold", pos: "#faPositiveOnly", copyBtn: "#faCopyList",
+      coreNet: 300, coreSold: 100, strongNet: 150, strongSold: 25, volumePool: 2000000,
+      coreBlurb: "3s+ profit / craft, 100+ sold/day",
+      copyTitle: "Guild first aid plan",
+      cooldownTitle: "First Aid camping features share a 1-hour cooldown per character (client item text via ForeverEcon)",
+      cooldownNote: "First Aid has <b>no per-craft cooldown</b>. Its three camping features \u2014 First Aid Kit, Toxin Study and Plague Doctor's Laboratory \u2014 share a <b>1-hour cooldown per character</b> (client item text via ForeverEcon), so their profit is per craft, not a daily wage.",
+      hintTail: "First Aid has no per-craft cooldown; its three camping features share a 1-hour camping cooldown per character."
+    },
+    {
+      key: "tailoring", label: "Tailoring",
+      items: taItems, recipes: taRecipes, cats: taCats,
+      state: { cat: "", sort: "net", dir: -1, search: "", minSold: 25, positiveOnly: false },
+      list: [],
+      table: "#taPlays", count: "#taRowCount", kpis: "#taKpis", traps: "#taTraps", pantry: "#taPantry", hint: "#taHint",
+      catSel: "#taCat", cutSel: "#taCut", sortSel: "#taSort", search: "#taSearch", minSold: "#taMinSold", pos: "#taPositiveOnly", copyBtn: "#taCopyList",
+      coreNet: 10000, coreSold: 25, strongNet: 2500, strongSold: 25, volumePool: 5000000,
+      coreBlurb: "1g+ profit / craft, 25+ sold/day",
+      copyTitle: "Guild tailoring plan",
+      cooldownTitle: "Mooncloth has a 4-day cooldown; camping features share a 1-hour cooldown per character (client data via ForeverEcon)",
+      cooldownNote: "Tailoring has <b>Mooncloth</b> on a <b>4-day per-character cooldown</b> (client data via ForeverEcon). Its three camping features \u2014 Faction Banner, Loom and Spinning Wheel \u2014 share a <b>1-hour cooldown per character</b>, so their profit is per craft, not a daily wage.",
+      hintTail: "Mooncloth has a 4-day per-character cooldown; the three camping features share a 1-hour camping cooldown per character."
+    }
+  ];
+
+  function renderAllExtraDynamic() {
+    EXTRA_TABS.forEach(renderExtraDynamic);
+  }
+
+  /* ======================================================================
      WIRING
      ====================================================================== */
 
@@ -2241,6 +2675,7 @@
     $("#cCut").value = String(S.cut);
     $("#eCut").value = String(S.cut);
     $("#lCut").value = String(S.cut);
+    EXTRA_TABS.forEach(function (cfg) { $(cfg.cutSel).value = String(S.cut); });
     ALL = buildPlays();
     ALCH = buildAlchPlays();
     COOK = buildCookPlays();
@@ -2251,10 +2686,15 @@
     renderCookDynamic();
     renderEngDynamic();
     renderLeatherDynamic();
+    renderAllExtraDynamic();
   }
 
   function tabFromHash() {
     var h = (location.hash || "").toLowerCase();
+    if (h.indexOf("blacksmith") !== -1) return "blacksmithing";
+    if (h.indexOf("enchant") !== -1) return "enchanting";
+    if (h.indexOf("first") !== -1) return "first_aid";
+    if (h.indexOf("tailor") !== -1) return "tailoring";
     if (h.indexOf("alch") !== -1) return "alchemy";
     if (h.indexOf("cook") !== -1) return "cooking";
     if (h.indexOf("eng") !== -1) return "engineering";
@@ -2263,16 +2703,20 @@
   }
 
   function setTab(tab, writeHash) {
-    if (["alchemy", "cooking", "engineering", "leatherworking"].indexOf(tab) === -1) tab = "fishing";
+    var valid = ["fishing", "alchemy", "cooking", "engineering", "leatherworking",
+                 "blacksmithing", "enchanting", "first_aid", "tailoring"];
+    if (valid.indexOf(tab) === -1) tab = "fishing";
     S.tab = tab;
-    var fish = tab === "fishing", alch = tab === "alchemy", cook = tab === "cooking",
-        eng = tab === "engineering", lw = tab === "leatherworking";
     var tabs = [
-      ["#tabFishing", "#panel-fishing", fish],
-      ["#tabAlchemy", "#panel-alchemy", alch],
-      ["#tabCooking", "#panel-cooking", cook],
-      ["#tabEngineering", "#panel-engineering", eng],
-      ["#tabLeatherworking", "#panel-leatherworking", lw]
+      ["#tabFishing", "#panel-fishing", tab === "fishing"],
+      ["#tabAlchemy", "#panel-alchemy", tab === "alchemy"],
+      ["#tabCooking", "#panel-cooking", tab === "cooking"],
+      ["#tabEngineering", "#panel-engineering", tab === "engineering"],
+      ["#tabLeatherworking", "#panel-leatherworking", tab === "leatherworking"],
+      ["#tabBlacksmithing", "#panel-blacksmithing", tab === "blacksmithing"],
+      ["#tabEnchanting", "#panel-enchanting", tab === "enchanting"],
+      ["#tabFirstAid", "#panel-first-aid", tab === "first_aid"],
+      ["#tabTailoring", "#panel-tailoring", tab === "tailoring"]
     ];
     tabs.forEach(function (t) {
       $(t[0]).classList.toggle("active", t[2]);
@@ -2280,11 +2724,13 @@
       $(t[1]).classList.toggle("hidden", !t[2]);
     });
     if (writeHash && window.history && history.replaceState) {
-      history.replaceState(null, "",
-        fish ? location.pathname + location.search :
-        (alch ? "#alchemy" :
-        (cook ? "#cooking" :
-        (eng ? "#engineering" : "#leatherworking"))));
+      var hashes = {
+        fishing: location.pathname + location.search,
+        alchemy: "#alchemy", cooking: "#cooking", engineering: "#engineering",
+        leatherworking: "#leatherworking", blacksmithing: "#blacksmithing",
+        enchanting: "#enchanting", first_aid: "#firstaid", tailoring: "#tailoring"
+      };
+      history.replaceState(null, "", hashes[tab]);
     }
   }
 
@@ -2295,7 +2741,7 @@
      stays on screen. */
   var LIVE_URL = "https://api.ahledger.com/v1/crafting/forever.pvp.alliance.us?all=1&limit=3000";
   var LIVE_EVERY = 5 * 60 * 1000;
-  var liveIndex = null, liveBusy = false, liveLast = 0;
+  var liveIndex = null, liveById = null, liveBusy = false, liveLast = 0;
 
   function liveName(name) {
     var k = String(name || "").replace(/\s+/g, " ").trim().toLowerCase();
@@ -2304,15 +2750,19 @@
 
   function buildLiveIndex() {
     var idx = Object.create(null);
+    var byId = Object.create(null);
     function add(map) {
       Object.keys(map || {}).forEach(function (k) {
         var it = map[k];
         if (!it || !it.name) return;
         var nk = liveName(it.name);
         (idx[nk] || (idx[nk] = [])).push(it);
+        if (typeof it.id === "number") (byId[it.id] || (byId[it.id] = [])).push(it);
       });
     }
     add(items); add(alchItems); add(cookItems); add(engItems); add(lwItems);
+    add(bsItems); add(encItems); add(faItems); add(taItems);
+    liveById = byId;
     return idx;
   }
 
@@ -2333,9 +2783,13 @@
       " \u00b7 " + Object.keys(items).length + " catches \u00b7 " +
       Object.keys(alchItems).length + " alchemy + " + Object.keys(cookItems).length + " cooking + " +
       Object.keys(engItems).length + " engineering + " +
-      Object.keys(lwItems).length + " leatherworking items \u00b7 " +
+      Object.keys(lwItems).length + " leatherworking + " +
+      Object.keys(bsItems).length + " blacksmithing + " + Object.keys(encItems).length + " enchanting + " +
+      Object.keys(faItems).length + " first aid + " + Object.keys(taItems).length + " tailoring items \u00b7 " +
       alchRecipes.length + " alchemy + " + cookRecipes.length + " cooking + " +
-      engRecipes.length + " engineering + " + lwRecipes.length + " leatherworking recipes \u00b7 " +
+      engRecipes.length + " engineering + " + lwRecipes.length + " leatherworking + " +
+      bsRecipes.length + " blacksmithing + " + encRecipes.length + " enchanting + " +
+      faRecipes.length + " first aid + " + taRecipes.length + " tailoring recipes \u00b7 " +
       (D.failures || 0) + " fetch failures";
   }
 
@@ -2346,14 +2800,17 @@
     if (!liveIndex) liveIndex = buildLiveIndex();
 
     var changed = false;
-    var isResult = Object.create(null);
+    var isResultByName = Object.create(null);
+    var isResultById = Object.create(null);
     feed.recipes.forEach(function (r) {
       var res = r && r.result;
       var price = r && r.resultPrice;
       if (!res || !res.name || !(price > 0)) return;
       var nk = liveName(res.name);
-      isResult[nk] = true;
-      var rows = liveIndex[nk];
+      isResultByName[nk] = true;
+      var rid = typeof res.id === "number" ? res.id : null;
+      if (rid !== null) isResultById[rid] = true;
+      var rows = (rid !== null && liveById[rid]) ? liveById[rid] : liveIndex[nk];
       if (!rows) return;
       var p = Math.round(price);
       rows.forEach(function (it) {
@@ -2372,12 +2829,14 @@
       (r && r.reagents || []).forEach(function (g) {
         if (!g || !g.name || !(g.price > 0)) return;
         var nk = liveName(g.name);
-        var rows = liveIndex[nk];
+        var gid = typeof g.id === "number" ? g.id : null;
+        var rows = (gid !== null && liveById[gid]) ? liveById[gid] : liveIndex[nk];
         if (!rows) return;
+        var isRes = gid !== null ? !!isResultById[gid] : !!isResultByName[nk];
         var gp = Math.round(g.price);
         rows.forEach(function (it) {
           if (it.buy !== gp) { it.buy = gp; changed = true; }
-          if (!isResult[nk] && (it.buyout !== gp || it.price !== gp)) {
+          if (!isRes && (it.buyout !== gp || it.price !== gp)) {
             it.buyout = gp; it.price = gp; changed = true;
           }
         });
@@ -2408,6 +2867,7 @@
     renderCookPantry();
     renderEngPantry();
     renderLeatherPantry();
+    renderAllExtraDynamic();
     renderHead();
     updateBuildInfo();
     return true;
@@ -2538,6 +2998,32 @@
     $("#tabCooking").addEventListener("click", function () { setTab("cooking", true); });
     $("#tabEngineering").addEventListener("click", function () { setTab("engineering", true); });
     $("#tabLeatherworking").addEventListener("click", function () { setTab("leatherworking", true); });
+    var extraTabButtons = {
+      blacksmithing: "#tabBlacksmithing", enchanting: "#tabEnchanting",
+      first_aid: "#tabFirstAid", tailoring: "#tabTailoring"
+    };
+    EXTRA_TABS.forEach(function (cfg) {
+      var st = cfg.state;
+      $(cfg.catSel).value = st.cat;
+      $(cfg.cutSel).value = String(S.cut);
+      $(cfg.sortSel).value = st.sort;
+      $(cfg.search).value = st.search;
+      $(cfg.minSold).value = String(st.minSold);
+      $(cfg.pos).checked = st.positiveOnly;
+
+      $(cfg.catSel).addEventListener("change", function (e) { st.cat = e.target.value; renderExtraTable(cfg); });
+      $(cfg.sortSel).addEventListener("change", function (e) {
+        st.sort = e.target.value; st.dir = defaultSortDir(st.sort); renderExtraTable(cfg);
+      });
+      $(cfg.search).addEventListener("input", function (e) { st.search = e.target.value; renderExtraTable(cfg); });
+      $(cfg.minSold).addEventListener("input", function (e) { st.minSold = minSoldValue(e.target.value); renderExtraTable(cfg); });
+      $(cfg.pos).addEventListener("change", function (e) { st.positiveOnly = e.target.checked; renderExtraTable(cfg); });
+      $(cfg.copyBtn).addEventListener("click", function () { copyExtraList(cfg); });
+      $(cfg.cutSel).addEventListener("change", function (e) { setCut(e.target.value); });
+      $(extraTabButtons[cfg.key]).addEventListener("click", function () { setTab(cfg.key, true); });
+      bindHeaderSort(cfg.table, st, cfg.sortSel, function () { renderExtraTable(cfg); });
+      renderExtraDynamic(cfg);
+    });
     window.addEventListener("hashchange", function () { setTab(tabFromHash(), false); });
 
     ALL = buildPlays();
