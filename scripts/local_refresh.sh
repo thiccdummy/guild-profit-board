@@ -151,7 +151,9 @@ wait_for_run() {   # wait_for_run <sha> <seconds> -> echoes "status conclusion i
   local sha=$1 limit=$2 waited=0 status conclusion id
   while :; do
     read -r status conclusion id <<<"$(run_state "$sha")"
-    if [ "$status" = completed ] || [ "$waited" -ge "$limit" ]; then
+    # API rate-limited / unreachable: don't sit here for 4 minutes; the push
+    # already happened and the live check below still verifies the deploy.
+    if [ "$status" = unknown ] || [ "$status" = completed ] || [ "$waited" -ge "$limit" ]; then
       echo "$status $conclusion $id"
       return 0
     fi
@@ -164,6 +166,7 @@ read -r run_status run_conclusion run_id <<<"$(wait_for_run "$sha" 240)"
 case "$run_status" in
   completed) say "actions run $run_id: $run_conclusion" ;;
   none)      say "GitHub has not created a run for $sha yet" ;;
+  unknown)   say "GitHub Actions status unavailable (API rate-limited or unreachable) — checking live page anyway" ;;
   *)         say "actions run $run_id still $run_status after 4 min" ;;
 esac
 
