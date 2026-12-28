@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # Self-managing refresh for the Hench 4 Life board.
 #
-# Usually started by fishing-board-refresh.timer every 30 minutes, and safe to run
+# Usually started by fishing-board-refresh.timer every 10 minutes, and safe to run
 # by hand. It does the whole loop and then checks its own work:
 #
-#   scrape → build → commit → push → watch the Actions run → confirm the live
+#   refresh → build → commit → push → watch the Actions run → confirm the live
 #   page actually serves the new snapshot, re-triggering the deploy if it failed.
 #
 # No tokens anywhere: it pushes over the existing SSH key and reads the public
@@ -64,13 +64,12 @@ fi
 base=$(git rev-parse origin/main)
 git reset --hard --quiet origin/main
 
-# 1. Scrape. A source hiccup is worth retrying before giving up for this cycle.
-#    --min-age 14: the full ~1,239-page scan takes several minutes, so the other
-#    path's mid-window check is only ~6 minutes after the fresh snapshot and
-#    skips, while this timer's next slot is ~21 minutes after it and runs. That
-#    keeps the 30-minute cadence without both paths scraping the same window.
+# 1. Refresh. The fast path is one AHledger API call plus one AltBank call; the
+#    hourly ForeverEcon slow pass refreshes sold/day on raw materials/fish.
+#    --min-age 6 keeps this 10-minute timer from overlapping with the GitHub
+#    fallback (which uses --min-age 8) without skipping a normal cycle.
 attempt=1
-while ! python3 scripts/refresh.py --min-age 14; do
+while ! python3 scripts/refresh.py --min-age 6; do
   if [ "$attempt" -ge 3 ]; then
     say "refresh failed on 3 attempts — keeping the last good snapshot live"
     exit 1

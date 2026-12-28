@@ -1,35 +1,39 @@
 #!/usr/bin/env python3
 """
-Refresh ForeverEcon prices into assets/data.js
+Refresh auction-house prices into assets/data.js
 
-Reads the public item pages on foreverecon.com (robots.txt allows /), pulls the
-same five numbers the site shows -- current price, lowest buyout, listed depth,
-estimated sold/day, 7-day trend and vendor price -- for the fishing, alchemy,
-cooking, engineering and leatherworking catalogs, and rewrites assets/data.js.
+Primary prices come straight from AHledger's public crafting API (the upstream
+source ForeverEcon displays), which returns every recipe, result price, bulk
+reagent buy price, listing depth and estimated sales/day in one request. AltBank's
+public market snapshot fills listing depth and 7-day trend, and a throttled
+ForeverEcon item-page pass (at most hourly) keeps sold/day on raw materials/fish
+and the handful of items AHledger's recipe data does not cover.
 
 Market
 ------
-Every request carries the `fe_market=us-pvp-alliance` cookie, which is how the
-public pages render the US PvP Alliance market ("Prices for PvP Alliance US").
-The scraper checks that label on every page and refuses to save data if the
-site ever stops honouring it, so the board can never silently mix markets.
+The AHledger market id is `forever.pvp.alliance.us` ("PvP Alliance US"); every
+response is checked against that id and label. The ForeverEcon slow pass sends
+`fe_market=us-pvp-alliance` and verifies "Prices for PvP Alliance US" on every
+page, so the board can never silently mix markets.
 
 Design notes
 ------------
-* No third-party packages. GitHub Actions has Python preinstalled.
-* ~1,239 unique item pages per run (all items referenced by the five catalogs;
-  shared materials are fetched once), one persistent HTTPS connection with at
-  least 0.55 s between request starts, a descriptive UA, gzip and retries. If
-  too many pages fail, the source challenges us (HTTP 403/429), or buyouts stop
-  parsing, the run exits non-zero and keeps the last good snapshot.
-* A failed page never blanks the board: the previous value is kept from
-  data/latest.json, and the item is flagged as stale.
-* Every run appends one line to data/history.jsonl so you build your own trend.
+* Fast path: one AHledger API call (~2 MB, cached five minutes upstream), one
+  AltBank snapshot call, then a build. Normally finishes in a couple of seconds.
+* Slow path: only items that are not recipe results (~291 item pages) are read
+  from ForeverEcon, at most once an hour, paced on one keep-alive connection.
+* Every HTTP request has a hard wall-clock deadline, so a trickling page cannot
+  wedge the refresh for an hour the way the old 1,239-page scan could.
+* A missing item or failed slow page never blanks the board: previous values are
+  carried forward from data/latest.json.
+* Every new AHledger scan time appends one line to data/history.jsonl.
 
 Usage
 -----
-    python3 scripts/refresh.py            # normal refresh
-    python3 scripts/refresh.py --dry-run  # fetch + print, write nothing
+    python3 scripts/refresh.py              # fast refresh (slow pass when due)
+    python3 scripts/refresh.py --dry-run    # fetch + print, write nothing
+    python3 scripts/refresh.py --slow       # force the ForeverEcon slow pass
+    python3 scripts/refresh.py --skip-slow  # skip the ForeverEcon slow pass
 """
 
 from __future__ import annotations
@@ -40,9 +44,12 @@ import html as html_mod
 import http.client
 import json
 import re
+import signal
 import sys
 import time
+import urllib.request
 import zlib
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -72,11 +79,13 @@ MARKET_ID = "us-pvp-alliance"
 MARKET = "PvP Alliance US"          # how ForeverEcon labels this market
 COOKIE = f"fe_market={MARKET_ID}"
 UA = (
-    "GuildProfitBoard/2.0 (personal guild dashboard; "
-    "reads ~1,239 public pages every 30 min; contact: set-your-email-here)"
+    "GuildProfitBoard/2.2 (personal guild dashboard; "
+    "reads public AHledger/AltBank endpoints and <=291 ForeverEcon pages hourly; "
+    "contact: set-your-email-here)"
 )
 # Deliberately one request at a time on one keep-alive connection; measure the
-# gap from request start to request start. 1239 pages then take ~11 minutes.
+# gap from request start to request start. The slow pass (~291 pages) takes
+# roughly 2-3 minutes and runs at most once an hour.
 MIN_INTERVAL = 0.55
 TIMEOUT = 25
 REQUEST_HEADERS = {
@@ -257,18 +266,95 @@ ZONES = [
 
 
 # --------------------------------------------------------------------------
-# Fetch + parse
+# Sources
 # --------------------------------------------------------------------------
+# Primary prices come straight from AHledger's public crafting API (the same
+# auction scans ForeverEcon shows, but in one request and with copper precision).
+# AltBank's public market snapshot fills item-level listing counts/trends.
+# A small ForeverEcon item-page pass (only items that are not recipe results)
+# keeps the estimated sold/day figures and the handful of non-AHledger items
+# fresh; it runs at most once an hour.
+API_UA = (
+    "GuildProfitBoard/2.2 (personal guild dashboard; "
+    "reads public AHledger/AltBank endpoints)"
+)
+AHLEDGER_MARKET = "forever.pvp.alliance.us"
+AHLEDGER_CRAFTING = (
+    f"https://api.ahledger.com/v1/crafting/{AHLEDGER_MARKET}?all=1&limit=3000"
+)
+ALTBANK_CURRENT = f"https://altbank-ah.com/data/m/{MARKET_ID}/current.json"
+
+SLOW_INTERVAL = 60 * 60          # seconds between ForeverEcon slow-field passes
+REQUEST_DEADLINE = 25            # hard wall-clock limit for one JSON request
+SLOW_DEADLINE = 8                # hard wall-clock limit for one ForeverEcon page
+
+# ForeverEcon calls this fish "Winter Squid"; AHledger calls the same item
+# "Raw Winter Squid". Everything else matches exactly (checked against all five
+# catalogs).
+NAME_ALIASES = {
+    "winter squid": "raw winter squid",
+}
+
+
 class BlockedError(RuntimeError):
     """The source answered with a bot challenge / rate limit (403/429)."""
 
 
+class DeadlineExceeded(RuntimeError):
+    """A single HTTP request exceeded its wall-clock deadline."""
+
+
+@contextmanager
+def deadline(seconds: float):
+    """Interrupt a trickling HTTP response even if bytes keep the socket alive."""
+    if not hasattr(signal, "setitimer"):
+        yield
+        return
+
+    def _hit(signum, frame):  # noqa: ANN001
+        raise DeadlineExceeded(f"request exceeded {seconds:g}s")
+
+    old_handler = signal.signal(signal.SIGALRM, _hit)
+    old_timer = signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, old_handler)
+        if old_timer[0] > 0:
+            signal.setitimer(signal.ITIMER_REAL, old_timer[0], old_timer[1])
+
+
+def fetch_json(url: str, timeout: float = 20, deadline_s: float = REQUEST_DEADLINE):
+    last: Exception | None = None
+    for attempt in range(3):
+        try:
+            with deadline(deadline_s):
+                req = urllib.request.Request(
+                    url,
+                    headers={"User-Agent": API_UA, "Accept": "application/json"},
+                )
+                with urllib.request.urlopen(req, timeout=timeout) as resp:
+                    if resp.status != 200:
+                        raise RuntimeError(f"HTTP {resp.status} for {url}")
+                    return json.loads(resp.read().decode("utf-8"))
+        except Exception as exc:                       # noqa: BLE001
+            last = exc
+            if attempt < 2:
+                time.sleep(1.0 * (attempt + 1))
+    raise RuntimeError(f"could not read {url}: {last}")
+
+
+# --------------------------------------------------------------------------
+# ForeverEcon slow-field client (public item pages)
+# --------------------------------------------------------------------------
 class Fetcher:
     """Sequential keep-alive client: one connection, paced request starts."""
 
     def __init__(self) -> None:
         self.conn: http.client.HTTPSConnection | None = None
         self.next_start = 0.0
+        self.uses = 0
 
     def close(self) -> None:
         if self.conn is not None:
@@ -277,45 +363,50 @@ class Fetcher:
             except OSError:
                 pass
             self.conn = None
+        self.uses = 0
 
     def get(self, url: str) -> str:
         path = url[len(BASE):] if url.startswith(BASE) else url
         last: Exception | None = None
-        for attempt in range(3):
+        for attempt in range(2):
             wait = self.next_start - time.monotonic()
             if wait > 0:
                 time.sleep(wait)
             self.next_start = time.monotonic() + MIN_INTERVAL
             try:
-                if self.conn is None:
-                    self.conn = http.client.HTTPSConnection(HOST, timeout=TIMEOUT)
-                self.conn.request("GET", path, headers=REQUEST_HEADERS)
-                resp = self.conn.getresponse()
-                body = resp.read()
-                if resp.will_close:
-                    self.close()
-                if resp.status != 200:
-                    if resp.status in (403, 429):
-                        raise BlockedError(
-                            f"HTTP {resp.status} bot challenge from ForeverEcon "
-                            f"(Retry-After={resp.getheader('Retry-After')}, "
-                            f"X-Vercel-Mitigated={resp.getheader('X-Vercel-Mitigated')})"
-                        )
-                    raise RuntimeError(f"HTTP {resp.status} for {path}")
-                enc = (resp.getheader("Content-Encoding") or "").lower()
-                if "gzip" in enc:
-                    body = gzip.decompress(body)
-                elif "deflate" in enc:
-                    body = zlib.decompress(body)
-                return body.decode("utf-8", "replace")
+                with deadline(SLOW_DEADLINE):
+                    if self.conn is None:
+                        self.conn = http.client.HTTPSConnection(HOST, timeout=TIMEOUT)
+                    self.conn.request("GET", path, headers=REQUEST_HEADERS)
+                    resp = self.conn.getresponse()
+                    body = resp.read()
+                    self.uses += 1
+                    if self.uses >= 40:
+                        self.close()
+                    elif resp.will_close:
+                        self.close()
+                    if resp.status != 200:
+                        if resp.status in (403, 429):
+                            raise BlockedError(
+                                f"HTTP {resp.status} bot challenge from ForeverEcon "
+                                f"(Retry-After={resp.getheader('Retry-After')}, "
+                                f"X-Vercel-Mitigated={resp.getheader('X-Vercel-Mitigated')})"
+                            )
+                        raise RuntimeError(f"HTTP {resp.status} for {path}")
+                    enc = (resp.getheader("Content-Encoding") or "").lower()
+                    if "gzip" in enc:
+                        body = gzip.decompress(body)
+                    elif "deflate" in enc:
+                        body = zlib.decompress(body)
+                    return body.decode("utf-8", "replace")
             except BlockedError:
                 self.close()
                 raise
             except Exception as exc:                      # noqa: BLE001
                 last = exc
                 self.close()
-                if attempt < 2:
-                    time.sleep(1.5 * (attempt + 1))
+                if attempt < 1:
+                    time.sleep(1.0)
         assert last is not None
         raise last
 
@@ -372,20 +463,13 @@ def parse_name(page: str):
 
 
 def find_value(lines: list[str], label: str, kind: str = "text"):
-    """Return the value rendered just after `label`.
-
-    Labels can appear more than once — a summary card and a details table — and
-    the first one may be followed by unrelated text ("Lowest buyout · updated
-    Dec 10, 2026"). Keep scanning later occurrences instead of giving up.
-    """
+    """Return the value rendered just after `label`."""
     for i, ln in enumerate(lines):
         if not ln.lower().startswith(label.lower()):
             continue
         for j in range(i + 1, min(i + 6, len(lines))):
             cand = lines[j]
             if kind == "money":
-                # Value may be one element ("1.4g") or split ("1" "g" "44" "s").
-                # Try windows of increasing length and keep the most complete parse.
                 best = None
                 for width in range(1, 7):
                     chunk = "".join(lines[j:j + width])
@@ -405,7 +489,6 @@ def find_value(lines: list[str], label: str, kind: str = "text"):
             else:
                 if cand and not cand.startswith(("Median", "Depth", "Listed", "Every", "Prices")):
                     return cand
-        # no value next to this occurrence — try the next one
     return None
 
 
@@ -420,8 +503,6 @@ def market_ok(lines: list[str]) -> bool:
 def scrape(slug: str) -> dict:
     page = fetch(f"{BASE}/item/{slug}")
     lines = to_lines(page)
-    # The market is chosen with a cookie. If the page ignores it we would be
-    # storing another market's prices under our label — fail loudly instead.
     if not market_ok(lines):
         raise ValueError(f"market mismatch: page did not render {MARKET!r}")
     return {
@@ -431,9 +512,73 @@ def scrape(slug: str) -> dict:
         "listed": find_value(lines, "Listed", "int"),
         "sold": find_value(lines, "Est. sold / day", "int"),
         "trend": find_value(lines, "vs 7D avg", "pct"),
-        # Client item table: what a vendor pays for one. Static, and no auction cut.
         "vendor": find_value(lines, "Vendor sells for", "money"),
     }
+
+
+# --------------------------------------------------------------------------
+# Source indexes
+# --------------------------------------------------------------------------
+def name_key(name) -> str:
+    k = re.sub(r"\s+", " ", str(name or "")).strip().lower()
+    return NAME_ALIASES.get(k, k)
+
+
+def parse_iso(value):
+    if not value:
+        return None
+    try:
+        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except ValueError:
+        return None
+
+
+def index_ahledger(payload: dict):
+    if payload.get("market") != AHLEDGER_MARKET or payload.get("marketLabel") != MARKET:
+        raise RuntimeError(
+            f"AHledger returned market {payload.get('market')!r} / "
+            f"{payload.get('marketLabel')!r}, expected {AHLEDGER_MARKET!r} / {MARKET!r}"
+        )
+    recipes = payload.get("recipes")
+    if not isinstance(recipes, list) or len(recipes) < 1500:
+        raise RuntimeError("AHledger crafting response is missing recipes")
+    results: dict[str, dict] = {}
+    reagents: dict[str, dict] = {}
+    known_results: set[str] = set()
+    known_reagents: set[str] = set()
+    for entry in recipes:
+        if not isinstance(entry, dict):
+            continue
+        res = entry.get("result") or {}
+        rk = name_key(res.get("name"))
+        if rk:
+            known_results.add(rk)
+        rp = entry.get("resultPrice")
+        if rk and isinstance(rp, (int, float)) and rp > 0:
+            listed = entry.get("resultListed")
+            sold = entry.get("resultSalesPerDay")
+            cand = {
+                "price": int(round(rp)),
+                "listed": int(listed) if isinstance(listed, (int, float)) and listed >= 0 else None,
+                "sold": int(round(sold)) if isinstance(sold, (int, float)) and sold >= 0 else None,
+                "id": res.get("id"),
+            }
+            prev = results.get(rk)
+            if prev is None or (prev.get("sold") is None and cand.get("sold") is not None):
+                results[rk] = cand
+        for g in entry.get("reagents") or []:
+            gk = name_key(g.get("name"))
+            if gk:
+                known_reagents.add(gk)
+            gp = g.get("price")
+            if gk and isinstance(gp, (int, float)) and gp > 0:
+                prev = reagents.get(gk)
+                if prev is None or (prev.get("id") is None and g.get("id") is not None):
+                    reagents[gk] = {"price": int(round(gp)), "id": g.get("id")}
+    return results, reagents, known_results, known_reagents
 
 
 # --------------------------------------------------------------------------
@@ -518,163 +663,298 @@ def leatherworking_recipe_rows() -> list[dict]:
     } for r in LEATHERWORKING_RECIPES]
 
 
+def payload_core(payload: dict) -> str:
+    """Stable data fingerprint; ignores timestamps that do not change prices."""
+    core = {
+        k: v for k, v in payload.items()
+        if k not in {"refreshed", "slow_refreshed", "failures"}
+    }
+    return json.dumps(core, sort_keys=True, separators=(",", ":"))
+
+
+def append_history(payload: dict, snapshots: dict) -> bool:
+    """Append one history line per new snapshot; returns True if appended."""
+    ts = payload.get("refreshed") or payload["generated"]
+    last_ts = None
+    try:
+        if HISTORY.exists():
+            with HISTORY.open("rb") as fh:
+                fh.seek(0, 2)
+                size = fh.tell()
+                fh.seek(max(0, size - 131072))
+                tail = fh.read().decode("utf-8", "replace").splitlines()
+            for line in reversed(tail):
+                try:
+                    last_ts = json.loads(line).get("ts")
+                    break
+                except json.JSONDecodeError:
+                    continue
+    except OSError:
+        pass
+    if last_ts == ts:
+        return False
+    line = {"ts": ts}
+    line.update(snapshots)
+    with HISTORY.open("a") as fh:
+        fh.write(json.dumps(line) + "\n")
+    return True
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--min-age", type=int, default=0, metavar="MINUTES",
-                    help="skip the scrape if the cached snapshot is younger than this")
+                    help="skip the refresh if the cached snapshot was fetched less than this long ago")
+    ap.add_argument("--slow", action="store_true",
+                    help="force the hourly ForeverEcon slow-field pass")
+    ap.add_argument("--skip-slow", action="store_true",
+                    help="skip the ForeverEcon slow-field pass this run")
     args = ap.parse_args()
 
     cache = load_cache()
 
-    # When a local/backup timer has just refreshed, a scheduled run should not
-    # hit the source again for the same data.
-    if args.min_age > 0:
-        gen = cache.get("generated")
-        if gen:
-            try:
-                age = (datetime.now(timezone.utc) - datetime.fromisoformat(gen)).total_seconds() / 60
-            except ValueError:
-                age = None
-            if age is not None and age < args.min_age:
-                print(f"snapshot is {age:.0f} min old (min {args.min_age}) — nothing to do")
-                return 0
+    def cache_age_minutes() -> float | None:
+        for key in ("refreshed", "generated"):
+            dt = parse_iso(cache.get(key))
+            if dt is not None:
+                return (datetime.now(timezone.utc) - dt).total_seconds() / 60
+        return None
 
-    prev = cache.get("items", {})
-    prev_alch = (cache.get("alchemy") or {}).get("items", {})
-    prev_cook = (cache.get("cooking") or {}).get("items", {})
-    prev_eng = (cache.get("engineering") or {}).get("items", {})
-    prev_lw = (cache.get("leatherworking") or {}).get("items", {})
-    items: dict[str, dict] = {}
-    alch_items: dict[str, dict] = {}
-    cook_items: dict[str, dict] = {}
-    eng_items: dict[str, dict] = {}
-    lw_items: dict[str, dict] = {}
-    failures = 0
+    if args.min_age > 0 and not args.dry_run:
+        age = cache_age_minutes()
+        if age is not None and age < args.min_age:
+            print(f"snapshot is {age:.1f} min old (min {args.min_age}) — nothing to do")
+            return 0
 
+    # Fetch the fast, direct sources first. If either fails, keep the last good
+    # snapshot untouched rather than writing half a market.
+    try:
+        ah_payload = fetch_json(AHLEDGER_CRAFTING, timeout=35, deadline_s=45)
+        results, reagents, known_results, known_reagents = index_ahledger(ah_payload)
+        alt_payload = fetch_json(ALTBANK_CURRENT, timeout=25, deadline_s=35)
+        alt_items = alt_payload.get("i") if alt_payload.get("m") == MARKET_ID else None
+        if not isinstance(alt_items, dict):
+            raise RuntimeError(f"AltBank did not return the {MARKET_ID} market")
+    except Exception as exc:                           # noqa: BLE001
+        print(f"error: fast source refresh failed ({exc}) — keeping the last good snapshot.",
+              file=sys.stderr)
+        return 2
+
+    prev_specs = {
+        "fishing": cache.get("items", {}),
+        "alchemy": (cache.get("alchemy") or {}).get("items", {}),
+        "cooking": (cache.get("cooking") or {}).get("items", {}),
+        "engineering": (cache.get("engineering") or {}).get("items", {}),
+        "leatherworking": (cache.get("leatherworking") or {}).get("items", {}),
+    }
     specs = [
-        {"name": "fishing", "items": CATALOG, "out": items, "prev": prev, "fish": True},
-        {"name": "alchemy", "items": ALCHEMY_ITEMS, "out": alch_items, "prev": prev_alch, "fish": False},
-        {"name": "cooking", "items": COOKING_ITEMS, "out": cook_items, "prev": prev_cook, "fish": False},
-        {"name": "engineering", "items": ENGINEERING_ITEMS, "out": eng_items, "prev": prev_eng, "fish": False},
-        {"name": "leatherworking", "items": LEATHERWORKING_ITEMS, "out": lw_items, "prev": prev_lw, "fish": False},
+        {"name": "fishing", "key": "fishing", "items": CATALOG, "fish": True,
+         "prev": prev_specs["fishing"], "out": {}},
+        {"name": "alchemy", "key": "alchemy", "items": ALCHEMY_ITEMS, "fish": False,
+         "prev": prev_specs["alchemy"], "out": {}},
+        {"name": "cooking", "key": "cooking", "items": COOKING_ITEMS, "fish": False,
+         "prev": prev_specs["cooking"], "out": {}},
+        {"name": "engineering", "key": "engineering", "items": ENGINEERING_ITEMS, "fish": False,
+         "prev": prev_specs["engineering"], "out": {}},
+        {"name": "leatherworking", "key": "leatherworking", "items": LEATHERWORKING_ITEMS, "fish": False,
+         "prev": prev_specs["leatherworking"], "out": {}},
     ]
 
-    # Every item page is read once, even when several tabs use the same slug.
-    unique: dict[str, str] = {}
+    name_groups: dict[str, list] = {}
+    slug_groups: dict[str, list] = {}
     for spec in specs:
-        for item in spec["items"]:
-            slug = item["slug"]
-            if slug not in unique:
-                unique[slug] = item.get("name") or slug
-    total = len(unique)
-    fetched: dict[str, dict | None] = {}
-    consecutive = 0
-
-    for idx, (slug, name) in enumerate(unique.items(), 1):
-        try:
-            got = scrape(slug)
-            fetched[slug] = got
-            consecutive = 0
-            price_ok = isinstance(got.get("price"), (int, float))
-            flag = "" if price_ok else "  (no price listed)"
-            print(f"[{idx:4}/{total}] {name:<32} "
-                  f"price={got.get('price')} buyout={got.get('buyout')} sold={got.get('sold')} "
-                  f"vendor={got.get('vendor')}{flag}")
-        except Exception as exc:                       # noqa: BLE001
-            failures += 1
-            consecutive += 1
-            fetched[slug] = None
-            print(f"[{idx:4}/{total}] {name:<32} FAILED: {exc}", file=sys.stderr)
-            if isinstance(exc, BlockedError) or consecutive >= 5:
-                print(f"error: aborting refresh after {consecutive} consecutive failures "
-                      f"(last: {exc}) — keeping the last good snapshot.",
-                      file=sys.stderr)
-                return 2
-
-    for spec in specs:
-        prev_map = spec["prev"]
-        out_map = spec["out"]
         for item in spec["items"]:
             slug = item["slug"]
             if spec["fish"]:
                 key = item["key"]
-                row = {k: v for k, v in item.items() if k not in {"slug"}}
+                row = {k: v for k, v in item.items() if k != "slug"}
                 row["slug"] = slug
                 row["url"] = f"{BASE}/item/{slug}"
             else:
                 key = slug
                 row = {"slug": slug, "name": item["name"], "url": f"{BASE}/item/{slug}"}
-            got = fetched[slug]
-            if got is not None:
-                price_ok = isinstance(got.get("price"), (int, float))
-                row.update(got)
-                if not row.get("name"):
-                    row["name"] = item.get("name") or key
-                if not price_ok and isinstance(prev_map.get(key, {}).get("price"), (int, float)):
-                    row["price"] = prev_map[key]["price"]
-                    row["price_carried"] = True
-                row["fetched"] = True
-                if not isinstance(row.get("vendor"), (int, float)) and \
-                        isinstance(prev_map.get(key, {}).get("vendor"), (int, float)):
-                    row["vendor"] = prev_map[key]["vendor"]
-            else:
-                row["fetched"] = False
-                if key in prev_map:
-                    row.update({k: prev_map[key].get(k) for k in
-                                ("price", "buyout", "listed", "sold", "trend", "vendor")})
-                    row["price_carried"] = True
-            out_map[key] = row
+            prev = spec["prev"].get(key) or {}
+            for field in ("price", "buyout", "listed", "sold", "trend", "vendor", "buy", "id"):
+                if prev.get(field) is not None:
+                    row[field] = prev[field]
+            row["fetched"] = False
+            spec["out"][key] = row
+            nk = name_key(row.get("name") or item.get("name"))
+            name_groups.setdefault(nk, []).append(row)
+            slug_groups.setdefault(slug, []).append((row, spec))
 
-    # If the source changes its markup, every buyout can vanish while individual
-    # fetches still "succeed". That is how the board went blank once: fail loudly
-    # and keep the last good snapshot instead of committing a price-less board.
-    priced_buyouts = sum(1 for v in items.values() if isinstance(v.get("buyout"), (int, float)))
-    alch_buyouts = sum(1 for v in alch_items.values() if isinstance(v.get("buyout"), (int, float)))
-    cook_buyouts = sum(1 for v in cook_items.values() if isinstance(v.get("buyout"), (int, float)))
-    eng_buyouts = sum(1 for v in eng_items.values() if isinstance(v.get("buyout"), (int, float)))
-    lw_buyouts = sum(1 for v in lw_items.values() if isinstance(v.get("buyout"), (int, float)))
-    if not args.dry_run:
-        if (priced_buyouts < len(CATALOG) * 0.5
-                or alch_buyouts < len(ALCHEMY_ITEMS) * 0.5
-                or cook_buyouts < len(COOKING_ITEMS) * 0.5
-                or eng_buyouts < len(ENGINEERING_ITEMS) * 0.5
-                or lw_buyouts < len(LEATHERWORKING_ITEMS) * 0.5):
-            print(f"error: only {priced_buyouts}/{len(CATALOG)} fishing, "
-                  f"{alch_buyouts}/{len(ALCHEMY_ITEMS)} alchemy, "
-                  f"{cook_buyouts}/{len(COOKING_ITEMS)} cooking, "
-                  f"{eng_buyouts}/{len(ENGINEERING_ITEMS)} engineering and "
-                  f"{lw_buyouts}/{len(LEATHERWORKING_ITEMS)} leatherworking items have a lowest buyout. "
-                  f"The source layout probably changed — refusing to overwrite good data.",
-                  file=sys.stderr)
-            return 2
-        if failures > total * 0.5:
-            print(f"error: {failures}/{total} item pages failed to fetch — "
-                  f"refusing to overwrite good data with a mostly-stale snapshot.",
-                  file=sys.stderr)
-            return 2
+    # ---- 1. AHledger: exact copper prices, bulk reagent buy prices, result
+    #         listings and estimated sales/day for everything it knows.
+    matched_names = 0
+    for nk, rows in name_groups.items():
+        res = results.get(nk)
+        reag = reagents.get(nk)
+        if not res and not reag:
+            continue
+        matched_names += 1
+        rid = (res or reag).get("id")
+        for row in rows:
+            if reag:
+                row["buy"] = reag["price"]
+                if not res:
+                    row["price"] = reag["price"]
+                    row["buyout"] = reag["price"]
+            if res:
+                row["price"] = res["price"]
+                row["buyout"] = res["price"]
+                if res.get("listed") is not None:
+                    row["listed"] = res["listed"]
+                if res.get("sold") is not None:
+                    row["sold"] = res["sold"]
+                if not reag:
+                    row["buy"] = res["price"]
+            if isinstance(rid, (int, float)):
+                row["id"] = int(rid)
+            row["fetched"] = True
+
+    # ---- 2. AltBank: item-level listing depth, 7-day average trend, and a
+    #         fallback price for anything AHledger has no recipe row for.
+    for nk, rows in name_groups.items():
+        res = results.get(nk)
+        reag = reagents.get(nk)
+        for row in rows:
+            rid = row.get("id")
+            if not isinstance(rid, int):
+                continue
+            arr = alt_items.get(str(rid))
+            if not isinstance(arr, list) or len(arr) < 11:
+                continue
+            p, q, a7 = arr[0], arr[1], arr[6]
+            if res:
+                price = res["price"]
+            elif reag:
+                price = reag["price"]
+            elif isinstance(p, (int, float)) and p > 0:
+                price = int(round(p))
+                row["price"] = price
+                row["buyout"] = price
+                row["buy"] = row.get("buy") if isinstance(row.get("buy"), (int, float)) else price
+                row["fetched"] = True
+            else:
+                price = None
+            if not res and isinstance(q, (int, float)) and q >= 0:
+                row["listed"] = int(q)
+            if price and isinstance(a7, (int, float)) and a7 > 0:
+                row["trend"] = round((price - a7) / a7 * 100, 1)
+
+    # ---- 3. ForeverEcon slow pass: sold/day for raw materials/fish (and the
+    #         handful of items AHledger's recipe data does not cover), at most
+    #         once an hour. Cheap fast cycles never touch those pages.
+    slow_targets: dict[str, dict] = {}
+    for nk, rows in name_groups.items():
+        if nk in known_results:
+            continue
+        full = nk not in known_reagents
+        for row in rows:
+            slug = row["slug"]
+            target = slow_targets.setdefault(slug, {"full": False, "name": row.get("name")})
+            if full:
+                target["full"] = True
+
+    slow_due = bool(slow_targets) and not args.skip_slow
+    if slow_due:
+        prev_slow = parse_iso(cache.get("slow_refreshed"))
+        if not args.slow and prev_slow is not None:
+            slow_due = (datetime.now(timezone.utc) - prev_slow).total_seconds() >= SLOW_INTERVAL
+
+    slow_failures = 0
+    slow_blocked = False
+    slow_got: dict[str, dict] = {}
+    if slow_due:
+        total_slow = len(slow_targets)
+        consecutive = 0
+        print(f"slow pass: refreshing sold/day on {total_slow} ForeverEcon item pages")
+        for idx, (slug, info) in enumerate(slow_targets.items(), 1):
+            try:
+                got = scrape(slug)
+                slow_got[slug] = got
+                consecutive = 0
+                print(f"[slow {idx:3}/{total_slow}] {str(info['name']):<32} "
+                      f"sold={got.get('sold')} listed={got.get('listed')}", flush=True)
+            except BlockedError as exc:
+                slow_blocked = True
+                print(f"warning: ForeverEcon slow pass blocked ({exc}); keeping prior "
+                      f"material sales estimates.", file=sys.stderr)
+                break
+            except Exception as exc:                   # noqa: BLE001
+                slow_failures += 1
+                consecutive += 1
+                print(f"[slow {idx:3}/{total_slow}] {str(info['name']):<32} FAILED: {exc}",
+                      file=sys.stderr)
+                if consecutive >= 5:
+                    print("warning: slow pass stopped after 5 consecutive failures; "
+                          "keeping prior material sales estimates.", file=sys.stderr)
+                    break
+
+    for slug, got in slow_got.items():
+        target = slow_targets[slug]
+        for row, _spec in slug_groups.get(slug, []):
+            row["fetched"] = True
+            if target["full"]:
+                for field in ("price", "buyout", "listed", "sold", "trend", "vendor"):
+                    if got.get(field) is not None:
+                        row[field] = got[field]
+                if isinstance(row.get("buyout"), (int, float)) and not isinstance(got.get("price"), (int, float)):
+                    row["price"] = row["buyout"]
+                if isinstance(row.get("price"), (int, float)):
+                    row["buy"] = row["price"]
+            else:
+                if got.get("sold") is not None:
+                    row["sold"] = got["sold"]
+                if got.get("listed") is not None and not isinstance(row.get("listed"), (int, float)):
+                    row["listed"] = got["listed"]
+                if got.get("vendor") is not None and not isinstance(row.get("vendor"), (int, float)):
+                    row["vendor"] = got["vendor"]
+                if got.get("trend") is not None and row.get("trend") is None:
+                    row["trend"] = got["trend"]
+
+    # ---- 4. Validate before touching the good snapshot.
+    items = specs[0]["out"]
+    alch_items = specs[1]["out"]
+    cook_items = specs[2]["out"]
+    eng_items = specs[3]["out"]
+    lw_items = specs[4]["out"]
+
+    def priced_count(m: dict) -> int:
+        return sum(1 for v in m.values() if isinstance(v.get("buyout"), (int, float)))
+
+    counts = [priced_count(m) for m in (items, alch_items, cook_items, eng_items, lw_items)]
+    sizes = [len(m) for m in (items, alch_items, cook_items, eng_items, lw_items)]
+    if any(c < s * 0.5 for c, s in zip(counts, sizes)):
+        print(f"error: price coverage collapsed (buyouts {counts} of {sizes}) — refusing to "
+              f"overwrite good data.", file=sys.stderr)
+        return 2
 
     now = datetime.now(timezone.utc)
-    alchemy_recipes = alchemy_recipe_rows()
-    engineering_recipes = engineering_recipe_rows()
-    leatherworking_recipes = leatherworking_recipe_rows()
+    scan_dt = parse_iso(ah_payload.get("pricesAsOf")) or now
+    failures = slow_failures + (len(slow_targets) if slow_blocked else 0)
+    slow_refreshed = now.isoformat(timespec="seconds") if slow_due else cache.get("slow_refreshed")
+
     payload = {
-        "generated": now.isoformat(timespec="seconds"),
-        "generated_display": now.strftime("%b %d, %Y %H:%M UTC"),
+        "generated": scan_dt.isoformat(timespec="seconds"),
+        "generated_display": scan_dt.strftime("%b %d, %Y %H:%M UTC"),
+        "refreshed": now.isoformat(timespec="seconds"),
         "market": MARKET,
         "market_id": MARKET_ID,
-        "source": BASE,
+        "source": "https://api.ahledger.com/v1/crafting/forever.pvp.alliance.us",
         "source_note": (
-            "Prices from AHledger player scans via ForeverEcon, "
-            "US PvP Alliance market. Unofficial."
+            "Prices from AHledger's public US PvP Alliance API (AHledger player scans); "
+            "raw-material sales estimates via ForeverEcon (AHledger scans); listings/trends "
+            "cross-filled from AltBank. Unofficial."
         ),
         "failures": failures,
+        "slow_refreshed": slow_refreshed,
         "items": items,
         "recipes": RECIPES,
         "zones": ZONES,
         "alchemy": {
             "items": alch_items,
-            "recipes": alchemy_recipes,
+            "recipes": alchemy_recipe_rows(),
             "categories": ALCHEMY_CATS,
             "cooldown_source": COOLDOWN_SOURCE,
             "failures": sum(1 for v in alch_items.values() if not v.get("fetched")),
@@ -688,14 +968,14 @@ def main() -> int:
         },
         "engineering": {
             "items": eng_items,
-            "recipes": engineering_recipes,
+            "recipes": engineering_recipe_rows(),
             "categories": ENGINEERING_CATS,
             "cooldown_source": "Client item text via ForeverEcon (camping features share a 1-hour cooldown)",
             "failures": sum(1 for v in eng_items.values() if not v.get("fetched")),
         },
         "leatherworking": {
             "items": lw_items,
-            "recipes": leatherworking_recipes,
+            "recipes": leatherworking_recipe_rows(),
             "categories": LEATHERWORKING_CATS,
             "cooldown_source": "Client item text via ForeverEcon (camping features share a 1-hour cooldown)",
             "failures": sum(1 for v in lw_items.values() if not v.get("fetched")),
@@ -703,11 +983,20 @@ def main() -> int:
     }
 
     if args.dry_run:
-        print(json.dumps({"items": payload["items"],
-                          "alchemy": payload["alchemy"]["items"],
-                          "cooking": payload["cooking"]["items"],
-                          "engineering": payload["engineering"]["items"],
-                          "leatherworking": payload["leatherworking"]["items"]}, indent=2)[:3000])
+        print(json.dumps({
+            "scan": payload["generated"],
+            "matched_names": matched_names,
+            "slow_due": slow_due,
+            "slow_failures": slow_failures,
+            "item_counts": {s["key"]: len(s["out"]) for s in specs},
+            "priced_counts": {s["key"]: priced_count(s["out"]) for s in specs},
+            "sample_flask": alch_items.get("i-flask-of-distilled-wisdom"),
+        }, indent=2))
+        return 0
+
+    unchanged = payload_core(payload) == payload_core(cache)
+    if unchanged and not slow_due:
+        print(f"snapshot unchanged (AHledger scan {payload['generated']}); nothing written")
         return 0
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -721,31 +1010,21 @@ def main() -> int:
         + ";\n"
     )
 
-    snap = {k: v.get("buyout") for k, v in items.items() if isinstance(v.get("buyout"), (int, float))}
-    alch_snap = {k: v.get("buyout") for k, v in alch_items.items()
-                 if isinstance(v.get("buyout"), (int, float))}
-    cook_snap = {k: v.get("buyout") for k, v in cook_items.items()
-                 if isinstance(v.get("buyout"), (int, float))}
-    eng_snap = {k: v.get("buyout") for k, v in eng_items.items()
-                if isinstance(v.get("buyout"), (int, float))}
-    lw_snap = {k: v.get("buyout") for k, v in lw_items.items()
-               if isinstance(v.get("buyout"), (int, float))}
-    with HISTORY.open("a") as fh:
-        fh.write(json.dumps({"ts": payload["generated"], "buyout": snap,
-                             "alchemy": alch_snap, "cooking": cook_snap,
-                             "engineering": eng_snap, "leatherworking": lw_snap}) + "\n")
+    appended = append_history(payload, {
+        "buyout": {k: v.get("buyout") for k, v in items.items() if isinstance(v.get("buyout"), (int, float))},
+        "alchemy": {k: v.get("buyout") for k, v in alch_items.items() if isinstance(v.get("buyout"), (int, float))},
+        "cooking": {k: v.get("buyout") for k, v in cook_items.items() if isinstance(v.get("buyout"), (int, float))},
+        "engineering": {k: v.get("buyout") for k, v in eng_items.items() if isinstance(v.get("buyout"), (int, float))},
+        "leatherworking": {k: v.get("buyout") for k, v in lw_items.items() if isinstance(v.get("buyout"), (int, float))},
+    })
 
-    priced = sum(1 for v in items.values() if isinstance(v.get("price"), (int, float)))
-    alch_priced = sum(1 for v in alch_items.values() if isinstance(v.get("price"), (int, float)))
-    cook_priced = sum(1 for v in cook_items.values() if isinstance(v.get("price"), (int, float)))
-    eng_priced = sum(1 for v in eng_items.values() if isinstance(v.get("price"), (int, float)))
-    lw_priced = sum(1 for v in lw_items.values() if isinstance(v.get("price"), (int, float)))
     print(f"\nWrote {OUT_JS.relative_to(ROOT)}  "
-          f"({priced}/{len(items)} fishing + {alch_priced}/{len(alch_items)} alchemy + "
-          f"{cook_priced}/{len(cook_items)} cooking + "
-          f"{eng_priced}/{len(eng_items)} engineering + "
-          f"{lw_priced}/{len(lw_items)} leatherworking items priced; "
-          f"{total} unique item pages fetched; {failures} fetch failures)")
+          f"(AHledger scan {payload['generated']}; {matched_names} names matched; "
+          f"{counts[0]}/{sizes[0]} fishing + {counts[1]}/{sizes[1]} alchemy + "
+          f"{counts[2]}/{sizes[2]} cooking + {counts[3]}/{sizes[3]} engineering + "
+          f"{counts[4]}/{sizes[4]} leatherworking items priced; "
+          f"slow pass {'ran' if slow_due else 'skipped'}, {failures} page failures; "
+          f"history {'appended' if appended else 'already current'})")
     return 0
 
 

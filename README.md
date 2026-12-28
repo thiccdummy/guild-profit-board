@@ -1,11 +1,15 @@
 # Guild Profit Board
 
 A five-tab profit board — **Fishing**, **Alchemy**, **Cooking**, **Engineering** and
-**Leatherworking** — for **World of Warcraft Forever**, on the **US PvP Alliance** market,
-built from the public numbers on [ForeverEcon](https://foreverecon.com/) (prices originally
-from AHledger player scans). It was born as the guild's fishing board and grew four more
-trades: the Monarch's ledger now covers the fishing rod, the alchemy lab, the kitchen, the
-workshop and the tannery.
+**Leatherworking** — for **World of Warcraft Forever**, on the **US PvP Alliance** market.
+Prices come straight from **AHledger's public API** (the same player auction scans behind
+[ForeverEcon](https://foreverecon.com/)); AltBank cross-fills listing depth and 7-day trends,
+and a throttled ForeverEcon pass keeps sold/day estimates fresh on raw materials and the
+handful of items outside AHledger's recipe data. The browser also quietly overlays fresh
+AHledger prices on page load and every five minutes, while the baked snapshot keeps the
+offline copy useful. It was born as the guild's fishing board and grew four more trades: the
+Monarch's ledger now covers the fishing rod, the alchemy lab, the kitchen, the workshop and the
+tannery.
 
 Pearls are priced **per pearl**, not per cast — a pearl is a roll of the dice inside a clam, so it
 sits high on the board without being a reliable per-catch number.
@@ -43,7 +47,8 @@ That produces **`dist/guild-profit-board.html`** — one ~820 KB file with the C
 current price snapshot baked in (all five tabs).
 
 - It opens by **double-clicking**, in Chrome, Firefox, Edge, Safari, on phone or desktop.
-- No server, no internet, no `assets/` folder, no `localhost` link needed.
+- No server, no `assets/` folder, no `localhost` link needed. When online it will try one
+  silent AHledger refresh; offline it simply keeps the baked snapshot.
 - Attach it in Discord/DM, or send `dist/guild-profit-board-site.zip` if a mail filter
   objects to `.html` attachments.
 
@@ -61,8 +66,8 @@ python3 -m http.server 8000
 # open http://localhost:8000  (Alchemy at #alchemy, Cooking at #cooking, Engineering at #engineering, Leatherworking at #leatherworking)
 ```
 
-Or just double-click `index.html` — it works from `file://` too, because the data is a
-plain script (`assets/data.js`), not a `fetch()` call.
+Or just double-click `index.html` — it works from `file://` too, because the baked data is a
+plain script (`assets/data.js`); any live refresh is optional and fails silently.
 
 Refresh the numbers by hand at any time:
 
@@ -89,8 +94,9 @@ python3 scripts/refresh.py
 4. Open the **Actions** tab → *Refresh prices* → **Run workflow** once.
 5. Your board is at `https://YOU.github.io/guild-profit-board/`.
 
-From then on, `.github/workflows/refresh.yml` refreshes every 30 minutes and redeploys.
-Cost: **$0** — scheduled Actions and Pages hosting are free for public repos.
+From then on, `.github/workflows/refresh.yml` refreshes every 15 minutes as a fallback and
+redeploys; the local timer (if installed) refreshes every 10 minutes. Cost: **$0** — scheduled
+Actions and Pages hosting are free for public repos.
 
 ### Option B — Cloudflare Pages / Netlify Drop (no git)
 
@@ -129,9 +135,13 @@ visible list).
 | `scripts/leatherworking_catalog.py` | Leatherworking recipes, material quantities, yields (`makes`), slot/type categories, effects, camp cooldowns |
 | `assets/style.css` | Colours |
 
-`scripts/refresh.py` scrapes every item in `CATALOG`, `ALCHEMY_ITEMS`, `COOKING_ITEMS`,
-`ENGINEERING_ITEMS` and `LEATHERWORKING_ITEMS`; shared slugs are fetched once and reused. The
-tabs, filters and copy buttons in `assets/app.js` read whatever those catalogs produce. Click
+`scripts/refresh.py` covers every item in `CATALOG`, `ALCHEMY_ITEMS`, `COOKING_ITEMS`,
+`ENGINEERING_ITEMS` and `LEATHERWORKING_ITEMS`. Fast refreshes read AHledger's craftable-items
+API plus AltBank's market snapshot; an hourly slow pass reads only the raw materials/fish (and
+the few items AHledger does not carry) from ForeverEcon. Shared slugs are fetched once and
+reused. Mats cost uses AHledger's bulk reagent buy price (`buy`) while market/output prices use
+the item market price (`buyout`). The tabs, filters and copy buttons in `assets/app.js` read
+whatever those catalogs produce. Click
 any column header to sort by that column; click it again to flip the direction. Blank or
 unpriced cells always stay at the bottom. Every tab has a **Min sold / day** filter (25 by
 default, matching the old illiquid rule; set 0 for no floor) and a **Positive margin only**
@@ -154,30 +164,29 @@ Discord also caches the whole embed per page URL. If the plain link is already s
 
 | | |
 |---|---|
-| **Market** | **PvP Alliance US** (`fe_market=us-pvp-alliance`). ForeverEcon picks the market with a cookie; the scraper sends it on every item page and refuses to save a snapshot if the page does not render `Prices for PvP Alliance US`. |
-| **Refresh cadence** | Every 30 minutes, on two independent paths that check their own work — no button to press (see "It looks after itself") |
-| **True real-time?** | No. ForeverEcon sends no `Access-Control-Allow-Origin`, so a browser cannot call it directly from your page. Every "live" dashboard built on it has to refresh server-side like this. |
-| **If they add CORS or an API later** | Swap `assets/data.js` for a `fetch()` in `app.js` and you get on-page freshness |
-| **GitHub gotcha** | Scheduled workflows pause after ~60 days with no commits. The timer commits a fresh snapshot every 30 minutes, which keeps it awake |
-| **Politeness** | ~1,239 unique item pages per run (all items referenced by the five tabs; shared materials fetched once), one persistent HTTPS connection, at least 0.55 s between request starts, descriptive User-Agent, gzip, retries, at most once per 30-minute window. `robots.txt` allows `/` and disallows `/api/` — this only reads public `/item/*` pages |
-| **Failure behaviour** | A failed page keeps its last known price and is flagged; it never blanks the board. If several pages fail in a row, the source challenges us (403/429), half the pages fail, or buyouts stop parsing, the run exits non-zero and keeps the last good snapshot |
-| **History** | Each run appends to `data/history.jsonl` (fishing + alchemy + cooking + engineering + leatherworking buyouts), so you own a price time-series the source doesn't publish |
+| **Market** | **PvP Alliance US** — AHledger market `forever.pvp.alliance.us` (`marketLabel: PvP Alliance US`) and AltBank `us-pvp-alliance`. Every AHledger/AltBank response is checked for that market; the ForeverEcon slow pass also sends `fe_market=us-pvp-alliance` and verifies `Prices for PvP Alliance US` on each page. |
+| **Primary source** | Direct AHledger public API: `https://api.ahledger.com/v1/crafting/forever.pvp.alliance.us?all=1&limit=3000` — exact copper `resultPrice`, bulk reagent `price`, `resultListed`, `resultSalesPerDay`, plus the scan timestamp (`pricesAsOf`). |
+| **Secondary sources** | AltBank `https://altbank-ah.com/data/m/us-pvp-alliance/current.json` for listing depth and 7-day trend; ForeverEcon public item pages (at most hourly, only ~295 non-recipe-result items) for sold/day on raw materials/fish and the few items AHledger does not carry. |
+| **Refresh cadence** | Fast API path every 10 minutes by local timer, with a GitHub Actions fallback every 15 minutes; ForeverEcon slow pass at most once an hour. The browser also overlays fresh AHledger data on load and every 5 minutes. |
+| **True real-time?** | Not tick-by-tick: AHledger updates on player scans (cached upstream for 5 minutes). The baked snapshot renders instantly; the silent browser fetch replaces prices/costs/listings as soon as AHledger has newer scan data, and silently falls back if the API is unreachable. |
+| **GitHub gotcha** | Scheduled workflows pause after ~60 days with no commits. The timer commits a fresh snapshot when AHledger has new data, which keeps it awake. |
+| **Politeness** | Fast runs make 2 JSON requests total (AHledger + AltBank). The hourly slow pass reads at most ~295 ForeverEcon item pages, one persistent HTTPS connection, ≥0.55 s between request starts, descriptive User-Agent, gzip, two attempts per page, and 8 s hard wall-clock limit per request. AHledger/AltBank calls have 3 attempts with 25–45 s hard limits. |
+| **Failure behaviour** | AHledger/AltBank failure aborts before writing and keeps the last good snapshot. A failed slow page or missing price keeps the previous value; price coverage is checked against 50% of each tab before anything is overwritten. A stuck page hits the hard deadline instead of hanging the refresh for an hour. |
+| **History** | Each new snapshot appends to `data/history.jsonl` (fishing + alchemy + cooking + engineering + leatherworking buyouts), so you own a price time-series the source doesn't publish. |
+| **Accuracy detail** | `buyout` / `price` is the market price (lowest listing with 10+ listings, median of units below that, per AHledger). `buy` is AHledger's bulk reagent buy price (average of the cheapest 20 units, or cheapest quarter under 80 listings). Mats cost uses `buy`; crafted output and selling mats use `buyout`. |
 
 ### It looks after itself
 
-Nobody has to press a button. Two independent refresh paths run every 30 minutes, and each one
-checks its own work:
+Nobody has to press a button. Two independent refresh paths check their own work:
 
 | Layer | What it does | If it fails |
 |---|---|---|
-| **GitHub Actions** (`:07` and `:37` UTC, every hour) | Scrapes only if the snapshot is over ~14 min old, otherwise just re-deploys. Deploy has an automatic retry. | The other scheduled attempt and the local timer cover a dropped run; the retry covers a failed Pages deploy |
-| **This machine** (`:22` and `:52` local, every hour) | `scripts/local_refresh.sh`: scrape (unless a snapshot was made in the last ~14 min) → build → commit → push → watch the Actions run → confirm the live page serves the new snapshot | Retries the scrape twice, then re-triggers the deploy with one empty commit (rate-limited to once per 45 min) |
+| **GitHub Actions** (`:07,:22,:37,:52` UTC, every 15 min) | Refreshes only if the snapshot was fetched over ~8 min ago; otherwise just re-deploys. Deploy has an automatic retry. | The local timer covers a dropped/delayed run; the retry covers a failed Pages deploy |
+| **This machine** (`:00,:10,:20,:30,:40,:50` local, every 10 min) | `scripts/local_refresh.sh`: refresh (skip if fetched under ~6 min ago) → build → commit if changed → push → watch the Actions run → confirm the live page serves the new snapshot | Retries the refresh twice, then re-triggers the deploy with one empty commit (rate-limited to once per 45 min) |
 
-The two are deliberately offset so the source is only scraped once per half-hour window, by
-whichever side gets there first (each side skips the scrape if the snapshot is under ~14 min old).
-The guard is lower than 22 minutes because the full ~1,239-page scan takes about 11–12
-minutes; 14 minutes keeps the next scheduled slot eligible so snapshots still land every 30
-minutes while the other path's mid-window check still skips. The machine's timer pushes over the existing SSH key
+The two are deliberately offset and guard on `refreshed` (fetch time), while the displayed stamp
+uses AHledger's `pricesAsOf` (actual scan time). The fast path finishes in a couple of seconds;
+the hourly slow pass takes ~2–3 minutes. The machine's timer pushes over the existing SSH key
 and reads the public Actions API, so **no GitHub token is involved or stored anywhere**. It also
 refuses to run if the working tree is dirty or has unpushed commits — it will never overwrite
 your edits.
@@ -336,17 +345,22 @@ Turning it off does not break the board — GitHub's schedule keeps refreshing o
 - **Prices and volumes are pooled across every realm in the US PvP Alliance market**, not specific
   to your realm — AHledger's market data carries no realm. Your live auction house can differ from
   the pooled lowest buyout, especially on thin items where a single player scan moves the quote.
-  Volumes are ForeverEcon's estimates, not your sales.
+  Volumes are AHledger's estimates (or ForeverEcon's for raw materials), not your sales.
 - **No gold-per-hour anywhere.** ForeverEcon explicitly refuses to publish expected value per
   cast because drop rates don't exist publicly, and this board follows that rule. Cooldown crafts
   are deliberately not multiplied by daily cooldown counts.
 - **Medians are padded.** The board prices to the *lowest buyout*, which is what actually sells.
-- **Prices are a snapshot** taken from ForeverEcon's rounded display values, refreshed server-side
-  every 30 minutes — not a live auction-house feed. The source's own coverage is partial and can
-  lag between player scans.
+- **Prices are a snapshot** of AHledger's auction scans in copper precision, refreshed server-side
+  every ~10 minutes and quietly overlaid in the browser every 5 minutes — not a tick-by-tick
+  auction-house feed. The source's own coverage is partial and can lag between player scans.
+- **Mats cost** uses AHledger's bulk reagent buy price (average of the cheapest 20 units, or the
+  cheapest quarter when fewer than 80 are listed), not just the single cheapest listing; output
+  and "sell mats" values use the item market price.
 
 ## Attribution
 
-Prices belong to [ForeverEcon](https://foreverecon.com) and AHledger. This is an unofficial
-guild tool, not affiliated with or endorsed by Blizzard Entertainment. If the author of
-ForeverEcon asks you to stop reading the pages, stop — and ask them for a feed instead.
+Prices belong to [AHledger](https://ahledger.com), with cross-checks and raw-material sales
+estimates via [ForeverEcon](https://foreverecon.com) and listing/trend data from
+[AltBank](https://altbank-ah.com). This is an unofficial guild tool, not affiliated with or
+endorsed by Blizzard Entertainment. If any source's author asks you to stop reading it, stop —
+and ask for a feed instead.

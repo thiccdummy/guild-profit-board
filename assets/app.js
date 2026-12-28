@@ -101,6 +101,10 @@
     var n = parseInt(v, 10);
     return isFinite(n) && n > 0 ? n : 0;
   };
+  var buyPrice = function (it) {
+    if (!it) return null;
+    return isNum(it.buy) ? it.buy : (isNum(it.buyout) ? it.buyout : null);
+  };
 
   /* copper -> 1.4g / 9.2s / 76c */
   function money(c) {
@@ -314,7 +318,8 @@
       inputs.forEach(function (pair) {
         if (pair[2]) return;                      // the fish itself is free in "catch" mode
         var it = items[pair[0]];
-        if (it && isNum(it.buyout)) boughtCost += it.buyout * (pair[1] || 1);
+        var bp = buyPrice(it);
+        if (isNum(bp)) boughtCost += bp * (pair[1] || 1);
       });
 
       var hasOut = isNum(out.buyout);
@@ -344,7 +349,7 @@
       var plan = "";
 
       if (best) {
-        var fishCost = S.mode === "buy" && isNum(primary.buyout) ? primary.buyout : 0;
+        var fishCost = S.mode === "buy" && isNum(buyPrice(primary)) ? buyPrice(primary) : 0;
         net = best.v - fishCost;
         sold = best.cook ? out.sold : primary.sold;
         if (best.where === "AH") {
@@ -503,14 +508,17 @@
       });
 
       var allMatsBuy = mats.length > 0 && mats.every(function (m) {
+        return m.it && isNum(buyPrice(m.it));
+      });
+      var allMatsSell = mats.length > 0 && mats.every(function (m) {
         return m.it && isNum(m.it.buyout);
       });
       var allMatsVendor = mats.length > 0 && mats.every(function (m) {
         return m.it && isNum(m.it.vendor);
       });
 
-      var cost = allMatsBuy ? mats.reduce(function (s, m) { return s + m.it.buyout * m.qty; }, 0) : null;
-      var matsAH = allMatsBuy ? cost * mul : null;
+      var cost = allMatsBuy ? mats.reduce(function (s, m) { return s + buyPrice(m.it) * m.qty; }, 0) : null;
+      var matsAH = allMatsSell ? mats.reduce(function (s, m) { return s + m.it.buyout * m.qty; }, 0) * mul : null;
       var matsVendor = allMatsVendor
         ? mats.reduce(function (s, m) { return s + m.it.vendor * m.qty; }, 0) : null;
 
@@ -568,8 +576,9 @@
 
       var v = alchVerdict(net, sold, pool, gap);
       var src = mats.map(function (m) {
-        return m.qty + "\u00d7 " + m.name + " @ " + money(m.it && m.it.buyout) + " = " +
-          money(m.it && m.it.buyout ? m.it.buyout * m.qty : null);
+        var bp = buyPrice(m.it);
+        return m.qty + "\u00d7 " + m.name + " @ " + money(bp) + " = " +
+          money(isNum(bp) ? bp * m.qty : null);
       }).join("\n");
 
       plays.push({
@@ -1110,14 +1119,17 @@
       });
 
       var allMatsBuy = mats.length > 0 && mats.every(function (m) {
+        return m.it && isNum(buyPrice(m.it));
+      });
+      var allMatsSell = mats.length > 0 && mats.every(function (m) {
         return m.it && isNum(m.it.buyout);
       });
       var allMatsVendor = mats.length > 0 && mats.every(function (m) {
         return m.it && isNum(m.it.vendor);
       });
 
-      var cost = allMatsBuy ? mats.reduce(function (s, m) { return s + m.it.buyout * m.qty; }, 0) : null;
-      var matsAH = allMatsBuy ? cost * mul : null;
+      var cost = allMatsBuy ? mats.reduce(function (s, m) { return s + buyPrice(m.it) * m.qty; }, 0) : null;
+      var matsAH = allMatsSell ? mats.reduce(function (s, m) { return s + m.it.buyout * m.qty; }, 0) * mul : null;
       var matsVendor = allMatsVendor
         ? mats.reduce(function (s, m) { return s + m.it.vendor * m.qty; }, 0) : null;
 
@@ -1175,8 +1187,9 @@
 
       var v = cookVerdict(net, sold, pool, gap);
       var src = mats.map(function (m) {
-        return m.qty + "\u00d7 " + m.name + " @ " + money(m.it && m.it.buyout) + " = " +
-          money(m.it && m.it.buyout ? m.it.buyout * m.qty : null);
+        var bp = buyPrice(m.it);
+        return m.qty + "\u00d7 " + m.name + " @ " + money(bp) + " = " +
+          money(isNum(bp) ? bp * m.qty : null);
       }).join("\n");
 
       plays.push({
@@ -1470,14 +1483,17 @@
       });
 
       var allMatsBuy = mats.length > 0 && mats.every(function (m) {
+        return m.it && isNum(buyPrice(m.it));
+      });
+      var allMatsSell = mats.length > 0 && mats.every(function (m) {
         return m.it && isNum(m.it.buyout);
       });
       var allMatsVendor = mats.length > 0 && mats.every(function (m) {
         return m.it && isNum(m.it.vendor);
       });
 
-      var cost = allMatsBuy ? mats.reduce(function (s, m) { return s + m.it.buyout * m.qty; }, 0) : null;
-      var matsAH = allMatsBuy ? cost * mul : null;
+      var cost = allMatsBuy ? mats.reduce(function (s, m) { return s + buyPrice(m.it) * m.qty; }, 0) : null;
+      var matsAH = allMatsSell ? mats.reduce(function (s, m) { return s + m.it.buyout * m.qty; }, 0) * mul : null;
       var matsVendor = allMatsVendor
         ? mats.reduce(function (s, m) { return s + m.it.vendor * m.qty; }, 0) : null;
 
@@ -1535,8 +1551,9 @@
 
       var v = engVerdict(net, sold, pool, gap);
       var src = mats.map(function (m) {
-        return m.qty + "\u00d7 " + m.name + " @ " + money(m.it && m.it.buyout) + " = " +
-          money(m.it && m.it.buyout ? m.it.buyout * m.qty : null);
+        var bp = buyPrice(m.it);
+        return m.qty + "\u00d7 " + m.name + " @ " + money(bp) + " = " +
+          money(isNum(bp) ? bp * m.qty : null);
       }).join("\n");
 
       plays.push({
@@ -1835,14 +1852,17 @@
       });
 
       var allMatsBuy = mats.length > 0 && mats.every(function (m) {
+        return m.it && isNum(buyPrice(m.it));
+      });
+      var allMatsSell = mats.length > 0 && mats.every(function (m) {
         return m.it && isNum(m.it.buyout);
       });
       var allMatsVendor = mats.length > 0 && mats.every(function (m) {
         return m.it && isNum(m.it.vendor);
       });
 
-      var cost = allMatsBuy ? mats.reduce(function (s, m) { return s + m.it.buyout * m.qty; }, 0) : null;
-      var matsAH = allMatsBuy ? cost * mul : null;
+      var cost = allMatsBuy ? mats.reduce(function (s, m) { return s + buyPrice(m.it) * m.qty; }, 0) : null;
+      var matsAH = allMatsSell ? mats.reduce(function (s, m) { return s + m.it.buyout * m.qty; }, 0) * mul : null;
       var matsVendor = allMatsVendor
         ? mats.reduce(function (s, m) { return s + m.it.vendor * m.qty; }, 0) : null;
 
@@ -1900,8 +1920,9 @@
 
       var v = lwVerdict(net, sold, pool, gap);
       var src = mats.map(function (m) {
-        return m.qty + "\u00d7 " + m.name + " @ " + money(m.it && m.it.buyout) + " = " +
-          money(m.it && m.it.buyout ? m.it.buyout * m.qty : null);
+        var bp = buyPrice(m.it);
+        return m.qty + "\u00d7 " + m.name + " @ " + money(bp) + " = " +
+          money(isNum(bp) ? bp * m.qty : null);
       }).join("\n");
 
       plays.push({
@@ -2265,6 +2286,152 @@
     }
   }
 
+  /* ---------- silent live overlay from AHledger's public API ----------
+     The baked snapshot renders immediately; this quietly refreshes prices,
+     bulk reagent buy prices, listings and sales/day from the upstream source
+     on load and every five minutes. Failures are ignored and the snapshot
+     stays on screen. */
+  var LIVE_URL = "https://api.ahledger.com/v1/crafting/forever.pvp.alliance.us?all=1&limit=3000";
+  var LIVE_EVERY = 5 * 60 * 1000;
+  var liveIndex = null, liveBusy = false, liveLast = 0;
+
+  function liveName(name) {
+    var k = String(name || "").replace(/\s+/g, " ").trim().toLowerCase();
+    return k === "winter squid" ? "raw winter squid" : k;
+  }
+
+  function buildLiveIndex() {
+    var idx = Object.create(null);
+    function add(map) {
+      Object.keys(map || {}).forEach(function (k) {
+        var it = map[k];
+        if (!it || !it.name) return;
+        var nk = liveName(it.name);
+        (idx[nk] || (idx[nk] = [])).push(it);
+      });
+    }
+    add(items); add(alchItems); add(cookItems); add(engItems); add(lwItems);
+    return idx;
+  }
+
+  function liveStamp(iso) {
+    var dt = new Date(iso);
+    if (!isFinite(dt.getTime())) return null;
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var p2 = function (n) { return (n < 10 ? "0" : "") + n; };
+    return months[dt.getUTCMonth()] + " " + p2(dt.getUTCDate()) + ", " + dt.getUTCFullYear() +
+      " " + p2(dt.getUTCHours()) + ":" + p2(dt.getUTCMinutes()) + " UTC";
+  }
+
+  function updateBuildInfo() {
+    var bi = $("#buildInfo");
+    if (!bi) return;
+    bi.textContent = "Board generated " + (D.generated_display || "\u2014") +
+      " \u00b7 " + Object.keys(items).length + " catches \u00b7 " +
+      Object.keys(alchItems).length + " alchemy + " + Object.keys(cookItems).length + " cooking + " +
+      Object.keys(engItems).length + " engineering + " +
+      Object.keys(lwItems).length + " leatherworking items \u00b7 " +
+      alchRecipes.length + " alchemy + " + cookRecipes.length + " cooking + " +
+      engRecipes.length + " engineering + " + lwRecipes.length + " leatherworking recipes \u00b7 " +
+      (D.failures || 0) + " fetch failures";
+  }
+
+  function applyLiveFeed(feed) {
+    if (!feed || !Array.isArray(feed.recipes) || feed.recipes.length < 1500) return false;
+    if (feed.market !== "forever.pvp.alliance.us" ||
+        feed.marketLabel !== (D.market || "PvP Alliance US")) return false;
+    if (!liveIndex) liveIndex = buildLiveIndex();
+
+    var changed = false;
+    var isResult = Object.create(null);
+    feed.recipes.forEach(function (r) {
+      var res = r && r.result;
+      var price = r && r.resultPrice;
+      if (!res || !res.name || !(price > 0)) return;
+      var nk = liveName(res.name);
+      isResult[nk] = true;
+      var rows = liveIndex[nk];
+      if (!rows) return;
+      var p = Math.round(price);
+      rows.forEach(function (it) {
+        if (it.buyout !== p || it.price !== p) changed = true;
+        it.buyout = p; it.price = p; it.buy = p;
+        if (isNum(r.resultListed) && it.listed !== r.resultListed) {
+          it.listed = r.resultListed; changed = true;
+        }
+        if (isNum(r.resultSalesPerDay)) {
+          var s = Math.round(r.resultSalesPerDay);
+          if (it.sold !== s) { it.sold = s; changed = true; }
+        }
+      });
+    });
+    feed.recipes.forEach(function (r) {
+      (r && r.reagents || []).forEach(function (g) {
+        if (!g || !g.name || !(g.price > 0)) return;
+        var nk = liveName(g.name);
+        var rows = liveIndex[nk];
+        if (!rows) return;
+        var gp = Math.round(g.price);
+        rows.forEach(function (it) {
+          if (it.buy !== gp) { it.buy = gp; changed = true; }
+          if (!isResult[nk] && (it.buyout !== gp || it.price !== gp)) {
+            it.buyout = gp; it.price = gp; changed = true;
+          }
+        });
+      });
+    });
+
+    var stamp = liveStamp(feed.pricesAsOf || feed.generatedAt);
+    var scanIso = null;
+    if (feed.pricesAsOf) {
+      var dt = new Date(feed.pricesAsOf);
+      if (isFinite(dt.getTime())) scanIso = dt.toISOString();
+    }
+    if (scanIso && D.generated !== scanIso) { D.generated = scanIso; changed = true; }
+    if (stamp && D.generated_display !== stamp) { D.generated_display = stamp; changed = true; }
+    if (!changed) return false;
+
+    ALL = buildPlays();
+    ALCH = buildAlchPlays();
+    COOK = buildCookPlays();
+    ENG = buildEngPlays();
+    LEATHER = buildLeatherPlays();
+    renderFishingDynamic();
+    renderAlchDynamic();
+    renderCookDynamic();
+    renderEngDynamic();
+    renderLeatherDynamic();
+    renderPantry();
+    renderCookPantry();
+    renderEngPantry();
+    renderLeatherPantry();
+    renderHead();
+    updateBuildInfo();
+    return true;
+  }
+
+  function liveTick() {
+    if (liveBusy || document.visibilityState === "hidden") return;
+    if (Date.now() - liveLast < 60 * 1000) return;
+    liveBusy = true;
+    liveLast = Date.now();
+    fetch(LIVE_URL, { headers: { "Accept": "application/json" } })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (feed) { applyLiveFeed(feed); })
+      .catch(function () { /* offline or blocked: keep the baked snapshot */ })
+      .then(function () { liveBusy = false; });
+  }
+
+  function startLive() {
+    if (typeof window.fetch !== "function") return;
+    setTimeout(liveTick, 250);
+    setInterval(liveTick, LIVE_EVERY);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") liveTick();
+    });
+  }
+
   function init() {
     renderHead();
 
@@ -2388,14 +2555,8 @@
 
     setTab(tabFromHash(), false);
 
-    $("#buildInfo").textContent = "Board generated " + (D.generated_display || "\u2014") +
-      " \u00b7 " + Object.keys(items).length + " catches \u00b7 " +
-      Object.keys(alchItems).length + " alchemy + " + Object.keys(cookItems).length + " cooking + " +
-      Object.keys(engItems).length + " engineering + " +
-      Object.keys(lwItems).length + " leatherworking items \u00b7 " +
-      alchRecipes.length + " alchemy + " + cookRecipes.length + " cooking + " +
-      engRecipes.length + " engineering + " + lwRecipes.length + " leatherworking recipes \u00b7 " +
-      (D.failures || 0) + " fetch failures";
+    updateBuildInfo();
+    startLive();
   }
 
   if (document.readyState === "loading") {
