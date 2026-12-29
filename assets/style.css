@@ -542,16 +542,20 @@ footer p { margin: 4px 0; }
   animation: morale-idle 2.8s ease-in-out infinite;
   will-change: transform;
 }
-.morale-actor .morale-dance { display: none; }
-.morale-actor.dancing .morale-idle { display: none; }
+.morale-actor .morale-dance,
+.morale-actor .morale-wave { display: none; }
+.morale-actor.dancing .morale-idle,
+.morale-actor.waving .morale-idle { display: none; }
 .morale-actor.dancing .morale-dance { display: block; }
+.morale-actor.waving .morale-wave { display: block; }
 .morale-actor:hover { transform: translateY(-2px) scale(1.035); }
 .morale-actor:hover img,
 .morale-actor:focus-visible img {
   filter: drop-shadow(0 14px 20px rgba(0, 0, 0, .55)) drop-shadow(0 0 20px rgba(255, 181, 46, .34));
 }
 .morale-actor:focus-visible { outline: 2px solid rgba(255, 138, 31, .7); outline-offset: 4px; border-radius: 14px; }
-.morale-avatar.dancing::before { animation: morale-aura .55s ease-in-out 3; }
+.morale-avatar.dancing::before,
+.morale-avatar.waving::before { animation: morale-aura .55s ease-in-out 3; }
 .morale-bubble {
   position: absolute;
   right: 0;

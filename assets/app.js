@@ -2877,7 +2877,10 @@
   /* ---------- morale avatar: in-game Night Elf in Black Mageweave Regalia ---------- */
   var MORALE_IMG_SRC = "assets/morale-nightelf.png";
   var MORALE_DANCE_SRC = "assets/morale-nightelf-dance.webp";
+  var MORALE_WAVE_SRC = "assets/morale-nightelf-wave.webp";
   var MORALE_DANCE_MS = 4800;
+  var MORALE_WAVE_MS = 2000;
+  var MORALE_WAVE_EVERY = 20000;
   function installMoraleAvatar() {
     if (document.getElementById("moraleAvatar")) return;
     var wrap = document.createElement("div");
@@ -2888,49 +2891,83 @@
         'Enjoy this morale boost, man-hench' +
       '</div>' +
       '<div class="morale-actor" id="moraleActor" role="button" tabindex="0" ' +
-        'aria-label="Night Elf in Black Mageweave Regalia, dancing. Click for a morale boost." ' +
+        'aria-label="Night Elf in Black Mageweave Regalia, waving and dancing. Click for a morale boost." ' +
         'title="Black Mageweave Night Elf \u2014 click for a morale boost">' +
         '<img id="moraleImg" class="morale-idle" src="' + MORALE_IMG_SRC + '" alt="" draggable="false">' +
         '<img id="moraleDanceImg" class="morale-dance" alt="" draggable="false" aria-hidden="true">' +
+        '<img id="moraleWaveImg" class="morale-wave" alt="" draggable="false" aria-hidden="true">' +
       '</div>';
     document.body.appendChild(wrap);
 
     var actor = document.getElementById("moraleActor");
     var bubble = document.getElementById("moraleBubble");
     var danceImg = document.getElementById("moraleDanceImg");
+    var waveImg = document.getElementById("moraleWaveImg");
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var bubbleTimer = null, danceTimer = null, danceRaf = 0;
+    var bubbleTimer = null, clipTimer = null, clipRaf = 0, waveTimer = null;
     if (reduce) actor.classList.add("reduced");
 
-    // Warm the dance clip so the first click starts instantly.
-    var warm = new Image();
-    warm.src = MORALE_DANCE_SRC;
+    // Warm both clips after load so the first wave/click starts instantly.
+    function warmClips() {
+      [MORALE_DANCE_SRC, MORALE_WAVE_SRC].forEach(function (src) {
+        var im = new Image();
+        im.src = src;
+      });
+    }
+    if (window.requestIdleCallback) requestIdleCallback(warmClips, { timeout: 4000 });
+    else setTimeout(warmClips, 1500);
 
-    function stopDance() {
-      if (danceTimer) { clearTimeout(danceTimer); danceTimer = null; }
-      if (danceRaf) { cancelAnimationFrame(danceRaf); danceRaf = 0; }
-      actor.classList.remove("dancing");
-      wrap.classList.remove("dancing");
+    function stopClip() {
+      if (clipTimer) { clearTimeout(clipTimer); clipTimer = null; }
+      if (clipRaf) { cancelAnimationFrame(clipRaf); clipRaf = 0; }
+      actor.classList.remove("dancing", "waving");
+      wrap.classList.remove("dancing", "waving");
       danceImg.removeAttribute("src");
+      waveImg.removeAttribute("src");
     }
 
-    function startDance() {
-      stopDance();
-      // Re-attach the clip on the next frame so it always restarts at frame 0.
-      danceRaf = requestAnimationFrame(function () {
-        danceRaf = 0;
-        danceImg.src = MORALE_DANCE_SRC;
-        actor.classList.add("dancing");
-        wrap.classList.add("dancing");
-        danceTimer = setTimeout(stopDance, MORALE_DANCE_MS);
+    function startClip(kind, src, ms, onDone) {
+      stopClip();
+      var img = kind === "dancing" ? danceImg : waveImg;
+      // Re-attach on the next frame so the WebP animation always restarts at frame 0.
+      clipRaf = requestAnimationFrame(function () {
+        clipRaf = 0;
+        img.src = src;
+        actor.classList.add(kind);
+        wrap.classList.add(kind);
+        clipTimer = setTimeout(function () {
+          clipTimer = null;
+          stopClip();
+          if (onDone) onDone();
+        }, ms);
       });
+    }
+
+    function scheduleWave(ms) {
+      if (reduce) return;
+      if (waveTimer) clearTimeout(waveTimer);
+      waveTimer = setTimeout(function () {
+        waveTimer = null;
+        if (document.hidden || actor.classList.contains("dancing") || actor.classList.contains("waving")) {
+          scheduleWave(5000);
+          return;
+        }
+        startClip("waving", MORALE_WAVE_SRC, MORALE_WAVE_MS, function () {
+          scheduleWave(MORALE_WAVE_EVERY - MORALE_WAVE_MS);
+        });
+      }, ms);
     }
 
     function trigger() {
       bubble.classList.add("show");
       if (bubbleTimer) clearTimeout(bubbleTimer);
       bubbleTimer = setTimeout(function () { bubble.classList.remove("show"); }, 3600);
-      if (!reduce) startDance();
+      if (!reduce) {
+        if (waveTimer) { clearTimeout(waveTimer); waveTimer = null; }
+        startClip("dancing", MORALE_DANCE_SRC, MORALE_DANCE_MS, function () {
+          scheduleWave(MORALE_WAVE_EVERY);
+        });
+      }
     }
     actor.addEventListener("click", trigger);
     actor.addEventListener("keydown", function (e) {
@@ -2939,6 +2976,7 @@
         trigger();
       }
     });
+    scheduleWave(MORALE_WAVE_EVERY);
   }
 
   function init() {

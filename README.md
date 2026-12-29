@@ -148,9 +148,11 @@ visible list).
 
 The bottom-right morale avatar uses `assets/morale-nightelf.png`, a keyed/cropped render of the
 in-game Night Elf female in the Black Mageweave Regalia from the WarcraftMaps WoW Forever dressing
-room (Blizzard game-model art). Clicking her plays `assets/morale-nightelf-dance.webp`, a 40-frame
-animated clip of the real in-game Night Elf female dance captured from the WarcraftDB Forever
-dressing room. The single-file build inlines both as data URIs so they work offline.
+room (Blizzard game-model art). Clicking her plays `assets/morale-nightelf-dance.webp`, a 20 fps
+(96-frame, 4.8 s) animated clip of the real in-game Night Elf female dance captured from the
+WarcraftDB Forever dressing room; while idle she plays `assets/morale-nightelf-wave.webp`, a 20 fps
+(40-frame, 2 s) loop of the real EmoteWave every 20 seconds. The single-file build inlines all
+three as data URIs so they work offline.
 
 `scripts/refresh.py` covers every item in `CATALOG`, `ALCHEMY_ITEMS`, `COOKING_ITEMS`,
 `ENGINEERING_ITEMS`, `LEATHERWORKING_ITEMS`, `BLACKSMITHING_ITEMS`, `ENCHANTING_ITEMS` and

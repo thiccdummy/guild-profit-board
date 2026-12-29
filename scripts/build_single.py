@@ -59,7 +59,8 @@ def main() -> int:
         js = path.read_text(encoding="utf-8")
         if name == "app.js":
             for asset, mime in (("morale-nightelf.png", "image/png"),
-                                ("morale-nightelf-dance.webp", "image/webp")):
+                                ("morale-nightelf-dance.webp", "image/webp"),
+                                ("morale-nightelf-wave.webp", "image/webp")):
                 morale = ROOT / "assets" / asset
                 if morale.exists():
                     b64 = base64.b64encode(morale.read_bytes()).decode("ascii")
