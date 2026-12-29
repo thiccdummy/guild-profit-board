@@ -60,6 +60,9 @@ def main() -> int:
         if name == "app.js":
             for asset, mime in (("morale-nightelf.png", "image/png"),
                                 ("morale-nightelf-idle.webp", "image/webp"),
+                                ("morale-nightelf-stand2.webp", "image/webp"),
+                                ("morale-nightelf-stand3.webp", "image/webp"),
+                                ("morale-nightelf-stand4.webp", "image/webp"),
                                 ("morale-nightelf-dance.webp", "image/webp")):
                 morale = ROOT / "assets" / asset
                 if morale.exists():

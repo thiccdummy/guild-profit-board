@@ -2878,6 +2878,11 @@
   var MORALE_IMG_SRC = "assets/morale-nightelf.png";
   var MORALE_IDLE_SRC = "assets/morale-nightelf-idle.webp";
   var MORALE_DANCE_SRC = "assets/morale-nightelf-dance.webp";
+  var MORALE_FIDGETS = [
+    { src: "assets/morale-nightelf-stand2.webp", ms: 3000 },
+    { src: "assets/morale-nightelf-stand3.webp", ms: 1850 },
+    { src: "assets/morale-nightelf-stand4.webp", ms: 2550 }
+  ];
   var MORALE_DANCE_MS = 4800;
   function installMoraleAvatar() {
     if (document.getElementById("moraleAvatar")) return;
@@ -2892,43 +2897,97 @@
         'aria-label="Night Elf in Black Mageweave Regalia. Click for a morale boost." ' +
         'title="Black Mageweave Night Elf \u2014 click for a morale boost">' +
         '<img id="moraleImg" class="morale-still" src="' + MORALE_IMG_SRC + '" alt="" draggable="false">' +
-        '<img id="moraleIdleImg" class="morale-stand" alt="" draggable="false" aria-hidden="true">' +
+        '<img id="moraleIdleA" class="morale-idle" alt="" draggable="false" aria-hidden="true">' +
+        '<img id="moraleIdleB" class="morale-idle" alt="" draggable="false" aria-hidden="true">' +
         '<img id="moraleDanceImg" class="morale-dance" alt="" draggable="false" aria-hidden="true">' +
       '</div>';
     document.body.appendChild(wrap);
 
     var actor = document.getElementById("moraleActor");
     var bubble = document.getElementById("moraleBubble");
-    var idleImg = document.getElementById("moraleIdleImg");
+    var idleLayers = [
+      document.getElementById("moraleIdleA"),
+      document.getElementById("moraleIdleB")
+    ];
     var danceImg = document.getElementById("moraleDanceImg");
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var bubbleTimer = null, clipTimer = null, clipRaf = 0;
-    if (reduce) {
-      actor.classList.add("reduced");
-    } else {
-      // Play the real standing-idle loop; the static render is the poster until it loads.
-      idleImg.addEventListener("load", function () {
-        if (!actor.classList.contains("dancing")) actor.classList.add("ready");
+    var fidgetTimer = null, fidgetEndTimer = null, fadeCleanupTimer = null;
+    var activeLayer = 0, fidgetBag = [];
+
+    function clearFidgetTimers() {
+      if (fidgetTimer) { clearTimeout(fidgetTimer); fidgetTimer = null; }
+      if (fidgetEndTimer) { clearTimeout(fidgetEndTimer); fidgetEndTimer = null; }
+    }
+
+    function clearIdleLayers() {
+      if (fadeCleanupTimer) { clearTimeout(fadeCleanupTimer); fadeCleanupTimer = null; }
+      idleLayers.forEach(function (img) {
+        img.classList.remove("show");
+        img.removeAttribute("src");
       });
-      idleImg.src = MORALE_IDLE_SRC;
+      activeLayer = 0;
     }
 
-    // Warm the dance clip after load so the first click starts instantly.
-    function warmDance() {
-      var im = new Image();
-      im.src = MORALE_DANCE_SRC;
-    }
-    if (window.requestIdleCallback) requestIdleCallback(warmDance, { timeout: 4000 });
-    else setTimeout(warmDance, 1500);
-
-    function pauseIdle() {
-      idleImg.removeAttribute("src");
-    }
-
-    function resumeIdle() {
-      if (reduce) return;
-      idleImg.src = MORALE_IDLE_SRC;
+    // Cross-fade to another standing-idle clip (base Stand or a Stand 2/3/4 fidget).
+    function showIdleClip(src) {
+      if (reduce || actor.classList.contains("dancing")) return;
+      if (fadeCleanupTimer) { clearTimeout(fadeCleanupTimer); fadeCleanupTimer = null; }
+      var old = idleLayers[activeLayer];
+      var next = idleLayers[1 - activeLayer];
+      next.classList.remove("show");
+      next.removeAttribute("src");
+      void next.offsetWidth;
+      next.src = src;
+      activeLayer = 1 - activeLayer;
       actor.classList.add("ready");
+      next.classList.add("show");
+      old.classList.remove("show");
+      fadeCleanupTimer = setTimeout(function () {
+        fadeCleanupTimer = null;
+        if (old !== idleLayers[activeLayer]) old.removeAttribute("src");
+      }, 300);
+    }
+
+    function pickFidget() {
+      if (!fidgetBag.length) {
+        fidgetBag = MORALE_FIDGETS.map(function (f, i) { return i; });
+        for (var i = fidgetBag.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = fidgetBag[i]; fidgetBag[i] = fidgetBag[j]; fidgetBag[j] = t;
+        }
+      }
+      return MORALE_FIDGETS[fidgetBag.pop()];
+    }
+
+    function scheduleFidget(delay) {
+      if (reduce) return;
+      if (fidgetTimer) clearTimeout(fidgetTimer);
+      fidgetTimer = setTimeout(function () {
+        fidgetTimer = null;
+        if (document.hidden || actor.classList.contains("dancing")) {
+          scheduleFidget(3500);
+          return;
+        }
+        var f = pickFidget();
+        showIdleClip(f.src);
+        fidgetEndTimer = setTimeout(function () {
+          fidgetEndTimer = null;
+          if (actor.classList.contains("dancing")) return;
+          showIdleClip(MORALE_IDLE_SRC);
+          scheduleFidget(5000 + Math.floor(Math.random() * 3500));
+        }, f.ms);
+      }, delay);
+    }
+
+    // Preload the standing loop, fidgets, and dance clip once the page is idle.
+    function warmClips() {
+      var sources = [MORALE_IDLE_SRC, MORALE_DANCE_SRC];
+      MORALE_FIDGETS.forEach(function (f) { sources.push(f.src); });
+      sources.forEach(function (src) {
+        var im = new Image();
+        im.src = src;
+      });
     }
 
     function stopDance() {
@@ -2937,22 +2996,24 @@
       actor.classList.remove("dancing");
       wrap.classList.remove("dancing");
       danceImg.removeAttribute("src");
-      resumeIdle();
+      showIdleClip(MORALE_IDLE_SRC);
+      scheduleFidget(6500 + Math.floor(Math.random() * 3000));
     }
 
     function startDance() {
       if (clipTimer) { clearTimeout(clipTimer); clipTimer = null; }
       if (clipRaf) { cancelAnimationFrame(clipRaf); clipRaf = 0; }
-      actor.classList.remove("dancing", "ready");
+      clearFidgetTimers();
+      clearIdleLayers();
+      actor.classList.remove("dancing");
       wrap.classList.remove("dancing");
-      pauseIdle();
       danceImg.removeAttribute("src");
+      actor.classList.add("dancing");
+      wrap.classList.add("dancing");
       // Re-attach on the next frame so the WebP animation always restarts at frame 0.
       clipRaf = requestAnimationFrame(function () {
         clipRaf = 0;
         danceImg.src = MORALE_DANCE_SRC;
-        actor.classList.add("dancing");
-        wrap.classList.add("dancing");
         clipTimer = setTimeout(stopDance, MORALE_DANCE_MS);
       });
     }
@@ -2970,6 +3031,21 @@
         trigger();
       }
     });
+
+    if (reduce) {
+      actor.classList.add("reduced");
+    } else {
+      // Show the poster until the real standing-idle loop is ready, then start fidgets.
+      var preload = new Image();
+      preload.onload = function () {
+        if (actor.classList.contains("dancing")) return;
+        showIdleClip(MORALE_IDLE_SRC);
+        scheduleFidget(4500 + Math.floor(Math.random() * 1500));
+      };
+      preload.src = MORALE_IDLE_SRC;
+      if (window.requestIdleCallback) requestIdleCallback(warmClips, { timeout: 3500 });
+      else setTimeout(warmClips, 1200);
+    }
   }
 
   function init() {
