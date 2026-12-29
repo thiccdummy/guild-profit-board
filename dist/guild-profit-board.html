@@ -4520,7 +4520,7 @@ window.FOREVER_DATA = {"generated":"2026-12-29T04:47:33+00:00","generated_displa
     });
   }
 
-  /* ---------- morale avatar: low-poly dancing Night Elf in Barbaric Cloth ---------- */
+  /* ---------- morale avatar: high-detail dancing Night Elf in Black Mageweave Regalia ---------- */
   function installMoraleAvatar() {
     if (document.getElementById("moraleAvatar")) return;
     var wrap = document.createElement("div");
@@ -4530,9 +4530,9 @@ window.FOREVER_DATA = {"generated":"2026-12-29T04:47:33+00:00","generated_displa
       '<div class="morale-bubble" id="moraleBubble" role="status" aria-live="polite">' +
         'Enjoy this morale boost, man-hench' +
       '</div>' +
-      '<canvas id="moraleCanvas" width="360" height="440" role="button" tabindex="0" ' +
-        'aria-label="Night Elf in the full Barbaric Cloth set, dancing. Click for a morale boost." ' +
-        'title="Barbaric Cloth Night Elf — click for a morale boost"></canvas>';
+      '<canvas id="moraleCanvas" width="720" height="880" role="button" tabindex="0" ' +
+        'aria-label="Night Elf in Black Mageweave Regalia, dancing. Click for a morale boost." ' +
+        'title="Black Mageweave Night Elf — click for a morale boost"></canvas>';
     document.body.appendChild(wrap);
 
     var canvas = document.getElementById("moraleCanvas");
@@ -4544,7 +4544,7 @@ window.FOREVER_DATA = {"generated":"2026-12-29T04:47:33+00:00","generated_displa
     } catch (e) { gl = null; }
     if (!gl) { wrap.classList.add("no-webgl"); return; }
 
-    /* tiny matrix helpers (column-major) */
+    /* matrix helpers (column-major) */
     function ident() { var o = new Float32Array(16); o[0] = o[5] = o[10] = o[15] = 1; return o; }
     function mul(a, b) {
       var o = new Float32Array(16);
@@ -4585,31 +4585,41 @@ window.FOREVER_DATA = {"generated":"2026-12-29T04:47:33+00:00","generated_displa
       return o;
     }
 
-    var proj = perspective(0.63, canvas.width / canvas.height, 0.1, 30);
-    var view = lookAt([0, 1.27, 4.8], [0, 1.10, 0], [0, 1, 0]);
+    var camPos = [0, 1.25, 3.82];
+    var proj = perspective(0.62, canvas.width / canvas.height, 0.1, 30);
+    var view = lookAt(camPos, [0, 1.16, 0], [0, 1, 0]);
 
     var vs = [
       "attribute vec3 aPos;",
       "attribute vec3 aNormal;",
       "uniform mat4 uProj; uniform mat4 uView; uniform mat4 uModel;",
-      "varying vec3 vN;",
+      "varying vec3 vN; varying vec3 vW;",
       "void main() {",
       "  vec4 wp = uModel * vec4(aPos, 1.0);",
+      "  vW = wp.xyz;",
       "  vN = (uModel * vec4(aNormal, 0.0)).xyz;",
       "  gl_Position = uProj * uView * wp;",
       "}"
     ].join("\n");
     var fs = [
-      "precision mediump float;",
-      "varying vec3 vN; uniform vec3 uColor; uniform float uGlow; uniform float uUnlit;",
+      "precision highp float;",
+      "varying vec3 vN; varying vec3 vW;",
+      "uniform vec3 uColor; uniform float uGlow; uniform float uUnlit; uniform float uSpec; uniform vec3 uCam;",
       "void main() {",
       "  vec3 n = normalize(vN);",
-      "  vec3 l = normalize(vec3(0.38, 0.78, 0.62));",
-      "  float d = max(dot(n, l), 0.0);",
-      "  float rim = pow(1.0 - max(n.z, 0.0), 2.0);",
-      "  vec3 c = uColor * (0.43 + 0.68 * d);",
-      "  c += vec3(0.46, 0.35, 0.76) * rim * 0.25;",
-      "  c += vec3(1.0, 0.65, 0.22) * rim * uGlow;",
+      "  vec3 v = normalize(uCam - vW);",
+      "  vec3 l1 = normalize(vec3(0.42, 0.75, 0.62));",
+      "  vec3 l2 = normalize(vec3(-0.58, 0.22, 0.35));",
+      "  float d1 = max(dot(n, l1), 0.0);",
+      "  float d2 = max(dot(n, l2), 0.0) * 0.26;",
+      "  float amb = 0.34 + 0.16 * n.y;",
+      "  vec3 h = normalize(l1 + v);",
+      "  float spec = pow(max(dot(n, h), 0.0), mix(10.0, 56.0, uSpec)) * uSpec;",
+      "  float fres = pow(1.0 - max(dot(n, v), 0.0), 3.0);",
+      "  vec3 c = uColor * (amb + d1 * 0.74 + d2);",
+      "  c += vec3(1.0, 0.94, 0.90) * spec * 0.42;",
+      "  c += vec3(0.48, 0.38, 0.80) * fres * 0.24;",
+      "  c += vec3(1.0, 0.58, 0.22) * fres * uGlow;",
       "  c = mix(c, uColor, uUnlit);",
       "  gl_FragColor = vec4(c, 1.0);",
       "}"
@@ -4639,8 +4649,11 @@ window.FOREVER_DATA = {"generated":"2026-12-29T04:47:33+00:00","generated_displa
     var uColor = gl.getUniformLocation(prog, "uColor");
     var uGlow = gl.getUniformLocation(prog, "uGlow");
     var uUnlit = gl.getUniformLocation(prog, "uUnlit");
+    var uSpec = gl.getUniformLocation(prog, "uSpec");
+    var uCam = gl.getUniformLocation(prog, "uCam");
     gl.uniformMatrix4fv(uProj, false, proj);
     gl.uniformMatrix4fv(uView, false, view);
+    gl.uniform3fv(uCam, camPos);
     gl.enable(gl.DEPTH_TEST);
     gl.disable(gl.CULL_FACE);
     gl.clearColor(0, 0, 0, 0);
@@ -4732,11 +4745,13 @@ window.FOREVER_DATA = {"generated":"2026-12-29T04:47:33+00:00","generated_displa
     }
 
     var M = {
-      cyl: lathe([[1, -0.5], [1, 0.5]], 10, true, true),
-      frustum: lathe([[0.78, -0.5], [1, 0.5]], 10, true, true),
-      cone: lathe([[1, -0.5], [0.001, 0.5]], 8, true, false),
-      skirt: lathe([[1, -0.5], [0.6, 0.5]], 12, false, true),
-      ell: ellipsoid(1, 1, 1, 12, 8),
+      cyl: lathe([[1, -0.5], [1, 0.5]], 28, true, true),
+      frustum: lathe([[0.78, -0.5], [1, 0.5]], 28, true, true),
+      taper: lathe([[1, -0.5], [0.55, 0.5]], 24, true, true),
+      cone: lathe([[1, -0.5], [0.001, 0.5]], 20, true, false),
+      skirt: lathe([[1, -0.5], [0.68, 0.5]], 32, true, true),
+      ell: ellipsoid(1, 1, 1, 24, 16),
+      ellLow: ellipsoid(1, 1, 1, 18, 10),
       box: box()
     };
 
@@ -4745,17 +4760,15 @@ window.FOREVER_DATA = {"generated":"2026-12-29T04:47:33+00:00","generated_displa
       return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
     }
     var C = {
-      skin: rgb("#a58fe4"), skinShade: rgb("#8e77d2"),
-      hair: rgb("#18b8ae"), hairHi: rgb("#52e6d8"),
-      eye: rgb("#c9fbff"),
-      fur: rgb("#94652a"), furDark: rgb("#664219"), furLight: rgb("#b7833e"), furCream: rgb("#ead7aa"),
-      cloth: rgb("#433576"), clothDark: rgb("#2b2153"), clothLight: rgb("#5c4a99"),
-      redCloth: rgb("#a4432c"), redDark: rgb("#7c2d1f"),
-      cloak: rgb("#9b7e54"), cloakDark: rgb("#765c3c"),
-      silver: rgb("#c3cbea"), leather: rgb("#5b3d21")
+      skin: rgb("#b29ce8"), skinShade: rgb("#927bd7"), skinLight: rgb("#c8b4f2"),
+      hair: rgb("#1aa69f"), hairHi: rgb("#5ce0d4"), hairDark: rgb("#117776"),
+      eye: rgb("#dcfdff"),
+      weave: rgb("#191421"), weaveHi: rgb("#2a2238"), plum: rgb("#4a1c39"), plumDark: rgb("#301329"), plumLight: rgb("#6d2f57"),
+      steel: rgb("#232538"), silver: rgb("#b4bbd8"), silverHi: rgb("#e2e7ff"), silverDark: rgb("#7e86a6"),
+      bronze: rgb("#c38a43"), gold: rgb("#dda94d"), lip: rgb("#7c3d76")
     };
 
-    function draw(mesh, model, color, glow, unlit) {
+    function draw(mesh, model, color, glow, unlit, spec) {
       gl.bindBuffer(gl.ARRAY_BUFFER, mesh.pos);
       gl.enableVertexAttribArray(aPos);
       gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
@@ -4767,6 +4780,7 @@ window.FOREVER_DATA = {"generated":"2026-12-29T04:47:33+00:00","generated_displa
       gl.uniform3fv(uColor, color);
       gl.uniform1f(uGlow, glow || 0);
       gl.uniform1f(uUnlit, unlit || 0);
+      gl.uniform1f(uSpec, spec === undefined ? 0.12 : spec);
       gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
     }
 
@@ -4776,7 +4790,7 @@ window.FOREVER_DATA = {"generated":"2026-12-29T04:47:33+00:00","generated_displa
 
     function render(now) {
       now = typeof now === "number" ? now : performance.now();
-      var t = reduce ? 0.75 : (now - startMs) / 1000;
+      var t = reduce ? 0.85 : (now - startMs) / 1000;
       var jt = (now - jigStart) / 1000;
       var jigProgress = Math.max(0, Math.min(1, jt / 1.9));
       var active = !reduce && jt >= 0 && jt < 1.9;
@@ -4793,27 +4807,25 @@ window.FOREVER_DATA = {"generated":"2026-12-29T04:47:33+00:00","generated_displa
 
       var root = mul(trans(0, bounce + hop, 0),
         mul(ry(Math.sin(t * 0.75) * 0.22 + spin),
-          rz(sway * 0.045)));
-      var hip = mul(root, mul(trans(0, 1.04, 0), mul(ry(sway * 0.30), rz(sway * 0.05))));
+          rz(sway * 0.042)));
+      var hip = mul(root, mul(trans(0, 1.05, 0), mul(ry(sway * 0.28), rz(sway * 0.045))));
 
-      /* Barbaric Cloth: hip wrap, purple loincloth, red side straps and belt */
-      draw(M.skirt, mul(hip, tsc(0, -0.025, 0, 0.205, 0.19, 0.186)), C.clothDark, 0.03);
-      draw(M.box, mul(hip, mul(tsc(0, -0.225, 0.168, 0.155, 0.37, 0.024), rx(-0.06))), C.cloth, 0.04);
-      draw(M.box, mul(hip, mul(tsc(0, -0.225, -0.168, 0.155, 0.37, 0.024), rx(0.06))), C.cloth, 0.04);
-      draw(M.box, mul(hip, tsc(-0.070, -0.22, 0.182, 0.022, 0.35, 0.014)), C.redCloth, 0.05);
-      draw(M.box, mul(hip, tsc(0.070, -0.22, 0.182, 0.022, 0.35, 0.014)), C.redCloth, 0.05);
-      draw(M.box, mul(hip, tsc(0, -0.398, 0.176, 0.168, 0.036, 0.018)), C.furCream, 0.05);
-      draw(M.box, mul(hip, tsc(0, -0.398, -0.176, 0.168, 0.036, 0.018)), C.furCream, 0.05);
-      draw(M.box, mul(hip, mul(tsc(-0.186, -0.145, 0.015, 0.046, 0.30, 0.16), rz(0.07))), C.redCloth, 0.05);
-      draw(M.box, mul(hip, mul(tsc(0.186, -0.145, 0.015, 0.046, 0.30, 0.16), rz(-0.07))), C.redCloth, 0.05);
-      draw(M.box, mul(hip, tsc(-0.197, -0.292, 0.025, 0.062, 0.045, 0.17)), C.furCream, 0.04);
-      draw(M.box, mul(hip, tsc(0.197, -0.292, 0.025, 0.062, 0.045, 0.17)), C.furCream, 0.04);
-      draw(M.cyl, mul(hip, tsc(0, 0.055, 0, 0.212, 0.060, 0.194)), C.clothDark, 0.06);
-      draw(M.cyl, mul(hip, tsc(0, 0.088, 0, 0.216, 0.018, 0.198)), C.furCream, 0.07);
-      draw(M.box, mul(hip, tsc(0, 0.064, 0.198, 0.078, 0.062, 0.022)), C.silver, 0.14);
-      draw(M.box, mul(hip, tsc(0, 0.064, 0.212, 0.036, 0.030, 0.014)), C.clothDark, 0.02);
+      /* Black Mageweave: short split tabard/skirt layers, belt and silver buckle */
+      draw(M.skirt, mul(hip, tsc(0, -0.015, 0, 0.196, 0.255, 0.182)), C.plumDark, 0.04, 0, 0.10);
+      draw(M.box, mul(hip, mul(tsc(0, -0.20, 0.165, 0.145, 0.37, 0.024), rx(-0.055))), C.plum, 0.04, 0, 0.08);
+      draw(M.box, mul(hip, mul(tsc(0, -0.20, -0.165, 0.145, 0.37, 0.024), rx(0.055))), C.plum, 0.04, 0, 0.08);
+      draw(M.box, mul(hip, tsc(0, -0.398, 0.171, 0.150, 0.034, 0.020)), C.silver, 0.08, 0, 0.38);
+      draw(M.box, mul(hip, tsc(0, -0.398, -0.171, 0.150, 0.034, 0.020)), C.silver, 0.08, 0, 0.38);
+      draw(M.box, mul(hip, tsc(-0.072, -0.205, 0.178, 0.016, 0.35, 0.012)), C.silverDark, 0.02, 0, 0.3);
+      draw(M.box, mul(hip, tsc(0.072, -0.205, 0.178, 0.016, 0.35, 0.012)), C.silverDark, 0.02, 0, 0.3);
+      draw(M.box, mul(hip, mul(tsc(-0.181, -0.13, 0.01, 0.040, 0.30, 0.152), rz(0.06))), C.plumDark, 0.03, 0, 0.08);
+      draw(M.box, mul(hip, mul(tsc(0.181, -0.13, 0.01, 0.040, 0.30, 0.152), rz(-0.06))), C.plumDark, 0.03, 0, 0.08);
+      draw(M.cyl, mul(hip, tsc(0, 0.050, 0, 0.205, 0.062, 0.180)), C.weave, 0.06, 0, 0.16);
+      draw(M.cyl, mul(hip, tsc(0, 0.083, 0, 0.209, 0.016, 0.184)), C.silver, 0.08, 0, 0.42);
+      draw(M.box, mul(hip, tsc(0, 0.052, 0.186, 0.078, 0.062, 0.022)), C.silver, 0.08, 0, 0.5);
+      draw(M.ell, mul(hip, tsc(0, 0.052, 0.200, 0.025, 0.026, 0.012)), C.plum, 0.05, 0, 0.3);
 
-      /* legs: bare thighs/upper shins with purple Barbaric Cloth boots and fur cuffs */
+      /* legs: opaque black mageweave leggings, tall plum/steel boots, bronze knee guards */
       for (var si = 0; si < 2; si++) {
         var side = si === 0 ? -1 : 1;
         var phase = si === 0 ? 0 : Math.PI;
@@ -4823,81 +4835,134 @@ window.FOREVER_DATA = {"generated":"2026-12-29T04:47:33+00:00","generated_displa
         var kneeA = 0.10 + Math.max(0, swing) * 0.26 + (active ? Math.max(0, Math.sin(jt * 12 + phase)) * 0.48 * jigEnv : 0);
         var legRoot = mul(hip, trans(side * 0.112, -0.045, 0));
         var thigh = mul(legRoot, mul(rz(side * 0.035), rx(thighA)));
-        draw(M.frustum, mul(thigh, tsc(0, -0.24, 0, 0.080, 0.48, 0.085)), C.skin, 0.0);
-        draw(M.cyl, mul(thigh, tsc(0, -0.10, 0, 0.088, 0.034, 0.093)), C.redCloth, 0.04);
-        var knee = mul(thigh, trans(0, -0.48, 0));
+        draw(M.frustum, mul(thigh, tsc(0, -0.245, 0, 0.081, 0.49, 0.087)), C.weave, 0.03, 0, 0.13);
+        draw(M.box, mul(thigh, mul(tsc(side * 0.070, -0.19, 0.015, 0.022, 0.33, 0.095), rz(-side * 0.07))), C.plumDark, 0.03, 0, 0.1);
+        var knee = mul(thigh, trans(0, -0.49, 0));
         var shin = mul(knee, rx(kneeA));
-        draw(M.frustum, mul(shin, tsc(0, -0.095, 0, 0.074, 0.20, 0.079)), C.skin, 0.0);
-        draw(M.frustum, mul(shin, tsc(0, -0.315, 0, 0.078, 0.29, 0.084)), C.cloth, 0.04);
-        draw(M.cyl, mul(shin, tsc(0, -0.178, 0, 0.088, 0.048, 0.094)), C.furCream, 0.06);
-        draw(M.cyl, mul(shin, tsc(0, -0.365, 0, 0.084, 0.032, 0.090)), C.silver, 0.12);
-        draw(M.cyl, mul(shin, tsc(0, -0.435, 0, 0.082, 0.036, 0.088)), C.furCream, 0.05);
-        var ankle = mul(shin, trans(0, -0.46, 0));
-        draw(M.ell, mul(ankle, tsc(0, -0.035, 0.065, 0.078, 0.078, 0.155)), C.clothDark, 0.03);
-        draw(M.ell, mul(ankle, tsc(0, -0.042, 0.145, 0.062, 0.054, 0.070)), C.cloth, 0.05);
-        draw(M.ell, mul(ankle, tsc(0, -0.032, 0.185, 0.050, 0.040, 0.042)), C.furCream, 0.05);
+        draw(M.frustum, mul(shin, tsc(0, -0.095, 0, 0.076, 0.20, 0.081)), C.weave, 0.03, 0, 0.14);
+        draw(M.ell, mul(shin, tsc(0, -0.010, 0.056, 0.069, 0.058, 0.058)), C.bronze, 0.08, 0, 0.48);
+        draw(M.ell, mul(shin, tsc(0, -0.004, 0.094, 0.038, 0.036, 0.026)), C.silver, 0.06, 0, 0.45);
+        draw(M.frustum, mul(shin, tsc(0, -0.325, 0, 0.082, 0.30, 0.088)), C.plumDark, 0.04, 0, 0.16);
+        draw(M.cyl, mul(shin, tsc(0, -0.180, 0, 0.090, 0.046, 0.095)), C.silver, 0.06, 0, 0.42);
+        draw(M.box, mul(shin, tsc(0, -0.315, 0.084, 0.040, 0.24, 0.026)), C.plum, 0.04, 0, 0.14);
+        draw(M.cyl, mul(shin, tsc(0, -0.365, 0, 0.084, 0.024, 0.090)), C.bronze, 0.05, 0, 0.4);
+        draw(M.cyl, mul(shin, tsc(0, -0.440, 0, 0.081, 0.036, 0.087)), C.silver, 0.05, 0, 0.4);
+        var ankle = mul(shin, trans(0, -0.47, 0));
+        draw(M.ell, mul(ankle, tsc(0, -0.035, 0.062, 0.079, 0.080, 0.155)), C.plumDark, 0.03, 0, 0.16);
+        draw(M.ell, mul(ankle, tsc(0, -0.042, 0.138, 0.061, 0.052, 0.070)), C.bronze, 0.05, 0, 0.38);
+        draw(M.ell, mul(ankle, tsc(0, -0.036, 0.188, 0.032, 0.027, 0.030)), C.bronze, 0.04, 0, 0.38);
       }
 
-      /* torso: Barbaric Cloth fur vest with cream trim, bare midriff, cloak */
+      /* torso: fitted Black Mageweave vest, black centre panel, silver filigree, high collar */
       var torso = mul(hip, mul(trans(0, 0.04, 0),
         mul(ry(-sway * 0.48), mul(rz(-sway * 0.11), rx(0.035 + 0.02 * Math.sin(t * 1.15))))));
-      draw(M.ell, mul(torso, tsc(0, 0.075, 0, 0.178, 0.142, 0.148)), C.skin, 0.0);
-      draw(M.ell, mul(torso, tsc(0, 0.315, 0, 0.228, 0.190, 0.178)), C.fur, 0.06);
-      draw(M.ell, mul(torso, tsc(0, 0.305, 0.122, 0.138, 0.152, 0.070)), C.furLight, 0.04);
-      draw(M.ell, mul(torso, tsc(0, 0.345, -0.110, 0.175, 0.140, 0.070)), C.furDark, 0.03);
-      draw(M.cyl, mul(torso, tsc(0, 0.435, 0, 0.165, 0.056, 0.148)), C.furCream, 0.07);
-      draw(M.box, mul(torso, tsc(0, 0.305, 0.171, 0.030, 0.205, 0.022)), C.furCream, 0.05);
-      draw(M.box, mul(torso, tsc(0, 0.305, 0.184, 0.014, 0.19, 0.012)), C.furDark, 0.02);
-      draw(M.box, mul(torso, tsc(0, 0.345, 0.190, 0.085, 0.014, 0.012)), C.furDark, 0.02);
-      draw(M.box, mul(torso, tsc(0, 0.275, 0.190, 0.085, 0.014, 0.012)), C.furDark, 0.02);
+      draw(M.ell, mul(torso, tsc(0, 0.085, 0, 0.178, 0.155, 0.146)), C.plumDark, 0.04, 0, 0.14);
+      draw(M.ell, mul(torso, tsc(0, 0.305, 0, 0.222, 0.200, 0.172)), C.plum, 0.07, 0, 0.16);
+      draw(M.ell, mul(torso, tsc(0, 0.318, 0.118, 0.098, 0.176, 0.068)), C.weave, 0.04, 0, 0.15);
+      draw(M.ell, mul(torso, tsc(0, 0.325, 0.139, 0.060, 0.154, 0.046)), C.weaveHi, 0.03, 0, 0.18);
+      /* silver filigree over the vest front */
+      draw(M.box, mul(torso, tsc(0, 0.322, 0.165, 0.016, 0.190, 0.014)), C.silver, 0.08, 0, 0.5);
+      draw(M.box, mul(torso, mul(tsc(-0.058, 0.352, 0.158, 0.014, 0.105, 0.014), rz(-0.55))), C.silver, 0.06, 0, 0.45);
+      draw(M.box, mul(torso, mul(tsc(0.058, 0.352, 0.158, 0.014, 0.105, 0.014), rz(0.55))), C.silver, 0.06, 0, 0.45);
+      draw(M.box, mul(torso, mul(tsc(-0.058, 0.278, 0.161, 0.014, 0.105, 0.014), rz(0.55))), C.silver, 0.06, 0, 0.45);
+      draw(M.box, mul(torso, mul(tsc(0.058, 0.278, 0.161, 0.014, 0.105, 0.014), rz(-0.55))), C.silver, 0.06, 0, 0.45);
+      draw(M.ell, mul(torso, tsc(0, 0.240, 0.168, 0.036, 0.036, 0.026)), C.silver, 0.08, 0, 0.5);
+      draw(M.ell, mul(torso, tsc(0, 0.240, 0.187, 0.018, 0.018, 0.012)), C.silverHi, 0.08, 0, 0.6);
 
-      var capeSway = 0.10 + Math.sin(t * 1.15 + 0.8) * 0.07 + (active ? Math.sin(jt * 12) * 0.20 * jigEnv : 0);
-      draw(M.box, mul(torso, mul(tsc(0, -0.06, -0.175, 0.40, 0.66, 0.035), mul(rx(-0.12 + capeSway * 0.25), rz(-sway * 0.08)))), C.cloak, 0.06);
-      draw(M.box, mul(torso, mul(tsc(0, -0.405, -0.195, 0.40, 0.055, 0.045), rx(-0.12))), C.cloakDark, 0.06);
+      /* high collar with silver rim and shoulder collar wings */
+      draw(M.cyl, mul(torso, tsc(0, 0.480, 0, 0.118, 0.112, 0.105)), C.weave, 0.05, 0, 0.16);
+      draw(M.cyl, mul(torso, tsc(0, 0.538, 0, 0.123, 0.018, 0.110)), C.silver, 0.07, 0, 0.48);
+      for (var ci = 0; ci < 2; ci++) {
+        var cs = ci === 0 ? -1 : 1;
+        draw(M.box, mul(torso, mul(tsc(cs * 0.118, 0.500, -0.005, 0.036, 0.135, 0.112), rz(cs * 0.30))), C.plumDark, 0.05, 0, 0.14);
+        draw(M.box, mul(torso, mul(tsc(cs * 0.132, 0.514, 0.005, 0.014, 0.118, 0.100), rz(cs * 0.30))), C.silver, 0.06, 0, 0.44);
+      }
+
+      /* Black Mageweave Shoulders: layered black steel, silver rims and swept tips */
+      for (var pi = 0; pi < 2; pi++) {
+        var ps = pi === 0 ? -1 : 1;
+        draw(M.ell, mul(torso, mul(tsc(ps * 0.288, 0.420, 0, 0.145, 0.120, 0.140), rz(ps * 0.12))), C.silver, 0.07, 0, 0.42);
+        draw(M.ell, mul(torso, mul(tsc(ps * 0.292, 0.427, 0.006, 0.133, 0.108, 0.146), rz(ps * 0.12))), C.steel, 0.04, 0, 0.34);
+        draw(M.ell, mul(torso, mul(tsc(ps * 0.305, 0.386, 0.012, 0.122, 0.058, 0.126), rz(ps * 0.17))), C.plumDark, 0.04, 0, 0.2);
+        draw(M.ell, mul(torso, mul(tsc(ps * 0.316, 0.399, 0.018, 0.112, 0.039, 0.116), rz(ps * 0.17))), C.silver, 0.06, 0, 0.42);
+        draw(M.ell, mul(torso, mul(tsc(ps * 0.365, 0.438, 0.060, 0.045, 0.075, 0.090), rz(ps * 0.18))), C.silver, 0.06, 0, 0.42);
+        draw(M.ell, mul(torso, mul(tsc(ps * 0.368, 0.438, 0.066, 0.031, 0.060, 0.076), rz(ps * 0.18))), C.steel, 0.04, 0, 0.32);
+        draw(M.box, mul(torso, mul(tsc(ps * 0.310, 0.424, 0.112, 0.066, 0.048, 0.030), rz(ps * 0.13))), C.silver, 0.06, 0, 0.46);
+        draw(M.ell, mul(torso, mul(tsc(ps * 0.294, 0.435, 0.132, 0.025, 0.025, 0.023), rz(ps * 0.13))), C.silverHi, 0.07, 0, 0.6);
+      }
 
       /* neck and head */
-      var neck = mul(torso, trans(0, 0.48, 0));
-      draw(M.cyl, mul(neck, tsc(0, 0.035, 0, 0.060, 0.14, 0.060)), C.skinShade, 0.0);
-      var head = mul(torso, mul(trans(0, 0.625, 0),
-        mul(ry(sway * 0.22 + (active ? Math.sin(jt * 14) * 0.16 * jigEnv : 0)), rz(-sway * 0.075))));
-      draw(M.ell, mul(head, tsc(0, 0.12, 0.008, 0.155, 0.180, 0.160)), C.skin, 0.02);
-      draw(M.ell, mul(head, tsc(0, 0.17, -0.035, 0.178, 0.195, 0.182)), C.hair, 0.08);
-      draw(M.ell, mul(head, tsc(0, 0.245, 0.055, 0.102, 0.065, 0.106)), C.hairHi, 0.08);
+      var neck = mul(torso, trans(0, 0.53, 0));
+      draw(M.cyl, mul(neck, tsc(0, 0.025, 0, 0.056, 0.14, 0.056)), C.skinShade, 0.0, 0, 0.08);
+      var head = mul(torso, mul(trans(0, 0.67, 0),
+        mul(ry(sway * 0.22 + (active ? Math.sin(jt * 14) * 0.16 * jigEnv : 0)), rz(-sway * 0.072))));
+      draw(M.ell, mul(head, tsc(0, 0.125, 0.008, 0.149, 0.178, 0.153)), C.skin, 0.015, 0, 0.08);
+      draw(M.ell, mul(head, tsc(0, 0.050, 0.040, 0.088, 0.070, 0.101)), C.skin, 0.01, 0, 0.06);
+      /* hair cap, parted bangs, face-framing locks and long back hair */
+      draw(M.ell, mul(head, tsc(0, 0.175, -0.032, 0.178, 0.196, 0.180)), C.hair, 0.07, 0, 0.18);
+      draw(M.ell, mul(head, mul(tsc(-0.055, 0.267, 0.072, 0.098, 0.052, 0.085), rz(0.38))), C.hairHi, 0.07, 0, 0.22);
+      draw(M.ell, mul(head, mul(tsc(0.062, 0.268, 0.066, 0.092, 0.050, 0.082), rz(-0.34))), C.hair, 0.06, 0, 0.18);
+      draw(M.ell, mul(head, mul(tsc(-0.015, 0.285, 0.055, 0.088, 0.046, 0.080), rz(0.08))), C.hairHi, 0.07, 0, 0.22);
+      var pony1 = 0.16 + Math.sin(t * 1.15 + 0.5) * 0.08 + (active ? Math.sin(jt * 12) * 0.22 * jigEnv : 0);
+      draw(M.ell, mul(head, mul(tsc(0, -0.04, -0.165, 0.135, 0.27, 0.105), rx(pony1))), C.hair, 0.05, 0, 0.16);
+      draw(M.ell, mul(head, mul(tsc(0, -0.27, -0.218, 0.112, 0.27, 0.092), rx(pony1 * 1.32))), C.hair, 0.04, 0, 0.16);
+      draw(M.ell, mul(head, mul(tsc(-0.055, -0.45, -0.248, 0.060, 0.255, 0.062), rx(pony1 * 1.55))), C.hair, 0.04, 0, 0.16);
+      draw(M.ell, mul(head, mul(tsc(0.058, -0.47, -0.238, 0.056, 0.235, 0.058), rx(pony1 * 1.62))), C.hairHi, 0.04, 0, 0.18);
       for (var hi = 0; hi < 2; hi++) {
         var hs = hi === 0 ? -1 : 1;
-        draw(M.ell, mul(head, mul(tsc(hs * 0.142, 0.015, 0.025, 0.048, 0.20, 0.055), rz(hs * 0.10))), C.hair, 0.06);
-        /* long pointed Night Elf ears */
-        var ear = mul(head, mul(trans(hs * 0.132, 0.16, -0.005), mul(rz(-hs * 0.95), trans(0, 0.16, 0))));
-        draw(M.cone, mul(ear, sc(0.050, 0.33, 0.034)), C.skin, 0.0);
-        draw(M.ell, mul(head, tsc(hs * 0.060, 0.155, 0.151, 0.029, 0.015, 0.012)), C.eye, 0.25, 1);
+        draw(M.ell, mul(head, mul(tsc(hs * 0.144, 0.022, 0.035, 0.047, 0.205, 0.053), rz(hs * 0.11))), C.hair, 0.06, 0, 0.18);
+        draw(M.ell, mul(head, mul(tsc(hs * 0.158, -0.085, 0.008, 0.032, 0.150, 0.040), rz(hs * 0.18))), C.hairDark, 0.04, 0, 0.12);
+        /* long pointed Night Elf ears with inner ridge */
+        var ear = mul(head, mul(trans(hs * 0.132, 0.165, -0.005), mul(rz(-hs * 0.98), trans(0, 0.16, 0))));
+        draw(M.cone, mul(ear, sc(0.049, 0.335, 0.032)), C.skin, 0.0, 0, 0.08);
+        draw(M.cone, mul(ear, mul(trans(0, 0.0, 0.014), sc(0.026, 0.27, 0.018))), C.skinShade, 0.0, 0, 0.04);
       }
-      draw(M.ell, mul(head, tsc(0, 0.078, 0.160, 0.030, 0.012, 0.013)), rgb("#6a3a8e"), 0.0);
-      draw(M.ell, mul(head, tsc(0, 0.115, 0.169, 0.020, 0.024, 0.018)), C.skinShade, 0.0);
-      /* back hair */
-      var pony1 = 0.17 + Math.sin(t * 1.15 + 0.5) * 0.08 + (active ? Math.sin(jt * 12) * 0.20 * jigEnv : 0);
-      draw(M.ell, mul(head, mul(tsc(0, -0.03, -0.165, 0.125, 0.24, 0.105), rx(pony1))), C.hair, 0.05);
-      draw(M.ell, mul(head, mul(tsc(0, -0.25, -0.215, 0.105, 0.25, 0.090), rx(pony1 * 1.35))), C.hair, 0.04);
-      draw(M.ell, mul(head, mul(tsc(0, -0.45, -0.235, 0.080, 0.20, 0.070), rx(pony1 * 1.65))), C.hairHi, 0.04);
+      /* Black Mageweave Headband across the brow */
+      draw(M.cyl, mul(head, tsc(0, 0.245, 0.0, 0.184, 0.042, 0.186)), C.weave, 0.05, 0, 0.18);
+      draw(M.cyl, mul(head, tsc(0, 0.248, 0.0, 0.188, 0.015, 0.190)), C.silver, 0.07, 0, 0.48);
+      draw(M.ell, mul(head, tsc(0, 0.247, 0.188, 0.038, 0.033, 0.018)), C.silver, 0.07, 0, 0.55);
+      draw(M.ell, mul(head, tsc(0, 0.247, 0.200, 0.017, 0.015, 0.010)), C.plumLight, 0.06, 0, 0.4);
+      /* face: glowing eyes, brows, nose, lips */
+      for (var ei = 0; ei < 2; ei++) {
+        var es = ei === 0 ? -1 : 1;
+        draw(M.ell, mul(head, tsc(es * 0.055, 0.151, 0.151, 0.030, 0.014, 0.009)), C.plumDark, 0.0, 0, 0.12);
+        draw(M.ell, mul(head, tsc(es * 0.055, 0.151, 0.156, 0.025, 0.010, 0.010)), C.eye, 0.22, 1, 0);
+        draw(M.ell, mul(head, tsc(es * 0.055, 0.151, 0.163, 0.009, 0.008, 0.006)), C.silverHi, 0.14, 1, 0);
+        draw(M.box, mul(head, mul(tsc(es * 0.057, 0.158, 0.154, 0.038, 0.007, 0.012), rz(-es * 0.10))), C.plumDark, 0.0, 0, 0.1);
+        draw(M.box, mul(head, mul(tsc(es * 0.058, 0.179, 0.153, 0.045, 0.007, 0.010), rz(-es * 0.15))), C.hairDark, 0.0, 0, 0.1);
+      }
+      draw(M.ell, mul(head, tsc(0, 0.160, 0.141, 0.016, 0.020, 0.016)), C.skinShade, 0.0, 0, 0.06);
+      draw(M.ell, mul(head, tsc(0, 0.101, 0.166, 0.016, 0.024, 0.020)), C.skin, 0.01, 0, 0.08);
+      draw(M.ell, mul(head, tsc(0, 0.089, 0.165, 0.016, 0.009, 0.014)), C.skinShade, 0.0, 0, 0.06);
+      draw(M.ell, mul(head, tsc(0, 0.066, 0.152, 0.030, 0.009, 0.015)), C.lip, 0.02, 0, 0.22);
+      draw(M.ell, mul(head, tsc(0, 0.056, 0.150, 0.025, 0.011, 0.014)), C.lip, 0.02, 0, 0.22);
+      draw(M.box, mul(head, tsc(0, 0.042, 0.147, 0.036, 0.006, 0.011)), C.plumDark, 0.0, 0, 0.1);
 
-      /* arms: bare upper arms, Barbaric Cloth bracers/gloves with cream cuffs */
+      /* arms: bare upper arms, long black mageweave gloves with bronze cuffs and silver trim */
       for (var ai = 0; ai < 2; ai++) {
         var aside = ai === 0 ? -1 : 1;
         var armPhase = ai === 0 ? 0 : Math.PI;
-        var shoulder = mul(torso, trans(aside * 0.268, 0.405, 0));
-        draw(M.ell, mul(torso, tsc(aside * 0.247, 0.402, 0, 0.060, 0.078, 0.112)), C.furCream, 0.05);
+        var shoulder = mul(torso, trans(aside * 0.270, 0.400, 0));
         var raise = active ? jigEnv * (0.95 + 0.30 * Math.sin(jt * 12 + armPhase)) : 0;
         var uaZ = aside * (0.30 + 0.08 * Math.sin(beat * 0.5 + armPhase) + raise);
         var uaX = 0.22 * Math.sin(beat + armPhase) + (active ? 0.22 * Math.sin(jt * 12 + armPhase) * jigEnv : 0);
         var upper = mul(shoulder, mul(ry(aside * 0.06), mul(rz(uaZ), rx(uaX))));
-        draw(M.frustum, mul(upper, tsc(0, -0.20, 0, 0.056, 0.40, 0.060)), C.skin, 0.0);
+        draw(M.frustum, mul(upper, tsc(0, -0.20, 0, 0.055, 0.40, 0.058)), C.skin, 0.01, 0, 0.07);
+        draw(M.ell, mul(upper, tsc(0, -0.105, 0, 0.061, 0.115, 0.064)), C.skinLight, 0.01, 0, 0.07);
         var elbow = mul(upper, trans(0, -0.40, 0));
         var bend = -0.22 - 0.20 * Math.abs(Math.sin(beat + armPhase)) - (active ? 0.28 * jigEnv : 0);
         var fore = mul(elbow, mul(rx(bend), rz(-aside * 0.05)));
-        draw(M.frustum, mul(fore, tsc(0, -0.17, 0, 0.056, 0.34, 0.060)), C.cloth, 0.04);
-        draw(M.cyl, mul(fore, tsc(0, -0.060, 0, 0.064, 0.044, 0.068)), C.furCream, 0.06);
-        draw(M.cyl, mul(fore, tsc(0, -0.315, 0, 0.060, 0.030, 0.064)), C.silver, 0.12);
+        draw(M.cyl, mul(fore, tsc(0, -0.050, 0, 0.066, 0.085, 0.070)), C.bronze, 0.06, 0, 0.42);
+        draw(M.cyl, mul(fore, tsc(0, -0.086, 0, 0.065, 0.018, 0.069)), C.silver, 0.06, 0, 0.46);
+        draw(M.frustum, mul(fore, tsc(0, -0.190, 0, 0.056, 0.30, 0.060)), C.weave, 0.04, 0, 0.16);
+        draw(M.cyl, mul(fore, tsc(0, -0.325, 0, 0.060, 0.022, 0.064)), C.silver, 0.06, 0, 0.44);
         var wrist = mul(fore, trans(0, -0.34, 0));
-        draw(M.ell, mul(wrist, tsc(0, -0.035, 0.004, 0.050, 0.064, 0.038)), C.clothDark, 0.03);
+        draw(M.ell, mul(wrist, mul(tsc(0, -0.040, 0.004, 0.050, 0.068, 0.040), rx(-0.20))), C.weave, 0.03, 0, 0.15);
+        for (var fi = 0; fi < 3; fi++) {
+          var fo = (fi - 1) * 0.028;
+          draw(M.cyl, mul(wrist, tsc(fo, -0.100, 0.012, 0.014, 0.065, 0.018)), C.weave, 0.03, 0, 0.14);
+        }
+        draw(M.ell, mul(wrist, tsc(-aside * 0.030, -0.052, 0.022, 0.018, 0.040, 0.018)), C.weave, 0.03, 0, 0.14);
       }
     }
 
