@@ -490,6 +490,88 @@ footer p { margin: 4px 0; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* ---------- morale avatar ---------- */
+.morale-avatar {
+  position: fixed;
+  right: 18px;
+  bottom: 14px;
+  width: 176px;
+  z-index: 19;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.morale-avatar.no-webgl { display: none; }
+.morale-avatar::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 132px;
+  height: 132px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(179, 136, 255, .28) 0%, rgba(255, 138, 31, .10) 46%, transparent 70%);
+  filter: blur(2px);
+  animation: morale-aura 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.morale-avatar canvas {
+  position: relative;
+  display: block;
+  width: 176px;
+  height: 215px;
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .52)) drop-shadow(0 0 16px rgba(179, 136, 255, .22));
+  transition: transform .18s ease, filter .18s ease;
+}
+.morale-avatar canvas:hover,
+.morale-avatar canvas:focus-visible {
+  transform: translateY(-3px) scale(1.025);
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, .55)) drop-shadow(0 0 20px rgba(255, 181, 46, .34));
+}
+.morale-avatar canvas:focus-visible { outline: 2px solid rgba(255, 138, 31, .7); outline-offset: 2px; border-radius: 46%; }
+.morale-bubble {
+  position: absolute;
+  right: 2px;
+  bottom: 206px;
+  width: max-content;
+  max-width: 232px;
+  padding: 9px 12px;
+  border-radius: 12px 12px 4px 12px;
+  background: linear-gradient(180deg, #33184a, #1e0d2b);
+  border: 1px solid rgba(255, 181, 46, .55);
+  color: #ffe6bd;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: right;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .45), 0 0 18px rgba(255, 138, 31, .16);
+  opacity: 0;
+  transform: translateY(6px) scale(.96);
+  pointer-events: none;
+  transition: opacity .22s ease, transform .22s ease;
+}
+.morale-bubble.show { opacity: 1; transform: translateY(0) scale(1); }
+.morale-bubble::after {
+  content: "";
+  position: absolute;
+  right: 24px;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  background: #1e0d2b;
+  border-right: 1px solid rgba(255, 181, 46, .55);
+  border-bottom: 1px solid rgba(255, 181, 46, .55);
+  transform: rotate(45deg);
+}
+@keyframes morale-aura {
+  0%, 100% { opacity: .72; transform: translateX(-50%) scale(.94); }
+  50% { opacity: 1; transform: translateX(-50%) scale(1.06); }
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 720px) {
   .top { padding: 14px 15px; }
@@ -502,6 +584,10 @@ footer p { margin: 4px 0; }
   .btn { width: 100%; }
   .tab { flex: 1 1 calc(50% - 4px); justify-content: center; padding: 8px 4px; font-size: 12px; gap: 4px; }
   .tab .tab-glyph { font-size: 13px; }
+  .morale-avatar { right: 8px; bottom: 8px; width: 128px; }
+  .morale-avatar::before { width: 100px; height: 100px; }
+  .morale-avatar canvas { width: 128px; height: 156px; }
+  .morale-bubble { bottom: 150px; max-width: 190px; font-size: 11.5px; }
 
   .where, .mats { max-width: 150px; }
   #cookPlays th:nth-child(2), #cookPlays td:nth-child(2) { display: none; }
@@ -567,11 +653,11 @@ footer p { margin: 4px 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .butterfly, .pulse.live { animation: none; }
+  .butterfly, .pulse.live, .morale-avatar::before { animation: none; }
 }
 
 @media print {
   body { background: #fff; color: #000; }
-  .controls, .btn, .top, footer, .butterfly, .tabs { display: none; }
+  .controls, .btn, .top, footer, .butterfly, .tabs, .morale-avatar { display: none; }
   .panel { box-shadow: none; border-color: #ccc; }
 }

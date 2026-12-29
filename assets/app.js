@@ -2874,6 +2874,400 @@
     });
   }
 
+  /* ---------- morale avatar: low-poly dancing Night Elf sentinel ---------- */
+  function installMoraleAvatar() {
+    if (document.getElementById("moraleAvatar")) return;
+    var wrap = document.createElement("div");
+    wrap.id = "moraleAvatar";
+    wrap.className = "morale-avatar";
+    wrap.innerHTML =
+      '<div class="morale-bubble" id="moraleBubble" role="status" aria-live="polite">' +
+        'Enjoy this morale boost, man-hench' +
+      '</div>' +
+      '<canvas id="moraleCanvas" width="360" height="440" role="button" tabindex="0" ' +
+        'aria-label="Night Elf sentinel morale dancer. Click for a morale boost." ' +
+        'title="Click for a morale boost"></canvas>';
+    document.body.appendChild(wrap);
+
+    var canvas = document.getElementById("moraleCanvas");
+    var bubble = document.getElementById("moraleBubble");
+    var gl = null;
+    try {
+      gl = canvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: false }) ||
+           canvas.getContext("experimental-webgl", { alpha: true, antialias: true });
+    } catch (e) { gl = null; }
+    if (!gl) { wrap.classList.add("no-webgl"); return; }
+
+    /* tiny matrix helpers (column-major) */
+    function ident() { var o = new Float32Array(16); o[0] = o[5] = o[10] = o[15] = 1; return o; }
+    function mul(a, b) {
+      var o = new Float32Array(16);
+      for (var c = 0; c < 4; c++) {
+        for (var r = 0; r < 4; r++) {
+          o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] +
+                         a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3];
+        }
+      }
+      return o;
+    }
+    function trans(x, y, z) { var o = ident(); o[12] = x; o[13] = y; o[14] = z; return o; }
+    function sc(x, y, z) { var o = ident(); o[0] = x; o[5] = y; o[10] = z; return o; }
+    function rx(a) { var o = ident(), c = Math.cos(a), s = Math.sin(a); o[5] = c; o[6] = s; o[9] = -s; o[10] = c; return o; }
+    function ry(a) { var o = ident(), c = Math.cos(a), s = Math.sin(a); o[0] = c; o[2] = -s; o[8] = s; o[10] = c; return o; }
+    function rz(a) { var o = ident(), c = Math.cos(a), s = Math.sin(a); o[0] = c; o[1] = s; o[4] = -s; o[5] = c; return o; }
+    function tsc(x, y, z, sx, sy, sz) { return mul(trans(x, y, z), sc(sx, sy, sz)); }
+    function perspective(fovy, aspect, near, far) {
+      var o = new Float32Array(16), f = 1 / Math.tan(fovy / 2), nf = 1 / (near - far);
+      o[0] = f / aspect; o[5] = f; o[11] = -1;
+      o[10] = (far + near) * nf; o[14] = 2 * far * near * nf;
+      return o;
+    }
+    function lookAt(eye, center, up) {
+      var z = [eye[0] - center[0], eye[1] - center[1], eye[2] - center[2]];
+      var zl = Math.hypot(z[0], z[1], z[2]); z = [z[0] / zl, z[1] / zl, z[2] / zl];
+      var x = [up[1] * z[2] - up[2] * z[1], up[2] * z[0] - up[0] * z[2], up[0] * z[1] - up[1] * z[0]];
+      var xl = Math.hypot(x[0], x[1], x[2]); x = [x[0] / xl, x[1] / xl, x[2] / xl];
+      var y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
+      var o = new Float32Array(16);
+      o[0] = x[0]; o[1] = y[0]; o[2] = z[0];
+      o[4] = x[1]; o[5] = y[1]; o[6] = z[1];
+      o[8] = x[2]; o[9] = y[2]; o[10] = z[2];
+      o[12] = -(x[0] * eye[0] + x[1] * eye[1] + x[2] * eye[2]);
+      o[13] = -(y[0] * eye[0] + y[1] * eye[1] + y[2] * eye[2]);
+      o[14] = -(z[0] * eye[0] + z[1] * eye[1] + z[2] * eye[2]);
+      o[15] = 1;
+      return o;
+    }
+
+    var proj = perspective(0.63, canvas.width / canvas.height, 0.1, 30);
+    var view = lookAt([0, 1.27, 4.8], [0, 1.10, 0], [0, 1, 0]);
+
+    var vs = [
+      "attribute vec3 aPos;",
+      "attribute vec3 aNormal;",
+      "uniform mat4 uProj; uniform mat4 uView; uniform mat4 uModel;",
+      "varying vec3 vN;",
+      "void main() {",
+      "  vec4 wp = uModel * vec4(aPos, 1.0);",
+      "  vN = (uModel * vec4(aNormal, 0.0)).xyz;",
+      "  gl_Position = uProj * uView * wp;",
+      "}"
+    ].join("\n");
+    var fs = [
+      "precision mediump float;",
+      "varying vec3 vN; uniform vec3 uColor; uniform float uGlow; uniform float uUnlit;",
+      "void main() {",
+      "  vec3 n = normalize(vN);",
+      "  vec3 l = normalize(vec3(0.38, 0.78, 0.62));",
+      "  float d = max(dot(n, l), 0.0);",
+      "  float rim = pow(1.0 - max(n.z, 0.0), 2.0);",
+      "  vec3 c = uColor * (0.43 + 0.68 * d);",
+      "  c += vec3(0.46, 0.35, 0.76) * rim * 0.25;",
+      "  c += vec3(1.0, 0.65, 0.22) * rim * uGlow;",
+      "  c = mix(c, uColor, uUnlit);",
+      "  gl_FragColor = vec4(c, 1.0);",
+      "}"
+    ].join("\n");
+    function shader(type, src) {
+      var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        console.warn("morale shader:", gl.getShaderInfoLog(s));
+        return null;
+      }
+      return s;
+    }
+    var vsh = shader(gl.VERTEX_SHADER, vs), fsh = shader(gl.FRAGMENT_SHADER, fs);
+    if (!vsh || !fsh) { wrap.classList.add("no-webgl"); return; }
+    var prog = gl.createProgram();
+    gl.attachShader(prog, vsh); gl.attachShader(prog, fsh); gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+      console.warn("morale link:", gl.getProgramInfoLog(prog));
+      wrap.classList.add("no-webgl"); return;
+    }
+    gl.useProgram(prog);
+    var aPos = gl.getAttribLocation(prog, "aPos");
+    var aNrm = gl.getAttribLocation(prog, "aNormal");
+    var uProj = gl.getUniformLocation(prog, "uProj");
+    var uView = gl.getUniformLocation(prog, "uView");
+    var uModel = gl.getUniformLocation(prog, "uModel");
+    var uColor = gl.getUniformLocation(prog, "uColor");
+    var uGlow = gl.getUniformLocation(prog, "uGlow");
+    var uUnlit = gl.getUniformLocation(prog, "uUnlit");
+    gl.uniformMatrix4fv(uProj, false, proj);
+    gl.uniformMatrix4fv(uView, false, view);
+    gl.enable(gl.DEPTH_TEST);
+    gl.disable(gl.CULL_FACE);
+    gl.clearColor(0, 0, 0, 0);
+
+    function makeMesh(pos, nrm, idx) {
+      var m = {
+        pos: gl.createBuffer(), nrm: gl.createBuffer(), idx: gl.createBuffer(), count: idx.length
+      };
+      gl.bindBuffer(gl.ARRAY_BUFFER, m.pos);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pos), gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, m.nrm);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(nrm), gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.idx);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+      return m;
+    }
+    function lathe(profile, seg, capBottom, capTop) {
+      var pos = [], nrm = [], idx = [];
+      var n = profile.length;
+      for (var i = 0; i < n; i++) {
+        var p = profile[i], a = profile[Math.max(0, i - 1)], b = profile[Math.min(n - 1, i + 1)];
+        var dy = b[1] - a[1], dr = b[0] - a[0];
+        for (var j = 0; j < seg; j++) {
+          var th = j / seg * Math.PI * 2, co = Math.cos(th), si = Math.sin(th);
+          pos.push(p[0] * co, p[1], p[0] * si);
+          var nx = dy * co, ny = -dr, nz = dy * si;
+          var nl = Math.hypot(nx, ny, nz) || 1;
+          nrm.push(nx / nl, ny / nl, nz / nl);
+        }
+      }
+      for (var k = 0; k < n - 1; k++) {
+        for (var j2 = 0; j2 < seg; j2++) {
+          var a1 = k * seg + j2, b1 = k * seg + (j2 + 1) % seg;
+          var c1 = (k + 1) * seg + j2, d1 = (k + 1) * seg + (j2 + 1) % seg;
+          idx.push(a1, c1, b1, b1, c1, d1);
+        }
+      }
+      function cap(ring, y, down) {
+        var center = pos.length / 3;
+        pos.push(0, y, 0); nrm.push(0, down ? -1 : 1, 0);
+        for (var j = 0; j < seg; j++) {
+          var a = ring * seg + j, b = ring * seg + (j + 1) % seg;
+          if (down) idx.push(center, b, a); else idx.push(center, a, b);
+        }
+      }
+      if (capBottom && profile[0][0] > 0.001) cap(0, profile[0][1], true);
+      if (capTop && profile[n - 1][0] > 0.001) cap(n - 1, profile[n - 1][1], false);
+      return makeMesh(pos, nrm, idx);
+    }
+    function ellipsoid(rx0, ry0, rz0, seg, rings) {
+      var pos = [], nrm = [], idx = [];
+      for (var i = 0; i <= rings; i++) {
+        var ph = -Math.PI / 2 + Math.PI * i / rings;
+        var y = Math.sin(ph), rr = Math.cos(ph);
+        for (var j = 0; j < seg; j++) {
+          var th = j / seg * Math.PI * 2, co = Math.cos(th), si = Math.sin(th);
+          var x = rr * co, z = rr * si;
+          pos.push(x * rx0, y * ry0, z * rz0);
+          var nx = x / rx0, ny = y / ry0, nz = z / rz0;
+          var nl = Math.hypot(nx, ny, nz) || 1;
+          nrm.push(nx / nl, ny / nl, nz / nl);
+        }
+      }
+      for (var k = 0; k < rings; k++) {
+        for (var j2 = 0; j2 < seg; j2++) {
+          var a = k * seg + j2, b = k * seg + (j2 + 1) % seg;
+          var c = (k + 1) * seg + j2, d = (k + 1) * seg + (j2 + 1) % seg;
+          idx.push(a, c, b, b, c, d);
+        }
+      }
+      return makeMesh(pos, nrm, idx);
+    }
+    function box() {
+      var p = [], n = [], idx = [];
+      var faces = [
+        [[1,0,0], [[0.5,-0.5,-0.5],[0.5,0.5,-0.5],[0.5,0.5,0.5],[0.5,-0.5,0.5]]],
+        [[-1,0,0], [[-0.5,-0.5,0.5],[-0.5,0.5,0.5],[-0.5,0.5,-0.5],[-0.5,-0.5,-0.5]]],
+        [[0,1,0], [[-0.5,0.5,-0.5],[-0.5,0.5,0.5],[0.5,0.5,0.5],[0.5,0.5,-0.5]]],
+        [[0,-1,0], [[-0.5,-0.5,0.5],[-0.5,-0.5,-0.5],[0.5,-0.5,-0.5],[0.5,-0.5,0.5]]],
+        [[0,0,1], [[-0.5,-0.5,0.5],[0.5,-0.5,0.5],[0.5,0.5,0.5],[-0.5,0.5,0.5]]],
+        [[0,0,-1], [[0.5,-0.5,-0.5],[-0.5,-0.5,-0.5],[-0.5,0.5,-0.5],[0.5,0.5,-0.5]]]
+      ];
+      faces.forEach(function (f) {
+        var base = p.length / 3;
+        f[1].forEach(function (v) { p.push(v[0], v[1], v[2]); n.push(f[0][0], f[0][1], f[0][2]); });
+        idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+      });
+      return makeMesh(p, n, idx);
+    }
+
+    var M = {
+      cyl: lathe([[1, -0.5], [1, 0.5]], 10, true, true),
+      frustum: lathe([[0.78, -0.5], [1, 0.5]], 10, true, true),
+      cone: lathe([[1, -0.5], [0.001, 0.5]], 8, true, false),
+      skirt: lathe([[1, -0.5], [0.6, 0.5]], 12, false, true),
+      ell: ellipsoid(1, 1, 1, 12, 8),
+      box: box()
+    };
+
+    function rgb(hex) {
+      var n = parseInt(hex.slice(1), 16);
+      return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+    }
+    var C = {
+      skin: rgb("#a58fe4"), skinShade: rgb("#8e77d2"),
+      hair: rgb("#18b8ae"), hairHi: rgb("#52e6d8"),
+      eye: rgb("#c9fbff"),
+      tunic: rgb("#1c6570"), tunicDark: rgb("#133d56"),
+      cloth: rgb("#54218a"), cloak: rgb("#3a1b61"),
+      leather: rgb("#45275e"), boots: rgb("#25345e"), bootsDark: rgb("#1a2344"),
+      gold: rgb("#ffbf50"), silver: rgb("#b9c6eb"), gem: rgb("#8cf4ff")
+    };
+
+    function draw(mesh, model, color, glow, unlit) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.pos);
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.nrm);
+      gl.enableVertexAttribArray(aNrm);
+      gl.vertexAttribPointer(aNrm, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.idx);
+      gl.uniformMatrix4fv(uModel, false, model);
+      gl.uniform3fv(uColor, color);
+      gl.uniform1f(uGlow, glow || 0);
+      gl.uniform1f(uUnlit, unlit || 0);
+      gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
+    }
+
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var startMs = performance.now();
+    var jigStart = -1e9, bubbleTimer = null;
+
+    function render(now) {
+      now = typeof now === "number" ? now : performance.now();
+      var t = reduce ? 0.75 : (now - startMs) / 1000;
+      var jt = (now - jigStart) / 1000;
+      var jigProgress = Math.max(0, Math.min(1, jt / 1.9));
+      var active = !reduce && jt >= 0 && jt < 1.9;
+      var jigEnv = active ? Math.sin(Math.PI * jigProgress) : 0;
+      var spin = active ? Math.PI * 2 * (jigProgress * jigProgress * (3 - 2 * jigProgress)) : 0;
+
+      var beat = t * 2.15;
+      var sway = Math.sin(t * 1.15) * 0.55 + (active ? Math.sin(jt * 12) * 0.30 : 0);
+      var bounce = Math.abs(Math.sin(beat)) * 0.032;
+      var hop = active ? Math.abs(Math.sin(jt * Math.PI * 3)) * 0.10 * jigEnv : 0;
+
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+      var root = mul(trans(0, bounce + hop, 0),
+        mul(ry(Math.sin(t * 0.75) * 0.22 + spin),
+          rz(sway * 0.045)));
+      var hip = mul(root, mul(trans(0, 1.04, 0), mul(ry(sway * 0.30), rz(sway * 0.05))));
+
+      /* lower tunic / armored skirt, belt and tabard */
+      draw(M.skirt, mul(hip, tsc(0, -0.105, 0, 0.22, 0.42, 0.20)), C.cloth, 0.05);
+      draw(M.cyl, mul(hip, tsc(0, 0.055, 0, 0.212, 0.055, 0.194)), C.gold, 0.25);
+      draw(M.cyl, mul(hip, tsc(0, -0.095, 0, 0.214, 0.032, 0.196)), C.gold, 0.18);
+      draw(M.box, mul(hip, mul(tsc(0, -0.20, 0.188, 0.105, 0.38, 0.022), rx(-0.07))), C.tunic, 0.1);
+      draw(M.box, mul(hip, tsc(0, -0.20, 0.201, 0.035, 0.34, 0.014)), C.gold, 0.22);
+      draw(M.ell, mul(hip, tsc(0, 0.015, 0.196, 0.05, 0.042, 0.022)), C.gem, 0.35, 1);
+
+      /* legs: covered leggings and tall boots */
+      for (var si = 0; si < 2; si++) {
+        var side = si === 0 ? -1 : 1;
+        var phase = si === 0 ? 0 : Math.PI;
+        var swing = Math.sin(beat + phase);
+        var jigKick = active ? Math.sin(jt * 12 + phase) * 0.36 * jigEnv : 0;
+        var thighA = -0.06 + swing * 0.16 + jigKick;
+        var kneeA = 0.10 + Math.max(0, swing) * 0.26 + (active ? Math.max(0, Math.sin(jt * 12 + phase)) * 0.48 * jigEnv : 0);
+        var legRoot = mul(hip, trans(side * 0.112, -0.045, 0));
+        var thigh = mul(legRoot, mul(rz(side * 0.035), rx(thighA)));
+        draw(M.frustum, mul(thigh, tsc(0, -0.24, 0, 0.084, 0.48, 0.09)), C.boots, 0.02);
+        draw(M.cyl, mul(thigh, tsc(0, -0.085, 0, 0.091, 0.04, 0.097)), C.silver, 0.12);
+        var knee = mul(thigh, trans(0, -0.48, 0));
+        var shin = mul(knee, rx(kneeA));
+        draw(M.frustum, mul(shin, tsc(0, -0.23, 0, 0.074, 0.46, 0.08)), C.bootsDark, 0.06);
+        draw(M.cyl, mul(shin, tsc(0, -0.045, 0, 0.082, 0.045, 0.088)), C.gold, 0.2);
+        draw(M.cyl, mul(shin, tsc(0, -0.40, 0, 0.079, 0.036, 0.085)), C.silver, 0.14);
+        var ankle = mul(shin, trans(0, -0.46, 0));
+        draw(M.ell, mul(ankle, tsc(0, -0.035, 0.065, 0.078, 0.078, 0.155)), C.bootsDark, 0.03);
+        draw(M.ell, mul(ankle, tsc(0, -0.042, 0.145, 0.062, 0.054, 0.070)), C.silver, 0.12);
+      }
+
+      /* torso, armored tunic, cloak, collar and pauldrons */
+      var torso = mul(hip, mul(trans(0, 0.04, 0),
+        mul(ry(-sway * 0.48), mul(rz(-sway * 0.11), rx(0.035 + 0.02 * Math.sin(t * 1.15))))));
+      draw(M.ell, mul(torso, tsc(0, 0.075, 0, 0.185, 0.145, 0.152)), C.tunicDark, 0.03);
+      draw(M.ell, mul(torso, tsc(0, 0.295, 0, 0.222, 0.205, 0.172)), C.tunic, 0.08);
+      draw(M.cyl, mul(torso, tsc(0, 0.202, 0, 0.181, 0.045, 0.158)), C.gold, 0.22);
+      draw(M.ell, mul(torso, tsc(0, 0.32, 0.132, 0.075, 0.12, 0.052)), C.silver, 0.12);
+      draw(M.ell, mul(torso, tsc(0, 0.32, 0.166, 0.034, 0.05, 0.025)), C.gem, 0.35, 1);
+      draw(M.cyl, mul(torso, tsc(0, 0.455, 0, 0.115, 0.05, 0.105)), C.gold, 0.22);
+
+      var capeSway = 0.10 + Math.sin(t * 1.15 + 0.8) * 0.07 + (active ? Math.sin(jt * 12) * 0.20 * jigEnv : 0);
+      draw(M.box, mul(torso, mul(tsc(0, -0.06, -0.175, 0.40, 0.66, 0.035), mul(rx(-0.12 + capeSway * 0.25), rz(-sway * 0.08)))), C.cloak, 0.08);
+      draw(M.box, mul(torso, mul(tsc(0, -0.405, -0.195, 0.40, 0.055, 0.045), rx(-0.12))), C.gold, 0.18);
+
+      /* neck and head */
+      var neck = mul(torso, trans(0, 0.48, 0));
+      draw(M.cyl, mul(neck, tsc(0, 0.035, 0, 0.060, 0.14, 0.060)), C.skinShade, 0.0);
+      var head = mul(torso, mul(trans(0, 0.625, 0),
+        mul(ry(sway * 0.22 + (active ? Math.sin(jt * 14) * 0.16 * jigEnv : 0)), rz(-sway * 0.075))));
+      draw(M.ell, mul(head, tsc(0, 0.12, 0.008, 0.155, 0.180, 0.160)), C.skin, 0.02);
+      draw(M.ell, mul(head, tsc(0, 0.17, -0.035, 0.178, 0.195, 0.182)), C.hair, 0.08);
+      draw(M.ell, mul(head, tsc(0, 0.245, 0.055, 0.102, 0.065, 0.106)), C.hairHi, 0.08);
+      for (var hi = 0; hi < 2; hi++) {
+        var hs = hi === 0 ? -1 : 1;
+        draw(M.ell, mul(head, mul(tsc(hs * 0.142, 0.015, 0.025, 0.048, 0.20, 0.055), rz(hs * 0.10))), C.hair, 0.06);
+        /* long pointed Night Elf ears */
+        var ear = mul(head, mul(trans(hs * 0.132, 0.16, -0.005), mul(rz(-hs * 0.95), trans(0, 0.16, 0))));
+        draw(M.cone, mul(ear, sc(0.050, 0.33, 0.034)), C.skin, 0.0);
+        draw(M.ell, mul(head, tsc(hs * 0.060, 0.155, 0.151, 0.029, 0.015, 0.012)), C.eye, 0.25, 1);
+      }
+      draw(M.ell, mul(head, tsc(0, 0.078, 0.160, 0.030, 0.012, 0.013)), rgb("#6a3a8e"), 0.0);
+      draw(M.ell, mul(head, tsc(0, 0.115, 0.169, 0.020, 0.024, 0.018)), C.skinShade, 0.0);
+      /* circlet and back hair */
+      draw(M.box, mul(head, tsc(0, 0.225, 0.133, 0.235, 0.022, 0.022)), C.gold, 0.22);
+      draw(M.ell, mul(head, tsc(0, 0.232, 0.148, 0.027, 0.032, 0.018)), C.gem, 0.3, 1);
+      var pony1 = 0.17 + Math.sin(t * 1.15 + 0.5) * 0.08 + (active ? Math.sin(jt * 12) * 0.20 * jigEnv : 0);
+      draw(M.ell, mul(head, mul(tsc(0, -0.03, -0.165, 0.125, 0.24, 0.105), rx(pony1))), C.hair, 0.05);
+      draw(M.ell, mul(head, mul(tsc(0, -0.25, -0.215, 0.105, 0.25, 0.090), rx(pony1 * 1.35))), C.hair, 0.04);
+      draw(M.ell, mul(head, mul(tsc(0, -0.45, -0.235, 0.080, 0.20, 0.070), rx(pony1 * 1.65))), C.hairHi, 0.04);
+
+      /* arms: sleeves, bracers, hands */
+      for (var ai = 0; ai < 2; ai++) {
+        var aside = ai === 0 ? -1 : 1;
+        var armPhase = ai === 0 ? 0 : Math.PI;
+        var shoulder = mul(torso, trans(aside * 0.268, 0.405, 0));
+        draw(M.ell, mul(torso, tsc(aside * 0.278, 0.428, 0, 0.112, 0.082, 0.124)), C.silver, 0.16);
+        draw(M.cyl, mul(torso, mul(tsc(aside * 0.292, 0.395, 0, 0.092, 0.035, 0.104), rz(aside * 0.18))), C.gold, 0.18);
+        var raise = active ? jigEnv * (0.95 + 0.30 * Math.sin(jt * 12 + armPhase)) : 0;
+        var uaZ = aside * (0.30 + 0.08 * Math.sin(beat * 0.5 + armPhase) + raise);
+        var uaX = 0.22 * Math.sin(beat + armPhase) + (active ? 0.22 * Math.sin(jt * 12 + armPhase) * jigEnv : 0);
+        var upper = mul(shoulder, mul(ry(aside * 0.06), mul(rz(uaZ), rx(uaX))));
+        draw(M.frustum, mul(upper, tsc(0, -0.20, 0, 0.060, 0.40, 0.063)), C.tunic, 0.06);
+        draw(M.cyl, mul(upper, tsc(0, -0.385, 0, 0.065, 0.035, 0.068)), C.gold, 0.18);
+        var elbow = mul(upper, trans(0, -0.40, 0));
+        var bend = -0.22 - 0.20 * Math.abs(Math.sin(beat + armPhase)) - (active ? 0.28 * jigEnv : 0);
+        var fore = mul(elbow, mul(rx(bend), rz(-aside * 0.05)));
+        draw(M.frustum, mul(fore, tsc(0, -0.17, 0, 0.052, 0.34, 0.056)), C.bootsDark, 0.04);
+        draw(M.cyl, mul(fore, tsc(0, -0.055, 0, 0.060, 0.038, 0.064)), C.silver, 0.14);
+        draw(M.cyl, mul(fore, tsc(0, -0.31, 0, 0.058, 0.032, 0.062)), C.gold, 0.18);
+        var wrist = mul(fore, trans(0, -0.34, 0));
+        draw(M.ell, mul(wrist, tsc(0, -0.035, 0.004, 0.048, 0.062, 0.036)), C.skin, 0.0);
+      }
+    }
+
+    function trigger() {
+      jigStart = performance.now();
+      bubble.classList.add("show");
+      if (bubbleTimer) clearTimeout(bubbleTimer);
+      bubbleTimer = setTimeout(function () { bubble.classList.remove("show"); }, 3600);
+      if (reduce) render(performance.now());
+    }
+    canvas.addEventListener("click", trigger);
+    canvas.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+        e.preventDefault();
+        trigger();
+      }
+    });
+
+    if (reduce) {
+      render(performance.now());
+      return;
+    }
+    (function loop(now) {
+      if (!document.hidden) render(now);
+      requestAnimationFrame(loop);
+    })(performance.now());
+  }
+
   function init() {
     renderHead();
 
@@ -3025,6 +3419,7 @@
 
     updateBuildInfo();
     startLive();
+    installMoraleAvatar();
   }
 
   if (document.readyState === "loading") {
