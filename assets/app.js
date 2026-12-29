@@ -2876,6 +2876,8 @@
 
   /* ---------- morale avatar: in-game Night Elf in Black Mageweave Regalia ---------- */
   var MORALE_IMG_SRC = "assets/morale-nightelf.png";
+  var MORALE_DANCE_SRC = "assets/morale-nightelf-dance.webp";
+  var MORALE_DANCE_MS = 4800;
   function installMoraleAvatar() {
     if (document.getElementById("moraleAvatar")) return;
     var wrap = document.createElement("div");
@@ -2888,32 +2890,47 @@
       '<div class="morale-actor" id="moraleActor" role="button" tabindex="0" ' +
         'aria-label="Night Elf in Black Mageweave Regalia, dancing. Click for a morale boost." ' +
         'title="Black Mageweave Night Elf \u2014 click for a morale boost">' +
-        '<img id="moraleImg" src="' + MORALE_IMG_SRC + '" alt="" draggable="false">' +
+        '<img id="moraleImg" class="morale-idle" src="' + MORALE_IMG_SRC + '" alt="" draggable="false">' +
+        '<img id="moraleDanceImg" class="morale-dance" alt="" draggable="false" aria-hidden="true">' +
       '</div>';
     document.body.appendChild(wrap);
 
     var actor = document.getElementById("moraleActor");
     var bubble = document.getElementById("moraleBubble");
+    var danceImg = document.getElementById("moraleDanceImg");
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var bubbleTimer = null, jigTimer = null;
+    var bubbleTimer = null, danceTimer = null, danceRaf = 0;
     if (reduce) actor.classList.add("reduced");
+
+    // Warm the dance clip so the first click starts instantly.
+    var warm = new Image();
+    warm.src = MORALE_DANCE_SRC;
+
+    function stopDance() {
+      if (danceTimer) { clearTimeout(danceTimer); danceTimer = null; }
+      if (danceRaf) { cancelAnimationFrame(danceRaf); danceRaf = 0; }
+      actor.classList.remove("dancing");
+      wrap.classList.remove("dancing");
+      danceImg.removeAttribute("src");
+    }
+
+    function startDance() {
+      stopDance();
+      // Re-attach the clip on the next frame so it always restarts at frame 0.
+      danceRaf = requestAnimationFrame(function () {
+        danceRaf = 0;
+        danceImg.src = MORALE_DANCE_SRC;
+        actor.classList.add("dancing");
+        wrap.classList.add("dancing");
+        danceTimer = setTimeout(stopDance, MORALE_DANCE_MS);
+      });
+    }
 
     function trigger() {
       bubble.classList.add("show");
       if (bubbleTimer) clearTimeout(bubbleTimer);
       bubbleTimer = setTimeout(function () { bubble.classList.remove("show"); }, 3600);
-      if (!reduce) {
-        actor.classList.remove("jig");
-        wrap.classList.remove("jig");
-        void actor.offsetWidth;
-        actor.classList.add("jig");
-        wrap.classList.add("jig");
-        if (jigTimer) clearTimeout(jigTimer);
-        jigTimer = setTimeout(function () {
-          actor.classList.remove("jig");
-          wrap.classList.remove("jig");
-        }, 1600);
-      }
+      if (!reduce) startDance();
     }
     actor.addEventListener("click", trigger);
     actor.addEventListener("keydown", function (e) {

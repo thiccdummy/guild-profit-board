@@ -536,18 +536,22 @@ footer p { margin: 4px 0; }
   -webkit-user-drag: none;
   transform-origin: 50% 94%;
   filter: drop-shadow(0 12px 18px rgba(0, 0, 0, .52)) drop-shadow(0 0 16px rgba(179, 136, 255, .22));
-  animation: morale-idle 2.8s ease-in-out infinite;
-  will-change: transform;
   transition: filter .18s ease;
 }
+.morale-actor .morale-idle {
+  animation: morale-idle 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+.morale-actor .morale-dance { display: none; }
+.morale-actor.dancing .morale-idle { display: none; }
+.morale-actor.dancing .morale-dance { display: block; }
 .morale-actor:hover { transform: translateY(-2px) scale(1.035); }
 .morale-actor:hover img,
 .morale-actor:focus-visible img {
   filter: drop-shadow(0 14px 20px rgba(0, 0, 0, .55)) drop-shadow(0 0 20px rgba(255, 181, 46, .34));
 }
 .morale-actor:focus-visible { outline: 2px solid rgba(255, 138, 31, .7); outline-offset: 4px; border-radius: 14px; }
-.morale-actor.jig img { animation: morale-jig 1.5s cubic-bezier(.3, .8, .4, 1) both; }
-.morale-avatar.jig::before { animation: morale-aura .55s ease-in-out 3; }
+.morale-avatar.dancing::before { animation: morale-aura .55s ease-in-out 3; }
 .morale-bubble {
   position: absolute;
   right: 0;
@@ -591,17 +595,6 @@ footer p { margin: 4px 0; }
   25% { transform: translateY(-3px) rotate(1.5deg) scaleX(.992); }
   50% { transform: translateY(0) rotate(-.8deg) scaleX(1); }
   75% { transform: translateY(-2px) rotate(1.2deg) scaleX(.994); }
-}
-@keyframes morale-jig {
-  0% { transform: translateY(0) rotate(0) scale(1); }
-  10% { transform: translateY(-12px) rotate(-6deg) scale(1.03, .97); }
-  22% { transform: translateY(0) rotate(6deg) scale(.98, 1.03); }
-  35% { transform: translateY(-11px) rotate(-7deg) scale(1.03, .97); }
-  48% { transform: translateY(0) rotate(7deg) scale(.98, 1.03); }
-  61% { transform: translateY(-8px) rotate(-5deg) scale(1.02, .98); }
-  74% { transform: translateY(0) rotate(5deg) scale(.99, 1.01); }
-  87% { transform: translateY(-4px) rotate(-2deg) scale(1.01, .99); }
-  100% { transform: translateY(0) rotate(0) scale(1); }
 }
 
 /* ---------- responsive ---------- */

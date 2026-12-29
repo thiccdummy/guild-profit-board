@@ -58,11 +58,13 @@ def main() -> int:
             fail(f"missing {path} — run scripts/refresh.py first")
         js = path.read_text(encoding="utf-8")
         if name == "app.js":
-            morale = ROOT / "assets" / "morale-nightelf.png"
-            if morale.exists():
-                b64 = base64.b64encode(morale.read_bytes()).decode("ascii")
-                js = js.replace('"assets/morale-nightelf.png"',
-                                f'"data:image/png;base64,{b64}"')
+            for asset, mime in (("morale-nightelf.png", "image/png"),
+                                ("morale-nightelf-dance.webp", "image/webp")):
+                morale = ROOT / "assets" / asset
+                if morale.exists():
+                    b64 = base64.b64encode(morale.read_bytes()).decode("ascii")
+                    js = js.replace(f'"assets/{asset}"',
+                                    f'"data:{mime};base64,{b64}"')
         # A literal </script> inside a string would end the block early.
         js = js.replace("</script", "<\\/script")
         tag = f'<script src="assets/{name}"></script>'
