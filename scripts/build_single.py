@@ -14,6 +14,7 @@ Run after every refresh (the GitHub workflow does this automatically):
 
 from __future__ import annotations
 
+import base64
 import json
 import re
 import sys
@@ -56,6 +57,12 @@ def main() -> int:
         if not path.exists():
             fail(f"missing {path} — run scripts/refresh.py first")
         js = path.read_text(encoding="utf-8")
+        if name == "app.js":
+            morale = ROOT / "assets" / "morale-nightelf.png"
+            if morale.exists():
+                b64 = base64.b64encode(morale.read_bytes()).decode("ascii")
+                js = js.replace('"assets/morale-nightelf.png"',
+                                f'"data:image/png;base64,{b64}"')
         # A literal </script> inside a string would end the block early.
         js = js.replace("</script", "<\\/script")
         tag = f'<script src="assets/{name}"></script>'
@@ -96,7 +103,7 @@ def main() -> int:
         add(z, ROOT / "index.html", "profit-board/index.html")
         for f in sorted((ROOT / "assets").glob("*")):
             # og.png is only used by link previews; keep the editable zip small.
-            if f.suffix == ".png":
+            if f.name == "og.png":
                 continue
             add(z, f, f"profit-board/assets/{f.name}")
         add(z, ROOT / "README.md", "profit-board/README.md")

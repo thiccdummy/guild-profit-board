@@ -146,6 +146,10 @@ visible list).
 | `scripts/tailoring_catalog.py` | Tailoring recipes, material quantities, yields, categories, effects, camp cooldowns |
 | `assets/style.css` | Colours |
 
+The bottom-right morale avatar uses `assets/morale-nightelf.png`, a keyed/cropped render of the
+in-game Night Elf female in the Black Mageweave Regalia from the WarcraftMaps WoW Forever dressing
+room (Blizzard game-model art). The single-file build inlines it as a data URI so it works offline.
+
 `scripts/refresh.py` covers every item in `CATALOG`, `ALCHEMY_ITEMS`, `COOKING_ITEMS`,
 `ENGINEERING_ITEMS`, `LEATHERWORKING_ITEMS`, `BLACKSMITHING_ITEMS`, `ENCHANTING_ITEMS` and
 `TAILORING_ITEMS`. New-profession catalogs include explicit AHledger item
