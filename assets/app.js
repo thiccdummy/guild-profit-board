@@ -2874,7 +2874,7 @@
     });
   }
 
-  /* ---------- morale avatar: low-poly dancing Night Elf sentinel ---------- */
+  /* ---------- morale avatar: low-poly dancing Night Elf in Barbaric Cloth ---------- */
   function installMoraleAvatar() {
     if (document.getElementById("moraleAvatar")) return;
     var wrap = document.createElement("div");
@@ -2885,8 +2885,8 @@
         'Enjoy this morale boost, man-hench' +
       '</div>' +
       '<canvas id="moraleCanvas" width="360" height="440" role="button" tabindex="0" ' +
-        'aria-label="Night Elf sentinel morale dancer. Click for a morale boost." ' +
-        'title="Click for a morale boost"></canvas>';
+        'aria-label="Night Elf in the full Barbaric Cloth set, dancing. Click for a morale boost." ' +
+        'title="Barbaric Cloth Night Elf — click for a morale boost"></canvas>';
     document.body.appendChild(wrap);
 
     var canvas = document.getElementById("moraleCanvas");
@@ -3102,10 +3102,11 @@
       skin: rgb("#a58fe4"), skinShade: rgb("#8e77d2"),
       hair: rgb("#18b8ae"), hairHi: rgb("#52e6d8"),
       eye: rgb("#c9fbff"),
-      tunic: rgb("#1c6570"), tunicDark: rgb("#133d56"),
-      cloth: rgb("#54218a"), cloak: rgb("#3a1b61"),
-      leather: rgb("#45275e"), boots: rgb("#25345e"), bootsDark: rgb("#1a2344"),
-      gold: rgb("#ffbf50"), silver: rgb("#b9c6eb"), gem: rgb("#8cf4ff")
+      fur: rgb("#94652a"), furDark: rgb("#664219"), furLight: rgb("#b7833e"), furCream: rgb("#ead7aa"),
+      cloth: rgb("#433576"), clothDark: rgb("#2b2153"), clothLight: rgb("#5c4a99"),
+      redCloth: rgb("#a4432c"), redDark: rgb("#7c2d1f"),
+      cloak: rgb("#9b7e54"), cloakDark: rgb("#765c3c"),
+      silver: rgb("#c3cbea"), leather: rgb("#5b3d21")
     };
 
     function draw(mesh, model, color, glow, unlit) {
@@ -3149,15 +3150,24 @@
           rz(sway * 0.045)));
       var hip = mul(root, mul(trans(0, 1.04, 0), mul(ry(sway * 0.30), rz(sway * 0.05))));
 
-      /* lower tunic / armored skirt, belt and tabard */
-      draw(M.skirt, mul(hip, tsc(0, -0.105, 0, 0.22, 0.42, 0.20)), C.cloth, 0.05);
-      draw(M.cyl, mul(hip, tsc(0, 0.055, 0, 0.212, 0.055, 0.194)), C.gold, 0.25);
-      draw(M.cyl, mul(hip, tsc(0, -0.095, 0, 0.214, 0.032, 0.196)), C.gold, 0.18);
-      draw(M.box, mul(hip, mul(tsc(0, -0.20, 0.188, 0.105, 0.38, 0.022), rx(-0.07))), C.tunic, 0.1);
-      draw(M.box, mul(hip, tsc(0, -0.20, 0.201, 0.035, 0.34, 0.014)), C.gold, 0.22);
-      draw(M.ell, mul(hip, tsc(0, 0.015, 0.196, 0.05, 0.042, 0.022)), C.gem, 0.35, 1);
+      /* Barbaric Cloth: hip wrap, purple loincloth, red side straps and belt */
+      draw(M.skirt, mul(hip, tsc(0, -0.025, 0, 0.205, 0.19, 0.186)), C.clothDark, 0.03);
+      draw(M.box, mul(hip, mul(tsc(0, -0.225, 0.168, 0.155, 0.37, 0.024), rx(-0.06))), C.cloth, 0.04);
+      draw(M.box, mul(hip, mul(tsc(0, -0.225, -0.168, 0.155, 0.37, 0.024), rx(0.06))), C.cloth, 0.04);
+      draw(M.box, mul(hip, tsc(-0.070, -0.22, 0.182, 0.022, 0.35, 0.014)), C.redCloth, 0.05);
+      draw(M.box, mul(hip, tsc(0.070, -0.22, 0.182, 0.022, 0.35, 0.014)), C.redCloth, 0.05);
+      draw(M.box, mul(hip, tsc(0, -0.398, 0.176, 0.168, 0.036, 0.018)), C.furCream, 0.05);
+      draw(M.box, mul(hip, tsc(0, -0.398, -0.176, 0.168, 0.036, 0.018)), C.furCream, 0.05);
+      draw(M.box, mul(hip, mul(tsc(-0.186, -0.145, 0.015, 0.046, 0.30, 0.16), rz(0.07))), C.redCloth, 0.05);
+      draw(M.box, mul(hip, mul(tsc(0.186, -0.145, 0.015, 0.046, 0.30, 0.16), rz(-0.07))), C.redCloth, 0.05);
+      draw(M.box, mul(hip, tsc(-0.197, -0.292, 0.025, 0.062, 0.045, 0.17)), C.furCream, 0.04);
+      draw(M.box, mul(hip, tsc(0.197, -0.292, 0.025, 0.062, 0.045, 0.17)), C.furCream, 0.04);
+      draw(M.cyl, mul(hip, tsc(0, 0.055, 0, 0.212, 0.060, 0.194)), C.clothDark, 0.06);
+      draw(M.cyl, mul(hip, tsc(0, 0.088, 0, 0.216, 0.018, 0.198)), C.furCream, 0.07);
+      draw(M.box, mul(hip, tsc(0, 0.064, 0.198, 0.078, 0.062, 0.022)), C.silver, 0.14);
+      draw(M.box, mul(hip, tsc(0, 0.064, 0.212, 0.036, 0.030, 0.014)), C.clothDark, 0.02);
 
-      /* legs: covered leggings and tall boots */
+      /* legs: bare thighs/upper shins with purple Barbaric Cloth boots and fur cuffs */
       for (var si = 0; si < 2; si++) {
         var side = si === 0 ? -1 : 1;
         var phase = si === 0 ? 0 : Math.PI;
@@ -3167,31 +3177,37 @@
         var kneeA = 0.10 + Math.max(0, swing) * 0.26 + (active ? Math.max(0, Math.sin(jt * 12 + phase)) * 0.48 * jigEnv : 0);
         var legRoot = mul(hip, trans(side * 0.112, -0.045, 0));
         var thigh = mul(legRoot, mul(rz(side * 0.035), rx(thighA)));
-        draw(M.frustum, mul(thigh, tsc(0, -0.24, 0, 0.084, 0.48, 0.09)), C.boots, 0.02);
-        draw(M.cyl, mul(thigh, tsc(0, -0.085, 0, 0.091, 0.04, 0.097)), C.silver, 0.12);
+        draw(M.frustum, mul(thigh, tsc(0, -0.24, 0, 0.080, 0.48, 0.085)), C.skin, 0.0);
+        draw(M.cyl, mul(thigh, tsc(0, -0.10, 0, 0.088, 0.034, 0.093)), C.redCloth, 0.04);
         var knee = mul(thigh, trans(0, -0.48, 0));
         var shin = mul(knee, rx(kneeA));
-        draw(M.frustum, mul(shin, tsc(0, -0.23, 0, 0.074, 0.46, 0.08)), C.bootsDark, 0.06);
-        draw(M.cyl, mul(shin, tsc(0, -0.045, 0, 0.082, 0.045, 0.088)), C.gold, 0.2);
-        draw(M.cyl, mul(shin, tsc(0, -0.40, 0, 0.079, 0.036, 0.085)), C.silver, 0.14);
+        draw(M.frustum, mul(shin, tsc(0, -0.095, 0, 0.074, 0.20, 0.079)), C.skin, 0.0);
+        draw(M.frustum, mul(shin, tsc(0, -0.315, 0, 0.078, 0.29, 0.084)), C.cloth, 0.04);
+        draw(M.cyl, mul(shin, tsc(0, -0.178, 0, 0.088, 0.048, 0.094)), C.furCream, 0.06);
+        draw(M.cyl, mul(shin, tsc(0, -0.365, 0, 0.084, 0.032, 0.090)), C.silver, 0.12);
+        draw(M.cyl, mul(shin, tsc(0, -0.435, 0, 0.082, 0.036, 0.088)), C.furCream, 0.05);
         var ankle = mul(shin, trans(0, -0.46, 0));
-        draw(M.ell, mul(ankle, tsc(0, -0.035, 0.065, 0.078, 0.078, 0.155)), C.bootsDark, 0.03);
-        draw(M.ell, mul(ankle, tsc(0, -0.042, 0.145, 0.062, 0.054, 0.070)), C.silver, 0.12);
+        draw(M.ell, mul(ankle, tsc(0, -0.035, 0.065, 0.078, 0.078, 0.155)), C.clothDark, 0.03);
+        draw(M.ell, mul(ankle, tsc(0, -0.042, 0.145, 0.062, 0.054, 0.070)), C.cloth, 0.05);
+        draw(M.ell, mul(ankle, tsc(0, -0.032, 0.185, 0.050, 0.040, 0.042)), C.furCream, 0.05);
       }
 
-      /* torso, armored tunic, cloak, collar and pauldrons */
+      /* torso: Barbaric Cloth fur vest with cream trim, bare midriff, cloak */
       var torso = mul(hip, mul(trans(0, 0.04, 0),
         mul(ry(-sway * 0.48), mul(rz(-sway * 0.11), rx(0.035 + 0.02 * Math.sin(t * 1.15))))));
-      draw(M.ell, mul(torso, tsc(0, 0.075, 0, 0.185, 0.145, 0.152)), C.tunicDark, 0.03);
-      draw(M.ell, mul(torso, tsc(0, 0.295, 0, 0.222, 0.205, 0.172)), C.tunic, 0.08);
-      draw(M.cyl, mul(torso, tsc(0, 0.202, 0, 0.181, 0.045, 0.158)), C.gold, 0.22);
-      draw(M.ell, mul(torso, tsc(0, 0.32, 0.132, 0.075, 0.12, 0.052)), C.silver, 0.12);
-      draw(M.ell, mul(torso, tsc(0, 0.32, 0.166, 0.034, 0.05, 0.025)), C.gem, 0.35, 1);
-      draw(M.cyl, mul(torso, tsc(0, 0.455, 0, 0.115, 0.05, 0.105)), C.gold, 0.22);
+      draw(M.ell, mul(torso, tsc(0, 0.075, 0, 0.178, 0.142, 0.148)), C.skin, 0.0);
+      draw(M.ell, mul(torso, tsc(0, 0.315, 0, 0.228, 0.190, 0.178)), C.fur, 0.06);
+      draw(M.ell, mul(torso, tsc(0, 0.305, 0.122, 0.138, 0.152, 0.070)), C.furLight, 0.04);
+      draw(M.ell, mul(torso, tsc(0, 0.345, -0.110, 0.175, 0.140, 0.070)), C.furDark, 0.03);
+      draw(M.cyl, mul(torso, tsc(0, 0.435, 0, 0.165, 0.056, 0.148)), C.furCream, 0.07);
+      draw(M.box, mul(torso, tsc(0, 0.305, 0.171, 0.030, 0.205, 0.022)), C.furCream, 0.05);
+      draw(M.box, mul(torso, tsc(0, 0.305, 0.184, 0.014, 0.19, 0.012)), C.furDark, 0.02);
+      draw(M.box, mul(torso, tsc(0, 0.345, 0.190, 0.085, 0.014, 0.012)), C.furDark, 0.02);
+      draw(M.box, mul(torso, tsc(0, 0.275, 0.190, 0.085, 0.014, 0.012)), C.furDark, 0.02);
 
       var capeSway = 0.10 + Math.sin(t * 1.15 + 0.8) * 0.07 + (active ? Math.sin(jt * 12) * 0.20 * jigEnv : 0);
-      draw(M.box, mul(torso, mul(tsc(0, -0.06, -0.175, 0.40, 0.66, 0.035), mul(rx(-0.12 + capeSway * 0.25), rz(-sway * 0.08)))), C.cloak, 0.08);
-      draw(M.box, mul(torso, mul(tsc(0, -0.405, -0.195, 0.40, 0.055, 0.045), rx(-0.12))), C.gold, 0.18);
+      draw(M.box, mul(torso, mul(tsc(0, -0.06, -0.175, 0.40, 0.66, 0.035), mul(rx(-0.12 + capeSway * 0.25), rz(-sway * 0.08)))), C.cloak, 0.06);
+      draw(M.box, mul(torso, mul(tsc(0, -0.405, -0.195, 0.40, 0.055, 0.045), rx(-0.12))), C.cloakDark, 0.06);
 
       /* neck and head */
       var neck = mul(torso, trans(0, 0.48, 0));
@@ -3211,35 +3227,31 @@
       }
       draw(M.ell, mul(head, tsc(0, 0.078, 0.160, 0.030, 0.012, 0.013)), rgb("#6a3a8e"), 0.0);
       draw(M.ell, mul(head, tsc(0, 0.115, 0.169, 0.020, 0.024, 0.018)), C.skinShade, 0.0);
-      /* circlet and back hair */
-      draw(M.box, mul(head, tsc(0, 0.225, 0.133, 0.235, 0.022, 0.022)), C.gold, 0.22);
-      draw(M.ell, mul(head, tsc(0, 0.232, 0.148, 0.027, 0.032, 0.018)), C.gem, 0.3, 1);
+      /* back hair */
       var pony1 = 0.17 + Math.sin(t * 1.15 + 0.5) * 0.08 + (active ? Math.sin(jt * 12) * 0.20 * jigEnv : 0);
       draw(M.ell, mul(head, mul(tsc(0, -0.03, -0.165, 0.125, 0.24, 0.105), rx(pony1))), C.hair, 0.05);
       draw(M.ell, mul(head, mul(tsc(0, -0.25, -0.215, 0.105, 0.25, 0.090), rx(pony1 * 1.35))), C.hair, 0.04);
       draw(M.ell, mul(head, mul(tsc(0, -0.45, -0.235, 0.080, 0.20, 0.070), rx(pony1 * 1.65))), C.hairHi, 0.04);
 
-      /* arms: sleeves, bracers, hands */
+      /* arms: bare upper arms, Barbaric Cloth bracers/gloves with cream cuffs */
       for (var ai = 0; ai < 2; ai++) {
         var aside = ai === 0 ? -1 : 1;
         var armPhase = ai === 0 ? 0 : Math.PI;
         var shoulder = mul(torso, trans(aside * 0.268, 0.405, 0));
-        draw(M.ell, mul(torso, tsc(aside * 0.278, 0.428, 0, 0.112, 0.082, 0.124)), C.silver, 0.16);
-        draw(M.cyl, mul(torso, mul(tsc(aside * 0.292, 0.395, 0, 0.092, 0.035, 0.104), rz(aside * 0.18))), C.gold, 0.18);
+        draw(M.ell, mul(torso, tsc(aside * 0.247, 0.402, 0, 0.060, 0.078, 0.112)), C.furCream, 0.05);
         var raise = active ? jigEnv * (0.95 + 0.30 * Math.sin(jt * 12 + armPhase)) : 0;
         var uaZ = aside * (0.30 + 0.08 * Math.sin(beat * 0.5 + armPhase) + raise);
         var uaX = 0.22 * Math.sin(beat + armPhase) + (active ? 0.22 * Math.sin(jt * 12 + armPhase) * jigEnv : 0);
         var upper = mul(shoulder, mul(ry(aside * 0.06), mul(rz(uaZ), rx(uaX))));
-        draw(M.frustum, mul(upper, tsc(0, -0.20, 0, 0.060, 0.40, 0.063)), C.tunic, 0.06);
-        draw(M.cyl, mul(upper, tsc(0, -0.385, 0, 0.065, 0.035, 0.068)), C.gold, 0.18);
+        draw(M.frustum, mul(upper, tsc(0, -0.20, 0, 0.056, 0.40, 0.060)), C.skin, 0.0);
         var elbow = mul(upper, trans(0, -0.40, 0));
         var bend = -0.22 - 0.20 * Math.abs(Math.sin(beat + armPhase)) - (active ? 0.28 * jigEnv : 0);
         var fore = mul(elbow, mul(rx(bend), rz(-aside * 0.05)));
-        draw(M.frustum, mul(fore, tsc(0, -0.17, 0, 0.052, 0.34, 0.056)), C.bootsDark, 0.04);
-        draw(M.cyl, mul(fore, tsc(0, -0.055, 0, 0.060, 0.038, 0.064)), C.silver, 0.14);
-        draw(M.cyl, mul(fore, tsc(0, -0.31, 0, 0.058, 0.032, 0.062)), C.gold, 0.18);
+        draw(M.frustum, mul(fore, tsc(0, -0.17, 0, 0.056, 0.34, 0.060)), C.cloth, 0.04);
+        draw(M.cyl, mul(fore, tsc(0, -0.060, 0, 0.064, 0.044, 0.068)), C.furCream, 0.06);
+        draw(M.cyl, mul(fore, tsc(0, -0.315, 0, 0.060, 0.030, 0.064)), C.silver, 0.12);
         var wrist = mul(fore, trans(0, -0.34, 0));
-        draw(M.ell, mul(wrist, tsc(0, -0.035, 0.004, 0.048, 0.062, 0.036)), C.skin, 0.0);
+        draw(M.ell, mul(wrist, tsc(0, -0.035, 0.004, 0.050, 0.064, 0.038)), C.clothDark, 0.03);
       }
     }
 
