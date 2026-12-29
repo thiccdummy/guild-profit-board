@@ -2876,11 +2876,9 @@
 
   /* ---------- morale avatar: in-game Night Elf in Black Mageweave Regalia ---------- */
   var MORALE_IMG_SRC = "assets/morale-nightelf.png";
+  var MORALE_IDLE_SRC = "assets/morale-nightelf-idle.webp";
   var MORALE_DANCE_SRC = "assets/morale-nightelf-dance.webp";
-  var MORALE_WAVE_SRC = "assets/morale-nightelf-wave.webp";
   var MORALE_DANCE_MS = 4800;
-  var MORALE_WAVE_MS = 2000;
-  var MORALE_WAVE_EVERY = 20000;
   function installMoraleAvatar() {
     if (document.getElementById("moraleAvatar")) return;
     var wrap = document.createElement("div");
@@ -2891,83 +2889,79 @@
         'Enjoy this morale boost, man-hench' +
       '</div>' +
       '<div class="morale-actor" id="moraleActor" role="button" tabindex="0" ' +
-        'aria-label="Night Elf in Black Mageweave Regalia, waving and dancing. Click for a morale boost." ' +
+        'aria-label="Night Elf in Black Mageweave Regalia. Click for a morale boost." ' +
         'title="Black Mageweave Night Elf \u2014 click for a morale boost">' +
-        '<img id="moraleImg" class="morale-idle" src="' + MORALE_IMG_SRC + '" alt="" draggable="false">' +
+        '<img id="moraleImg" class="morale-still" src="' + MORALE_IMG_SRC + '" alt="" draggable="false">' +
+        '<img id="moraleIdleImg" class="morale-stand" alt="" draggable="false" aria-hidden="true">' +
         '<img id="moraleDanceImg" class="morale-dance" alt="" draggable="false" aria-hidden="true">' +
-        '<img id="moraleWaveImg" class="morale-wave" alt="" draggable="false" aria-hidden="true">' +
       '</div>';
     document.body.appendChild(wrap);
 
     var actor = document.getElementById("moraleActor");
     var bubble = document.getElementById("moraleBubble");
+    var idleImg = document.getElementById("moraleIdleImg");
     var danceImg = document.getElementById("moraleDanceImg");
-    var waveImg = document.getElementById("moraleWaveImg");
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var bubbleTimer = null, clipTimer = null, clipRaf = 0, waveTimer = null;
-    if (reduce) actor.classList.add("reduced");
-
-    // Warm both clips after load so the first wave/click starts instantly.
-    function warmClips() {
-      [MORALE_DANCE_SRC, MORALE_WAVE_SRC].forEach(function (src) {
-        var im = new Image();
-        im.src = src;
+    var bubbleTimer = null, clipTimer = null, clipRaf = 0;
+    if (reduce) {
+      actor.classList.add("reduced");
+    } else {
+      // Play the real standing-idle loop; the static render is the poster until it loads.
+      idleImg.addEventListener("load", function () {
+        if (!actor.classList.contains("dancing")) actor.classList.add("ready");
       });
+      idleImg.src = MORALE_IDLE_SRC;
     }
-    if (window.requestIdleCallback) requestIdleCallback(warmClips, { timeout: 4000 });
-    else setTimeout(warmClips, 1500);
 
-    function stopClip() {
+    // Warm the dance clip after load so the first click starts instantly.
+    function warmDance() {
+      var im = new Image();
+      im.src = MORALE_DANCE_SRC;
+    }
+    if (window.requestIdleCallback) requestIdleCallback(warmDance, { timeout: 4000 });
+    else setTimeout(warmDance, 1500);
+
+    function pauseIdle() {
+      idleImg.removeAttribute("src");
+    }
+
+    function resumeIdle() {
+      if (reduce) return;
+      idleImg.src = MORALE_IDLE_SRC;
+      actor.classList.add("ready");
+    }
+
+    function stopDance() {
       if (clipTimer) { clearTimeout(clipTimer); clipTimer = null; }
       if (clipRaf) { cancelAnimationFrame(clipRaf); clipRaf = 0; }
-      actor.classList.remove("dancing", "waving");
-      wrap.classList.remove("dancing", "waving");
+      actor.classList.remove("dancing");
+      wrap.classList.remove("dancing");
       danceImg.removeAttribute("src");
-      waveImg.removeAttribute("src");
+      resumeIdle();
     }
 
-    function startClip(kind, src, ms, onDone) {
-      stopClip();
-      var img = kind === "dancing" ? danceImg : waveImg;
+    function startDance() {
+      if (clipTimer) { clearTimeout(clipTimer); clipTimer = null; }
+      if (clipRaf) { cancelAnimationFrame(clipRaf); clipRaf = 0; }
+      actor.classList.remove("dancing", "ready");
+      wrap.classList.remove("dancing");
+      pauseIdle();
+      danceImg.removeAttribute("src");
       // Re-attach on the next frame so the WebP animation always restarts at frame 0.
       clipRaf = requestAnimationFrame(function () {
         clipRaf = 0;
-        img.src = src;
-        actor.classList.add(kind);
-        wrap.classList.add(kind);
-        clipTimer = setTimeout(function () {
-          clipTimer = null;
-          stopClip();
-          if (onDone) onDone();
-        }, ms);
+        danceImg.src = MORALE_DANCE_SRC;
+        actor.classList.add("dancing");
+        wrap.classList.add("dancing");
+        clipTimer = setTimeout(stopDance, MORALE_DANCE_MS);
       });
-    }
-
-    function scheduleWave(ms) {
-      if (reduce) return;
-      if (waveTimer) clearTimeout(waveTimer);
-      waveTimer = setTimeout(function () {
-        waveTimer = null;
-        if (document.hidden || actor.classList.contains("dancing") || actor.classList.contains("waving")) {
-          scheduleWave(5000);
-          return;
-        }
-        startClip("waving", MORALE_WAVE_SRC, MORALE_WAVE_MS, function () {
-          scheduleWave(MORALE_WAVE_EVERY - MORALE_WAVE_MS);
-        });
-      }, ms);
     }
 
     function trigger() {
       bubble.classList.add("show");
       if (bubbleTimer) clearTimeout(bubbleTimer);
       bubbleTimer = setTimeout(function () { bubble.classList.remove("show"); }, 3600);
-      if (!reduce) {
-        if (waveTimer) { clearTimeout(waveTimer); waveTimer = null; }
-        startClip("dancing", MORALE_DANCE_SRC, MORALE_DANCE_MS, function () {
-          scheduleWave(MORALE_WAVE_EVERY);
-        });
-      }
+      if (!reduce) startDance();
     }
     actor.addEventListener("click", trigger);
     actor.addEventListener("keydown", function (e) {
@@ -2976,7 +2970,6 @@
         trigger();
       }
     });
-    scheduleWave(MORALE_WAVE_EVERY);
   }
 
   function init() {
